@@ -35,27 +35,27 @@ export const content = {
     times: [['00:00:01,000', '00:00:04,000'], ['00:00:04,500', '00:00:07,000']]
   },
   beta: {
-    title: 'Beta，仲喺打磨。', status: 'v0.8.24 朋友測試版可下載',
-    body: 'Build 55 已用乾淨解壓 ZIP 同真實 60 秒純音訊重跑關鍵測試；未在另一部乾淨 Mac 全面驗證，請保留原始檔。',
+    title: '內部測試更新。', status: 'v0.8.36 Build 74 內部更新可下載',
+    body: 'Build 74 加入 MCP v1，並已用真實 M4A 驗證 create → poll → export → 重啟讀回。呢個係內部升級包，假設你已經裝過 Build 55 或之後嘅 beta runtime；唔係 clean-Mac portable installer。',
     updates: [
-      'SRT、VTT、TXT 預設唔再強制加入 Speaker 1；想要講者名先自行開啟選項。',
-      '字幕編輯加入剪片式 timeline，可以邊聽邊改，並一鍵套用本機修正建議。',
-      '新增 SRT、VTT、TXT 字幕格式互轉。',
-      '第一次開 App 會出四步 B 風格動畫新手引導，逐步帶住用輸入、覆核、Lazy Camman 同匯出。',
-      '三重覆核可用純音訊完成；自然斷句會保留原文再重新分段；即時字幕可留低紀錄重開。'
+      'MCP v1 上線：agent 可以直接 create job、查狀態、cancel 同讀 export。',
+      '新增 /v1/capabilities，明確列出可用 workflow、模型狀態同 security boundary。',
+      'Build 74 已用真實 M4A 完成轉錄、TXT/SRT export 同重啟 persistence read-back。',
+      'MCP v1 保留雙模型覆核；fast/balanced/high accuracy 只係 workflow preset。',
+      '公開 URL 匯入維持 best-effort 標示；Telegram 有獨立輸入欄。'
     ],
     download: {
       ready: true,
-      url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.24-build55-friend-beta/CantoneseTranscriptStudio-0.8.24-build55-friend-beta-arm64.zip',
+      url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/CantoneseTranscriptStudio-v0.8.36-build74-internal-update-arm64.zip',
       preparingLabel: '下載準備中',
-      readyLabel: '下載朋友測試版 ZIP',
-      note: 'v0.8.24 · Build 55 · ZIP 約 211MB',
-      requirementsQuick: ['Apple Silicon Mac', 'macOS 26.2 或以上', '建議 16GB RAM', '預留 20GB 空間'],
-      requirementsDetail: '首次設定模型約下載 10GB（視乎選擇），唔會預先附喺 ZIP 內；AI 提示需要另行設定本機 runtime。',
+      readyLabel: '下載 Build 74 內部更新 ZIP',
+      note: 'v0.8.36 · Build 74 · 更新 ZIP 約 8.3MB · 需要已有 beta runtime',
+      requirementsQuick: ['已裝 Build 55+ runtime', 'Apple Silicon Mac', 'macOS 26.2 或以上', '建議 16GB RAM'],
+      requirementsDetail: '呢個係 App-only 更新包，唔包含 local runtime 同模型。更新前退出 App；舊 Jobs、models、runtime 同 speaker project 保留原位。證書稍後處理，目前維持 ad-hoc 簽署。',
       steps: [
         {
           title: '下載 ZIP',
-          action: '下載朋友測試版 ZIP',
+          action: '下載內部更新 ZIP',
           target: 'Downloads',
           result: '原始 ZIP 已保留喺 Downloads'
         },
@@ -80,15 +80,42 @@ export const content = {
           result: '返回 CTS Beta 再開一次'
         }
       ],
-      warning: '朋友測試版，未經 Apple 公證。',
+      warning: '內部更新包，未經 Apple 公證；需要已有 beta runtime。',
       damagedWarning: '如果系統提示「已損壞」或「惡意軟件」，唔好繼續開啟，直接聯絡 Yin。',
       supportUrl: 'https://support.apple.com/zh-hk/102445'
     },
     details: [
       ['測試狀態', '朋友 Beta 供安裝同基本使用測試；唔代表所有功能已完成測試。'],
+      ['MCP v1', 'Build 74 已通過真實 M4A create/poll/export/restart read-back；只允許本機 allowlist 內嘅 absolute media path。'],
       ['Lazy Camman', '實驗功能，講者提示未做準確度認證；未提供相機、gimbal 自動追蹤或手機背景控制。'],
       ['AI 即時提示', '實驗功能，需要另行設定本機 runtime；唔保證延遲或答案準確度。']
     ]
+  },
+
+  mcp: {
+  title: 'MCP 原生連接',
+  eyebrow: 'Agent Ready',
+  body: '下載 MCP 包後執行一次 installer，就會裝到 ~/.cts-mcp/cts-mcp-stdio.py 並產生 MCP client config。Agent 用 stdio 連接本機 CTS，唔需要模擬 App UI。',
+  status: 'Build 74 已驗證',
+  url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/cts-local-mcp-v0.8.36-build74.zip',
+  shaUrl: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/cts-local-mcp-v0.8.36-build74.zip.sha256',
+  downloadLabel: '下載 MCP v1 包',
+  note: 'cts-local-mcp · Build 74 · ZIP 約 9.1KB',
+  steps: [
+    { title: '開啟 App Local API', detail: 'App → 設定 → Local API 啟用，按提示重開 App。' },
+    { title: '下載 MCP 包', detail: '解壓 cts-local-mcp-v0.8.36-build74。' },
+    { title: '執行 installer', detail: 'zsh ./install-cts-mcp.sh 安裝到 ~/.cts-mcp。' },
+    { title: '接上 agent', detail: '用 Claude Code command，或將 generated MCP config merge 入 Codex／Cursor。' }
+  ],
+  tools: [
+    'cts_health · 檢查 App 同 Local API',
+    'cts_capabilities · 查 workflow、模型狀態同限制',
+    'cts_create_job · 提交本機媒體轉錄',
+    'cts_get_job · 讀進度、模型、segments 同 exports',
+    'cts_cancel_job · 取消進行中工作',
+    'cts_export_transcript · 讀 TXT / SRT / VTT / JSON / CSV'
+  ],
+  boundary: '只連 127.0.0.1；token 讀自本機 0600 status file；v1 唔接受 URL，唔會跳過雙模型覆核。'
   }
 };
 

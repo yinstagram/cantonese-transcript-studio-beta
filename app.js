@@ -31,7 +31,8 @@ function demoVisual(id) {
       <p class="demo-note">網址匯入示意</p>
       <div class="url-shell">
         <span class="url-text">https://www.youtube.com/watch?v=…</span>
-        <div class="platform-row">${demo.platforms.map(platform => `<span class="platform-chip">${platform}</span>`).join('')}</div>
+        <div class="platform-row">${demo.platforms.map(platform => `<span class="platform-chip" data-state="${demo.platformStates[platform] || 'limited'}">${platform}</span>`).join('')}</div>
+        <p class="platform-note">${demo.platformNote}</p>
         <div class="download-options" role="group" aria-label="匯入模式示意">${demo.modes.map((mode, index) => `<button type="button" data-import-mode="${mode}" aria-pressed="${index === 0}">${mode}</button>`).join('')}</div>
       </div>
       <div class="flow-path"><span class="flow-packet"></span></div>
@@ -54,7 +55,7 @@ function demoVisual(id) {
 
 document.querySelectorAll('[data-icon]').forEach(el => el.replaceWith(icon(el.dataset.icon, el.className)));
 document.querySelectorAll('[data-content]').forEach(el => el.textContent = content[el.dataset.content]);
-const evidenceLabels = { implemented: '本機功能', historical: '有歷史實測紀錄' };
+const evidenceLabels = { implemented: '本機功能', historical: '有歷史實測紀錄', limited: '平台限制' };
 text('catalog-intro', catalog.intro);
 text('catalog-boundary-text', catalog.boundary);
 text('not-provided-title', catalog.notProvided.title);
@@ -265,6 +266,23 @@ content.beta.updates.forEach(update => {
 });
 const download = content.beta.download;
 const downloadState = releaseDownload(download);
+const mcp = content.mcp;
+text('mcp-eyebrow', mcp.eyebrow); text('mcp-title', mcp.title); text('mcp-body', mcp.body);
+text('mcp-status', mcp.status); text('mcp-download-label', mcp.downloadLabel);
+text('mcp-note', mcp.note); text('mcp-boundary', mcp.boundary);
+$('mcp-download').href = mcp.url;
+$('mcp-sha').href = mcp.shaUrl;
+mcp.steps.forEach(step => {
+  const item = document.createElement('li');
+  const heading = document.createElement('strong'); heading.textContent = step.title;
+  const detail = document.createElement('p'); detail.textContent = step.detail;
+  item.append(heading, detail); $('mcp-steps').append(item);
+});
+mcp.tools.forEach(tool => {
+  const item = document.createElement('li');
+  item.textContent = tool;
+  $('mcp-tools').append(item);
+});
 document.querySelectorAll('[data-download-cta]').forEach(button => {
   button.querySelector('[data-download-label]').textContent = downloadState.label;
   button.disabled = !downloadState.ready;

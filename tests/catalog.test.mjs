@@ -18,7 +18,7 @@ const requiredFeatures = [
   'ai-insights', 'concept-explanation',
   'live-captions', 'live-light-qa', 'interview-coach',
   'camman-project-enroll', 'camman-switch-unknown',
-  'local-api-shortcuts', 'models-hardware', 'local-network-boundary'
+  'local-api-shortcuts', 'mcp-native', 'models-hardware', 'local-network-boundary'
 ];
 
 test('catalog covers every required category without duplicates', () => {
@@ -41,7 +41,7 @@ test('every feature uses the same four-field public format', () => {
       assert.equal(typeof feature[key], 'string', `${feature.id}.${key}`);
       assert.ok(feature[key].trim().length > 0, `${feature.id}.${key}`);
     }
-    assert.ok(['implemented', 'historical'].includes(feature.evidence), feature.id);
+    assert.ok(['implemented', 'historical', 'limited'].includes(feature.evidence), feature.id);
   }
   const historical = catalog.features.filter(feature => feature.evidence === 'historical').map(feature => feature.id);
   assert.deepEqual(historical, [
@@ -68,11 +68,13 @@ test('website markup renders the catalog from the single feature authority', asy
   assert.ok(html.includes('id="catalog"'));
   assert.ok(html.includes('id="catalog-list"'));
   assert.ok(html.includes('id="not-provided-items"'));
+  assert.ok(html.includes('id="agent-mcp"'));
   assert.ok(app.includes("from './features.js'"));
   assert.ok(app.includes('featuresByCategory(category.id)'));
   assert.ok(app.includes("evidenceLabels[feature.evidence]"));
   assert.ok(styles.includes('.catalog-category'));
   assert.ok(styles.includes('.not-provided'));
+  assert.ok(styles.includes('.mcp-section'));
 });
 
 test('every category has a concise animated demonstration', () => {
@@ -89,6 +91,8 @@ test('every category has a concise animated demonstration', () => {
     'YouTube', 'Instagram', 'Threads', 'X', 'TikTok', 'Facebook', 'Reddit', 'Bilibili'
   ]);
   assert.deepEqual(importDemo.modes, ['影片', '音訊', '字幕']);
+  assert.deepEqual(importDemo.platformStates, { YouTube: 'verified', X: 'metadata' });
+  assert.match(importDemo.platformNote, /best-effort/);
   assert.deepEqual(Object.keys(importDemo.modeOutputs), importDemo.modes);
   for (const output of Object.values(importDemo.modeOutputs)) assert.match(output, /示意|^MP4|^M4A|^SRT/);
 });
@@ -108,6 +112,18 @@ test('animated feature demos render once and honor reduced motion', async () => 
   assert.match(styles, /animation:bPacket 10s/);
   assert.match(styles, /@media\(prefers-reduced-motion:reduce\)/);
   assert.match(styles, /animation:none!important/);
+});
+
+test('MCP feature describes direct agent access without overclaiming', () => {
+  const feature = featuresByCategory('settings').find(item => item.id === 'mcp-native');
+  assert.ok(feature);
+  assert.equal(feature.evidence, 'implemented');
+  assert.match(feature.situation, /本機 agent/);
+  assert.match(feature.input, /absolute media path/);
+  assert.match(feature.output, /TXT\/SRT\/VTT\/JSON\/CSV/);
+  assert.match(feature.conditions, /127\.0\.0\.1/);
+  assert.match(feature.conditions, /唔接受 URL/);
+  assert.match(feature.conditions, /雙模型覆核/);
 });
 
 test('site provides the waveform favicon referenced by the page', async () => {
