@@ -9,13 +9,21 @@ Static GitHub Pages site for Twilight (formerly Cantonese Transcript Studio). No
 ## Preview and checks
 
 Run `python3 -m http.server 8766 --bind 127.0.0.1` in this directory, then open `http://127.0.0.1:8766/`.
-Run `npm test`: storyboard/demo checks, shared header/footer consistency, internal links and anchors, SEO/OG metadata, WCAG AA colour tokens (light and dark), a false-claim ban (notarization, App Store, gimbal control, live recognition, iPad, Intel, accuracy guarantees...), and the release placeholder gate.
+Run `npm test`: storyboard/demo checks, shared header/footer consistency, internal links and anchors, SEO/OG metadata, WCAG AA colour tokens (light and dark), a clause-level false-claim checker (a negation must bind to the risky term; positive assertions such as 已公證 / 控制相機 / 喺 App Store 下載 are banned; a dev/roadmap feature can never be called available), with the known false sentences as negative controls, the release gate, and the release-flip simulation.
 
 Optional browser QA (needs Python Playwright with Chromium; not a site dependency). Serve the site on port 8791 (`python3 -m http.server 8791 --bind 127.0.0.1`), then from this directory:
 
 - `python3 tools/qa/shoot.py <outdir>` full-page screenshots of every page at 1440 and 375 px, light and dark, plus console errors and horizontal overflow.
 - `python3 tools/qa/contrast.py` measures rendered text against its real background on every page in both themes and lists anything under WCAG AA.
 - `python3 tools/qa/interact.py` checks skip link focus, theme toggle cycle, `?status=` feature filter, MCP tab arrow keys and the mobile menu with Esc.
+
+## Releasing a new build (coordinator)
+
+1. `content.js` → `release`: fill every `PLACEHOLDER` (url, fileName, sizeLabel, sha256, shaUrl = url + `.sha256`, date `YYYY-MM-DD`, at least two `notes`, `mcp.url`/`mcp.sha256` for the `.mcpb`, or `mcp: null`) and set `ready: true`. Assets must be GitHub Releases assets of this repo.
+2. `features.js`: set each feature's `status` to what the build really ships; update the shipped list in `tests/catalog.test.mjs` deliberately.
+3. `node tools/shell.mjs` (re-bakes every `data-bake` status/release text into the static pages), then `npm test`.
+
+Everything release-dependent is derived from those two files: the download panel (file, size, SHA-256, `.sha256` link, `.mcpb`), the 0.9.0 changelog entry (dated, not "準備中"), the "fresh Mac" advice, MCP guide notes, hero/FAQ/guide status text. `tests/handoff.test.mjs` copies the site to a temp folder, performs this flip with synthetic values and runs the whole suite there, so a broken handoff fails `npm test` before release.
 
 ## Where to edit (single authorities)
 

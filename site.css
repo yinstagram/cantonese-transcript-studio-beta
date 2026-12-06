@@ -398,6 +398,8 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 .tw-guides > * { min-width: 0; }
 .tw-tabpanel, .tw-copy-wrap { min-width: 0; max-width: 100%; }
 .tw pre.tw-code { min-height: 0; padding: 14px 72px 14px 16px; }
+/* Long commands wrap instead of scrolling under the copy button; copying uses textContent, so the copied text is unchanged. */
+.tw .tw-copy-wrap pre.tw-code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .tw pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .tw .tw-stack > .tw-h2:not(:first-child) { margin-top: var(--space-xl); }
 .tw .tw-stack > .tw-h3:not(:first-child) { margin-top: var(--space-lg); }

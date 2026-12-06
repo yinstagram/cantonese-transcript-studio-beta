@@ -27,7 +27,7 @@ test('every data-bake element on every page is baked with current data (run node
 test('release-dependent copy is never hard-coded outside a data-bake hook', async () => {
   const hardCoded = [/請等 0\.9\.0/, /直接下載 0\.9\.0/, /開發緊/, /兩樣都開發中/, /<h3>開發中：/];
   for (const page of pages) {
-    const html = (await readFile(page.file, 'utf8')).replace(/<(span|p|strong|em|h3|li)\b[^>]*data-bake="[^"]+"[^>]*>[\s\S]*?<\/\1>/g, '');
+    const html = (await readFile(page.file, 'utf8')).replace(/<(span|p|strong|em|h3|li|code)\b[^>]*data-bake="[^"]+"[^>]*>[\s\S]*?<\/\1>/g, '');
     for (const re of hardCoded) assert.doesNotMatch(html, re, `${page.file} hard-codes ${re}`);
   }
 });
@@ -71,5 +71,6 @@ test('whole suite passes after the documented release flip (synthetic ready rele
     assert.doesNotMatch(html, /請等 0\.9\.0/, file);
     assert.match(html, /直接下載 0\.9\.0/, file);
   }
+  assert.match(await readFile(join(dir, 'download.html'), 'utf8'), /shasum -a 256 ~\/Downloads\/Twilight-0\.9\.0-arm64\.zip/);
   assert.doesNotMatch(live.knownIssues.map(i => i.body).join(''), /請等 0\.9\.0/);
 });

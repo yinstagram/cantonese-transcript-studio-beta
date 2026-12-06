@@ -9,7 +9,7 @@ import { pages, nav, navCta, footerGroups } from '../nav.js';
 import { bakeText, esc } from '../render.js';
 import { catalog } from '../features.js';
 
-const bakeRe = /(<(span|p|strong|em|h3|li)\b[^>]*?\sdata-bake="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g;
+const bakeRe = /(<(span|p|strong|em|h3|li|code)\b[^>]*?\sdata-bake="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g;
 export function bake(html, features = catalog.features) {
   return html.replace(bakeRe, (_, open, tag, key, inner, close) => `${open}${esc(bakeText(key, features))}${close}`);
 }

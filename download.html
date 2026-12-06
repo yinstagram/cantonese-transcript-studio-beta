@@ -54,7 +54,7 @@
         <div class="tw-stack">
           <h2 class="tw-h3">下載之後，先核對檔案</h2>
           <p class="tw-muted">喺 Terminal 計 SHA-256，同呢頁或者 GitHub Release 寫嘅數值一模一樣先好開。</p>
-          <div class="tw-copy-wrap"><pre class="tw-code"><code>shasum -a 256 ~/Downloads/檔案名.zip</code></pre><button type="button" class="tw-copy" data-copy>複製</button></div>
+          <div class="tw-copy-wrap"><pre class="tw-code"><code data-bake="release:sha-command">shasum -a 256 ~/Downloads/檔案名.zip</code></pre><button type="button" class="tw-copy" data-copy>複製</button></div>
           <div class="tw-callout"><i data-icon="CircleAlert"></i><p>只由呢個網站或者 <a class="tw-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a> 下載。數值唔一樣就唔好開，喺 GitHub Issues 報告。</p></div>
           <h2 class="tw-h3">系統要求</h2>
           <ul class="tw-prose">
@@ -73,7 +73,7 @@
           <ol class="tw-steps">
             <li><div><strong>解壓 ZIP</strong><p>喺 Downloads 雙擊 ZIP，得到 Twilight App。</p></div></li>
             <li><div><strong>拖入 Applications</strong><p>如果已經有舊版，先將舊版拖去 Trash，再放新版入去。</p></div></li>
-            <li><div><strong>雙擊開一次</strong><p>macOS 會話未能確認開發者，按「完成」。</p></div></li>
+            <li><div><strong>雙擊開一次</strong><p>macOS 會話未能確認開發者，按「完成」，唔好揀「移到垃圾桶」。</p></div></li>
             <li><div><strong>系統設定 → 私隱與保安 → 仍要打開</strong><p>拉到最底撳「仍要打開（Open Anyway）」，再確認一次。之後就可以正常開。</p></div></li>
           </ol>
           <a class="tw-arrow-link" href="https://support.apple.com/zh-hk/102445" target="_blank" rel="noopener noreferrer">Apple 官方「仍要打開」說明 <i data-icon="ArrowUpRight"></i></a>
@@ -91,7 +91,7 @@
           <ol class="tw-steps">
             <li><div><strong>App 拖去 Trash</strong><p>Applications 入面嘅 Twilight／Cantonese Transcript Studio。</p></div></li>
             <li><div><strong>（可選）刪資料同模型</strong><p>Finder → 前往 → 前往檔案夾，輸入 <code>~/Library/Application Support/Cantonese Transcript Studio/</code>。入面有模型（可以好大）、工作紀錄同講者 project；刪之前確認唔再需要。</p></div></li>
-            <li><div><strong>（可選）刪 MCP 包</strong><p>刪 <code>~/.cts-mcp/</code>，再喺你嘅 agent 設定移除 <code>cts-local</code>。</p></div></li>
+            <li><div><strong>（可選）移除 agent 設定</strong><p>0.9.0：喺 agent 設定移除 <code>twilight</code>（一鍵連接改設定前有備份，檔名有 <code>twilight-backup</code>）。Build 74：刪 <code>~/.cts-mcp/</code>，再移除 <code>cts-local</code>。</p></div></li>
           </ol>
         </div>
       </div>

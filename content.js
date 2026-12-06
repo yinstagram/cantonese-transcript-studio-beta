@@ -213,6 +213,7 @@ export function releaseText(key, r = release) {
     'mcp-090-note': live
       ? `${r.version} 已發佈：用 App 入面嘅一鍵連接就得。`
       : `${r.version} 發佈之後先適用；而家用緊 Build 74 嘅話，睇下面「Build 74 舊版設定」。`,
+    'sha-command': `shasum -a 256 ~/Downloads/${live ? r.fileName : '檔案名.zip'}`,
     'model-first-run': live
       ? '第一次用要下載轉錄模型，App 會按你部 Mac 嘅記憶體建議大小（需要網絡，之後轉錄喺本機做）。'
       : '第一次用要先準備好轉錄模型（需要網絡，之後轉錄喺本機做）。'
