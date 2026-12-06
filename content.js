@@ -154,7 +154,23 @@ export const release = {
   sha256: PLACEHOLDER,          // 64 lowercase hex
   shaUrl: PLACEHOLDER,          // must be url + '.sha256'
   // Changelog bullets for what Build 75 really ships (at least 2, plain facts).
-  notes: [PLACEHOLDER],
+  // Written from the 2026-12-07 lane reports and review verdicts. Every status
+  // word here must match features.js; if a lane changes before release, edit
+  // both. Nothing here may claim field validation that did not happen.
+  notes: [
+    'App 改名做 Twilight。可攜式版本：內置 Python 同工具，唔使 Homebrew、唔使 Terminal，需要 macOS 15.5 或以上嘅 Apple Silicon Mac（實驗性：未喺第二部乾淨 Mac 驗證）。',
+    '一鍵連接 AI Agent（實驗性）：設定入面撳一下，自動備份你嘅 agent 設定，再加入 Twilight（用 App 內置 Python）；Claude Desktop 另有 .mcpb 擴充。搬咗 App 要再連接一次。',
+    'AI 粗剪（實驗性）：揀目標長度，按意思揀內容，砌成一條可以再改嘅粗剪。可以「按主題重排」或者「保留原順序」，有必留／排除同鎖定，加新素材唔會冚走你改過嘅嘢。匯出 FCP7 XML、OTIO 同 SRT。冇本機模型就用離線評分；匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 開過。',
+    'Timeline Sync 多機同步（實驗性）：用聲波對齊多部機同外錄，最多 64 個來源，修正長錄音嘅時鐘漂移。對唔到嘅來源標「待處理」，可以逐個排除、手動打位置或者用候選值，匯出 FCP7 XML 同 OTIO。合成測試過，真實素材只對到一部份，未用真實多機拍攝驗收，未喺 Resolve 開過。',
+    'LazyCamman 加入 OBS 自動轉鏡頭（實驗性）：穩定模式（最短鏡頭、連續確認、防止來回跳、手動鎖定），未確定講者就切去全景，一定有浮動停止掣同 ⌃⌥⌘Esc 快捷鍵；按鍵精靈模式可以另設全景快捷鍵。只用模擬 OBS 同錄音重播測過，未連過真正嘅 OBS。多人同時講暫時偵測唔到。',
+    '調色（實驗性）：Sony S-Log3、Canon Log 2／3、Nikon N-Log、Panasonic V-Log 一鍵轉 Rec.709，加白平衡、曝光、對比，亦可以將 LUT 註解加入 FCP7 XML。未用真實相機素材試過。',
+    '第一次啟動按記憶體預設模型（實驗性）：16GB 或以下預設較細嘅 0.6B 轉錄模型；即時字幕用嘅 Whisper 模型要自己剔先下載。',
+    '錯誤提示更清楚：搵唔到源檔、源檔改過、記憶體唔夠，都會講明點做。記憶體保護擋咗之後撳重試，會用你設定入面揀嘅模型；記憶體太少嘅 Mac 會喺開工時拒絕 1.7B 模型。',
+    '字幕編輯器將 .mts、.m2ts、.mxf、.3gp、.mpg 當影片處理，WMA 音訊用抽出嘅音軌播放。只用單元測試驗證，MXF 同 WMA 未喺 App 入面開過。',
+    '自然斷句：LM Studio 載入唔到嗰陣，會試其他已經開住嘅本機伺服器（Ollama、llama-server）；仍然要你自己先開模型伺服器。',
+    '已知：舊開發版建立嘅加密 LazyCamman 講者 project，Twilight 讀唔到。',
+    '實驗性功能只喺開發機用合成素材或有限嘅真實素材測過；每項限制見功能頁。'
+  ],
   minMacOS: '15.5',
   arch: 'Apple Silicon（M1 或之後）',
   memory: '16GB 統一記憶體或以上（建議）',
@@ -233,12 +249,8 @@ export function upcomingEntry(r = release) {
   }
   : {
     version: r.version, build: r.build, date: r.date, upcoming: true, title: `Twilight ${r.version}（準備中）`,
-    summary: '改名 Twilight；目標係免 Homebrew 嘅可攜式 Beta，同埋三大核心功能嘅第一版。內容以實際發佈為準。',
-    items: [
-      '目標：可攜式安裝，macOS 15.5 或以上嘅 Apple Silicon Mac 拖入 Applications 就用到。',
-      '目標：App 入面一鍵連接 AI Agent，唔再依賴 /usr/bin/python3，唔使手動合併設定。',
-      '開發中：AI First Cut、Timeline Sync、LazyCamman OBS 自動轉鏡頭、Log 轉 Rec.709。實際包含邊啲，以發佈時功能頁狀態為準。'
-    ]
+    summary: '未發佈。以下係 Build 75 候選版預計包含嘅內容，三大核心功能（AI 粗剪、Timeline Sync、LazyCamman 自動轉鏡頭）都係實驗性第一版；實際以發佈時嘅下載頁同功能頁為準。',
+    items: r.notes
   };
 }
 
@@ -280,7 +292,8 @@ export const changelog = [
 export const roadmap = [
   { phase: '本機創作者 Beta', state: 'now', body: '長素材壓力測試、清楚嘅錯誤提示、歷史搜尋同重試、記憶體保護。' },
   { phase: '可攜式 Beta', state: 'now', body: '內置 runtime，免 Homebrew、免 Terminal；macOS 15.5 或以上。Developer ID 同公證未做，稍後處理。' },
-  { phase: '交剪核心', state: 'next', body: 'Timeline Sync、AI First Cut、FCP7 XML；Resolve 實測通過先做 FCP／Premiere。' },
+  { phase: '交剪核心', state: 'now', body: 'AI 粗剪、Timeline Sync、FCP7 XML 已有實驗性第一版（合成素材同有限真實素材測過）；下一步係用真實多機拍攝驗收，同埋喺 Resolve 實測匯入。Resolve 通過先做 FCP／Premiere。' },
+  { phase: 'LazyCamman 現場驗收', state: 'next', body: 'OBS 自動轉鏡頭用真正嘅 OBS 同現場拍攝驗收；加多人同時講嘅現場偵測。' },
   { phase: '公開 Beta', state: 'later', body: '更多廣東話創作者試用；網站只寫已驗證嘅功能。' },
   { phase: 'iPad／iPhone', state: 'later', body: 'V2；先做好 Mac 本機核心。' }
 ];
@@ -290,6 +303,9 @@ export const knownIssues = [
   { title: 'Build 74 唔係可攜式安裝', body: `Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；${releaseText('fresh-mac')}` },
   { title: '0.9.0 讀唔到舊開發版嘅加密講者 project', body: '0.9.0 起 App 身份改為 Twilight。舊版 Jobs、模型同設定會原位沿用，但舊開發版建立嘅加密 LazyCamman／即時講者 project，金鑰屬於舊 App，Twilight 讀唔到；仲要用就保留舊 App。' },
   { title: '移動 App 之後要重新連接 agent', body: '0.9.0 嘅 agent 設定指向 App 所在位置；將 Twilight.app 搬去第二度之後，再撳一次「一鍵連接 AI Agent」。' },
+  { title: 'AI 粗剪冇本機模型就用離線評分', body: '離線評分只睇字句同講者分佈，唔係按意思理解。要用模型評分，要先開好本機模型，或者喺粗剪面板剔「需要時載入 Gemma 4 E2B」。匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 開過。' },
+  { title: 'Timeline Sync 只喺合成素材同有限真實素材測過', body: '真實素材入面，有啲來源會標「待處理」；未有標準答案核對，亦未用真實多機拍攝驗收。匯出前請喺剪片軟件逐個機位睇返。' },
+  { title: 'LazyCamman 未連過真正嘅 OBS', body: '轉鏡頭規則只用模擬 OBS 同錄音重播測過。第一次現場用，請預先彩排，並留意浮動停止掣同 ⌃⌥⌘Esc 快捷鍵。' },
   { title: '多人同時講嘢', body: '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。' },
   { title: '時間碼仍要覆核', body: '個別素材嘅字幕時間可能有偏差；交片前請睇一次。' },
   { title: '公開網址匯入', body: '受平台匿名政策、地區限制同頁面改動影響；需要登入或會員專屬嘅來源會跳過，唔會繞過。' },

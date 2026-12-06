@@ -132,7 +132,8 @@ export function mcpTabs(clients, label = 'MCP client') {
 // Text that depends on feature status or release state. One function so the
 // static bake (tools/shell.mjs) and the runtime (site.js) can never disagree.
 //   status:<featureId>  status label, e.g. 開發中
-//   flow:<featureId>    intro line for a guide: design flow until it ships
+//   flow:<featureId>    intro line for a guide: design flow until it ships,
+//                       or the experimental caveat once it is built
 //   release:<key>       releaseText(key)
 export function bakeText(key, features) {
   const [kind, id] = key.split(':');
@@ -140,8 +141,10 @@ export function bakeText(key, features) {
   const feature = featureById(id, features);
   if (!feature) throw new Error(`unknown feature in bake key: ${key}`);
   if (kind === 'status') return statuses[feature.status].label;
-  if (kind === 'flow') return ['dev', 'roadmap'].includes(feature.status)
-    ? `未發佈（${statuses[feature.status].label}）。以下係設計流程，發佈之後以 App 為準：`
-    : `${statuses[feature.status].label}。步驟：`;
+  if (kind === 'flow') {
+    if (['dev', 'roadmap'].includes(feature.status)) return `未發佈（${statuses[feature.status].label}）。以下係設計流程，發佈之後以 App 為準：`;
+    if (feature.status === 'experimental') return '實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：';
+    return `${statuses[feature.status].label}。步驟：`;
+  }
   throw new Error(`unknown bake key: ${key}`);
 }

@@ -36,7 +36,7 @@ export const risky = [
   { name: 'auto B-roll', re: /B-roll/i },
   { name: 'automatic OTA update', re: /自動更新|OTA|auto[- ]update/i },
   { name: 'accuracy guarantee', re: /準確率|零錯誤|保證|guarantee/i },
-  { name: 'sync precision claim', re: /誤差|frame[- ]accurate|格以內/i, allow: /目標|設計流程|未經.{0,12}驗收/ },
+  { name: 'sync precision claim', re: /誤差|frame[- ]accurate|格以內/i, allow: /目標|設計流程|未經.{0,12}驗收|合成(測試|素材)/ },
   { name: 'fully offline promise', re: /完全離線|完全無網絡|100% offline|fully offline/i },
   { name: 'cloud processing', re: /雲端處理|上傳到雲|cloud processing/i }
 ];
@@ -51,10 +51,12 @@ export const positive = [
   { name: 'claims a precision guarantee', re: /保證[^，。；]{0,12}(準確|延遲|格|誤差)|準確率\s*\d/ }
 ];
 
-// dev/roadmap features and the names visitors would know them by.
-const extraNames = { 'ai-first-cut': ['AI First Cut'], 'timeline-sync': ['Timeline Sync', 'PluralEyes'], 'color-log709': ['Rec.709'], 'portable-runtime': ['可攜式'] };
+// Features not yet in a published build, and the names visitors would know them
+// by: dev/roadmap, plus experimental ones that only exist in the 0.9.0 candidate
+// (evidence 'candidate'). None of them may be called "already available".
+const extraNames = { 'ai-first-cut': ['AI First Cut'], 'timeline-sync': ['Timeline Sync', 'PluralEyes'], 'color-log709': ['Rec.709'], 'portable-runtime': ['可攜式'], 'camman-obs-switch': ['OBS 自動轉鏡頭'] };
 export function unshippedNames(features = catalog.features) {
-  return features.filter(f => ['dev', 'roadmap'].includes(f.status)).flatMap(f => [f.title, ...(extraNames[f.id] || [])].map(name => ({ id: f.id, name })));
+  return features.filter(f => ['dev', 'roadmap'].includes(f.status) || f.evidence === 'candidate').flatMap(f => [f.title, ...(extraNames[f.id] || [])].map(name => ({ id: f.id, name })));
 }
 const available = /(已經|而家|現在|已)\s*(可以用|可用|支援|有得用|推出|上線|做到)|一鍵同步|即刻用到/;
 
@@ -179,8 +181,14 @@ test('claim checker keeps honest sentences (synthetic positive controls)', () =>
 
 test('an unshipped feature cannot be called available, even inside its own record', () => {
   assert.ok(checkText('多機聲波同步已經可以用', { unshippedOk: true }).length > 0);
+  // An experimental feature that only exists in the 0.9.0 candidate is not "available" either.
+  const candidate = catalog.features.find(f => f.id === 'timeline-sync');
+  assert.equal(candidate.status, 'experimental');
+  assert.equal(candidate.evidence, 'candidate');
+  assert.ok(checkText('多機聲波同步已經可以用').length > 0);
+  assert.ok(checkText('OBS 自動轉鏡頭而家可以用').length > 0);
   // Flip: once the coordinator marks it beta, the same sentence is allowed.
-  const shipped = catalog.features.map(f => (f.id === 'timeline-sync' ? { ...f, status: 'beta' } : f));
+  const shipped = catalog.features.map(f => (f.id === 'timeline-sync' ? { ...f, status: 'beta', evidence: 'implemented' } : f));
   assert.deepEqual(checkText('多機聲波同步已經可以用', { features: shipped }).filter(p => p.includes('"timeline-sync"')), []);
 });
 

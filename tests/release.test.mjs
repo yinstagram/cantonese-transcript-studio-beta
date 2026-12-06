@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { release, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, mcpClientsLegacy, links, knownIssues, roadmap } from '../content.js';
 import { releasePanel, changelogList, mcpTabs, featureCard, badge, esc, categorySections, statusFilter, bakeText } from '../render.js';
-import { catalog, core, statusOrder, statuses } from '../features.js';
+import { catalog, core, statusOrder, statuses, featureById } from '../features.js';
 
 const base = `${links.releases}/download/v0.9.0-build75/`;
 // Synthetic "ready" release used to exercise the live state. Values are fake.
@@ -87,13 +87,30 @@ test('changelog: newest first, and the 0.9.0 entry follows the release switch', 
 
   const pending = upcomingEntry({ ...synthetic, ready: false });
   assert.equal(pending.upcoming, true);
-  assert.match(pending.items.join(''), /以發佈時功能頁狀態為準/);
+  assert.match(pending.summary, /以發佈時.*為準/);
+  assert.deepEqual(pending.items, synthetic.notes);
   const shipped = upcomingEntry(synthetic);
   assert.equal(shipped.upcoming, false);
   assert.equal(shipped.date, '2026-12-08');
   assert.deepEqual(shipped.items, synthetic.notes);
   assert.equal(shipped.sha256, synthetic.sha256);
   assert.doesNotMatch(changelogList([shipped]), /準備中/);
+});
+
+test('the 0.9.0 notes are real and each status word matches features.js', () => {
+  assert.deepEqual(releaseProblems({ ...synthetic, notes: release.notes }), [], 'notes alone must satisfy the release gate');
+  assert.ok(release.notes.length >= 8);
+  assert.ok(release.notes.every(note => !note.includes(PLACEHOLDER)));
+  // keyword in the bullet -> feature whose status the bullet must state
+  const linked = { 'AI 粗剪': 'ai-first-cut', 'Timeline Sync': 'timeline-sync', 'LazyCamman': 'camman-obs-switch', '調色': 'color-log709', '一鍵連接 AI Agent': 'agent-connect', '預設模型': 'model-picker' };
+  for (const [keyword, id] of Object.entries(linked)) {
+    const bullets = release.notes.filter(note => note.includes(keyword));
+    assert.ok(bullets.length > 0, `no note for ${keyword}`);
+    const label = statuses[featureById(id).status].label;
+    assert.ok(bullets.some(note => note.includes(`（${label}）`)), `${keyword}: note must state 「${label}」 like features.js`);
+  }
+  // Nothing in the notes may claim a real-world validation that did not happen.
+  assert.doesNotMatch(release.notes.join('\n'), /已經驗證|已驗收|現場測試通過|Resolve 入面完美/);
 });
 
 test('release-dependent visitor text flips with the release (synthetic live case)', () => {

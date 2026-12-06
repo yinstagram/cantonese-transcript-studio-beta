@@ -2,9 +2,13 @@
 // 2026-09-20 native app source audit plus the 2026-12-07 Twilight product brief;
 // do not add marketing-only claims here. Every feature carries one honest
 // `status`. When a build ships, update the status here and nowhere else.
+// `evidence` says where the claim comes from: implemented / historical /
+// limited = already in a published build; candidate = in the 0.9.0 (Build 75)
+// candidate, tested on this Mac with synthetic or limited real material, and
+// never promoted to Beta without a real field check; none = not built.
 export const statuses = {
   beta: { label: '已可用 Beta', note: '已喺已發佈 Beta 入面，可以用；仍要自己覆核結果。' },
-  experimental: { label: '實驗性', note: '已有入口，但未做完整實地驗收；可能改動或唔穩定。' },
+  experimental: { label: '實驗性', note: '已經做咗而且測試過，但未用你嘅真實素材或硬件完整驗收；可能改動或唔穩定。' },
   dev: { label: '開發中', note: '正在做；已發佈版本未提供，唔好當已經可用。' },
   roadmap: { label: '路線圖', note: '計劃之內，未開始或未有時間表。' }
 };
@@ -14,7 +18,7 @@ export const catalog = {
   eyebrow: '完整功能表',
   title: 'App 入面，全部做到啲乜。',
   intro: '每項功能都有清楚狀態：已可用、實驗性、開發中定路線圖。',
-  boundary: '清單由現有 App 功能入口整理；有歷史實測紀錄嘅功能會標明。朋友 Beta 未逐項重新驗證，實際效果視乎你部機、模型同收音環境。',
+  boundary: '清單由現有 App 功能入口整理；有歷史實測紀錄嘅功能會標明。朋友 Beta 未逐項重新驗證，實際效果視乎你部機、模型同收音環境。標住「實驗性」嘅新功能，只喺開發機用合成素材或有限嘅真實素材測過，未做現場驗收；每項嘅「條件／限制」會寫明邊樣未試過。',
   labels: {
     situation: '適合咩情況',
     input: '輸入乜',
@@ -72,11 +76,11 @@ export const catalog = {
       demo: { hook: '現場聽唔切，畫面幫你跟。', steps: ['開麥克風', '睇即時字幕', '用短提示'], output: '現場字幕 · 提示卡' }
     },
     {
-      id: 'camman', title: 'Lazy Camman', icon: 'Users', summary: '建立講者、逐位註冊、轉人提示同未能確認狀態。',
+      id: 'camman', title: 'Lazy Camman', icon: 'Users', summary: '建立講者、逐位註冊、轉人提示、未能確認狀態，同實驗性嘅 OBS 自動轉鏡頭。',
       demo: { hook: '先認聲，再睇邊個接住講。', steps: ['建立講者', '逐位註冊', '顯示轉人'], output: '講者標籤 · 轉人提示' }
     },
     {
-      id: 'firstcut', title: 'AI First Cut', icon: 'Scissors', summary: '揀目標長度，本機模型按意思揀內容，砌出可以再剪嘅粗剪。',
+      id: 'firstcut', title: 'AI First Cut', icon: 'Scissors', summary: '揀目標長度，按意思揀內容（有本機模型就用模型評分），砌出可以再剪嘅粗剪。',
       demo: { hook: '由幾粒鐘素材，到一條可以改嘅粗剪。', steps: ['放入影音', '揀長度同次序', '覆核再匯出'], output: 'XML 時間線 · SRT' }
     },
     {
@@ -118,28 +122,30 @@ export const catalog = {
     { id: 'live-light-qa', category: 'live', status: 'experimental', title: 'AI 問答／輕量短提示', situation: '聽到問題或指定題材時輔助理解', input: '已確認字幕、題材、背景資料', output: '短提示卡或資料不足狀態', conditions: '唔係無限制聊天；本機資源不足可停用提示而保留字幕，答案唔會寫入字幕，唔保證準確或低延遲。', evidence: 'implemented' },
     { id: 'interview-coach', category: 'live', status: 'experimental', title: '訪問提示', situation: '按問題表拍訪問', input: '問題、預期意思、必講概念及現場字幕', output: '可能已講／未講內容與追問提示', conditions: '人工開始收答案、完成題目同轉題；未校準字幕唔代表受訪者實際意思，AI 唔自動跳題。', evidence: 'implemented' },
     { id: 'camman-project-enroll', category: 'camman', status: 'experimental', title: '建立 project 與逐位註冊', situation: '拍固定一班人嘅訪問', input: '2 至 15 位講者資料，每人約 10 秒聲音', output: '本機講者 project 與註冊狀態', conditions: '逐位註冊，唔中途換人；加密特徵依賴本機安全儲存，唔由聲紋推斷真人身份。', evidence: 'implemented' },
-    { id: 'camman-switch-unknown', category: 'camman', status: 'experimental', title: '辨認、轉人提示與未能確認', situation: '現場留意邊位接住講', input: '已註冊講者與現場音訊', output: '名稱、顏色、講者／轉人提示及未能確認狀態', conditions: '示意動畫唔係辨認成績；收音與重疊講話需實測。相機仍由人控制。', evidence: 'implemented' },
+    { id: 'camman-switch-unknown', category: 'camman', status: 'experimental', title: '辨認、轉人提示與未能確認', situation: '現場留意邊位接住講', input: '已註冊講者與現場音訊', output: '名稱、顏色、講者／轉人提示及未能確認狀態', conditions: '示意動畫唔係辨認成績；收音與重疊講話需實測。相機仍由人控制。現場未有重疊講話偵測，後端冇把握嘅 1 秒窗口會標「未確定」；現場延遲同出錯率未量度。', evidence: 'implemented' },
     { id: 'local-api-shortcuts', category: 'settings', status: 'beta', title: 'Local API／Apple Shortcuts', situation: '用本機流程送檔轉錄', input: '本機檔案與已授權 API request', output: '工作狀態與完成後匯出文字', conditions: 'App 開住、設定 opt-in 並按指引重開；只監聽 loopback，token 唔可公開。Shortcut 需自行配置 helper，唔係手機背景 App。', evidence: 'implemented' },
     { id: 'mcp-native', category: 'settings', status: 'beta', title: 'MCP 原生連接', situation: '俾本機 agent 直接調用 CTS', input: 'MCP client、本機 absolute media path 同已啟用 Local API', output: 'job id、進度、模型資訊同 TXT/SRT/VTT/JSON/CSV exports', conditions: 'App 同 Local API 要開住；stdio 只連 127.0.0.1；v1 唔接受 URL，唔會跳過雙模型覆核。', evidence: 'implemented' },
     { id: 'models-hardware', category: 'settings', status: 'beta', title: '模型準備與硬件需求', situation: '首次安裝或調整本機模型', input: '模型下載、核對及記憶體選項', output: '模型可用狀態與資源提示', conditions: '需下載空間及相應記憶體；最低規格未做獨立安裝驗證，唔寫死未證實數字。', evidence: 'implemented' },
     { id: 'local-network-boundary', category: 'settings', status: 'beta', title: '本機處理與連線例外', situation: '了解資料處理位置', input: '本機媒體或主動網上匯入', output: '本機工作及結果', conditions: '模型下載及公開網址匯入需要連線；「本機轉錄」唔等於任何情況都完全無網絡。', evidence: 'implemented' },
-    { id: 'natural-sentence-break', category: 'editing', status: 'beta', title: '自然斷句', situation: '字幕斷得唔自然，想按意思重新分段', input: '已完成嘅逐字稿', output: '文字不變、重新分段嘅字幕', conditions: '只改分段唔改字；斷句後仍要睇時間同意思。', evidence: 'historical' },
+    { id: 'natural-sentence-break', category: 'editing', status: 'beta', title: '自然斷句', situation: '字幕斷得唔自然，想按意思重新分段', input: '已完成嘅逐字稿', output: '文字不變、重新分段嘅字幕', conditions: '只改分段唔改字；斷句後仍要睇時間同意思。要有本機模型伺服器已經開住（LM Studio、Ollama 或 llama-server），App 唔會自己開。LM Studio 載入唔到嗰陣會試其他已開嘅本機伺服器（喺開發 Mac 用 llama-server 跑過 Gemma 4 E2B）；批次匯出未用自然斷句。', evidence: 'historical' },
     { id: 'text-based-cut', category: 'editing', status: 'roadmap', title: '用文字剪片', situation: '刪走逐字稿某幾句，影片跟住剪', input: '逐字稿同原片', output: '預覽後先剪，可以還原', conditions: '同字幕校對分開；未開始實作。', evidence: 'none' },
     { id: 'telegram-download', category: 'import', status: 'experimental', title: 'Telegram 媒體下載欄', situation: '由自己有權限嘅 Telegram 來源攞素材', input: 'Telegram 來源', output: '本機媒體檔', conditions: '獨立一欄，唔會同其他下載互相干擾；未做完整實地驗收。', evidence: 'none' },
     { id: 'whatsapp-voice', category: 'import', status: 'roadmap', title: 'WhatsApp 語音訊息轉文字', situation: '收到長語音，想睇文字', input: '你揀嘅語音訊息', output: '本機逐字稿', conditions: '按需要先轉；可選個別對話自動轉；永遠唔會自動回覆。', evidence: 'none' },
-    { id: 'ai-first-cut', category: 'firstcut', status: 'dev', title: 'AI 粗剪', situation: '長訪問要剪成指定長度', input: '影片、音訊同目標長度', output: '可喺 App 入面再改嘅粗剪，同一條時間線匯出 XML（Resolve／Premiere／FCP）同 SRT', conditions: '預設意思完整優先，嚴格長度係選項；可揀「按主題重排」或「保留原順序」；每段被刪內容都可以還原；唔會自動揀 B-roll。', evidence: 'none' },
-    { id: 'firstcut-locks', category: 'firstcut', status: 'dev', title: '必留／排除同手動鎖定', situation: '某幾句一定要留，或者一定唔要', input: '你標記嘅片段', output: '跟住你規則嘅粗剪', conditions: '必留同嚴格長度有衝突時會提你，唔會靜靜雞刪走必留內容。', evidence: 'none' },
-    { id: 'firstcut-versions', category: 'firstcut', status: 'dev', title: '新素材同版本', situation: '後加素材，又唔想冚咗之前改好嘅嘢', input: '新加入嘅素材', output: '只分析新素材，保留現有剪接、字幕修改同鎖定；或者另開一個新版本', conditions: '舊版本可以重開比較。', evidence: 'none' },
-    { id: 'timeline-sync', category: 'sync', status: 'dev', title: '多機聲波同步', situation: '幾部機加外錄，要對齊再剪', input: '多個影片同錄音（目標接受 19 個或以上來源）', output: '可編輯時間線，先出 FCP7 XML 俾 Resolve', conditions: '目標頭、中、尾誤差唔超過 1 格，包括長錄音嘅時鐘漂移修正；未經真實多機素材驗收前唔當已完成。', evidence: 'none' },
-    { id: 'sync-pending', category: 'sync', status: 'dev', title: '待確認片段', situation: '有啲片段對唔到', input: '同步結果', output: '已確認嘅繼續；未確認嘅標示「待處理」', conditions: '永遠唔會靜靜雞丟棄或者當已同步；完整匯出前要你處理或明確排除。', evidence: 'none' },
-    { id: 'sync-audio-pick', category: 'sync', status: 'roadmap', title: '自動揀最清楚嘅收音', situation: '同一段有幾支咪', input: '各支咪嘅獨立音軌', output: '每段揀最清楚嘅聲，輕度降噪同響度平衡', conditions: '保留原聲質感；可以逐段關閉或者自己揀咪。', evidence: 'none' },
-    { id: 'camman-obs-switch', category: 'camman', status: 'dev', title: 'OBS 自動轉鏡頭', situation: '直播或錄影時想跟講者轉機位', input: '已註冊講者、OBS 場景對應', output: '按講者切換 OBS 場景；未確定或多人同時講就切去指定全景', conditions: '一定有浮動停止掣同全域快捷鍵即時停；預設穩定模式，可手動鎖定。未經真實直播驗收。', evidence: 'none' },
-    { id: 'camman-key-macro', category: 'camman', status: 'roadmap', title: '按鍵輸出（按鍵精靈）', situation: '要驅動 OBS 以外嘅其他 App', input: '講者轉換事件', output: '你設定嘅快捷鍵輸出', conditions: '需要時先開；同樣受停止掣控制。', evidence: 'none' },
-    { id: 'live-session-archive', category: 'live', status: 'experimental', title: '即時字幕紀錄', situation: '用完即時字幕想翻睇', input: '即時字幕 session', output: '本機可重開紀錄', conditions: '預設保存喺本機；開始前會顯示錄音／保存狀態。', evidence: 'historical' },
-    { id: 'color-log709', category: 'color', status: 'dev', title: 'Log 一鍵轉 Rec.709', situation: 'Sony、Canon、Nikon、Panasonic Log 素材', input: 'Log 影片同相機 Log 類型', output: 'Rec.709 預覽同套用', conditions: '用公開轉換公式；唔係完整調色軟件，最終顏色要喺你嘅剪片軟件確認。', evidence: 'none' },
-    { id: 'color-basic-grade', category: 'color', status: 'dev', title: '基本調色', situation: '輕微修正顏色', input: '影片', output: '白平衡、曝光、對比調整', conditions: '只做基本調整。', evidence: 'none' },
-    { id: 'model-picker', category: 'settings', status: 'dev', title: '按記憶體揀模型', situation: '第一次開 App', input: '你部 Mac 嘅統一記憶體', output: '建議模型大小（16GB 用細模型；36GB 或以上可揀較大模型）', conditions: '之後可以喺設定改；有新模型只會通知，一鍵下載切換；舊 project 保留原本模型版本，唔會自動重跑。', evidence: 'none' },
-    { id: 'portable-runtime', category: 'settings', status: 'dev', title: '免 Homebrew 可攜式安裝', situation: '喺另一部 Mac 直接用', input: '下載嘅 App ZIP', output: '拖入 Applications 就可以開', conditions: '0.9.0 目標；要喺第二部乾淨 Mac 驗證先算完成。', evidence: 'none' },
+    { id: 'ai-first-cut', category: 'firstcut', status: 'experimental', title: 'AI 粗剪', situation: '長訪問要剪成指定長度', input: '已經轉錄完成嘅影片或音訊，同你揀嘅目標長度', output: '可以喺 App 入面再改嘅粗剪；匯出 FCP7 XML（DaVinci Resolve 用）、OTIO，同同一條時間線嘅 SRT', conditions: '預設意思完整優先，嚴格長度係選項；可揀「按主題重排」或「保留原順序」；每段被刪內容都可以還原；唔會自動揀 B-roll。冇本機模型嗰陣用離線評分揀內容；本機模型已經載入（或者你剔「需要時載入 Gemma 4 E2B」）先會按意思評分，載入唔到就自動轉返離線評分。喺真實訪談素材做過後端試剪，但未用真實本機模型評分驗證；匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 入面開過；介面未做實機點擊驗收。逐字稿分段太粗（每段約 23 秒）嘅時候，嚴格長度做唔到 ±2 秒，會顯示警告。', evidence: 'candidate' },
+    { id: 'firstcut-locks', category: 'firstcut', status: 'experimental', title: '必留／排除同手動鎖定', situation: '某幾句一定要留，或者一定唔要', input: '你標記嘅片段或者字句', output: '跟住你規則嘅粗剪', conditions: '必留同嚴格長度有衝突時會提你，唔會靜靜雞刪走必留內容；你打嘅字句搵唔到對應段落都會提示。主要用合成素材測過，介面未做實機點擊驗收；鎖定同手動修改喺真實訪談重新生成後保留咗。', evidence: 'candidate' },
+    { id: 'firstcut-versions', category: 'firstcut', status: 'experimental', title: '新素材同版本', situation: '後加素材，又唔想冚咗之前改好嘅嘢', input: '新加入嘅素材', output: '只分析新素材，保留現有剪接、字幕修改同鎖定；或者另開一個新版本', conditions: '舊版本可以重開比較。喺真實訪談素材試過「只分析新素材」同「用新素材再剪一版」各一次；呢次新素材冇選到任何段落，系統照實提示，冇出錯。只試過呢一次，介面未做實機點擊驗收。', evidence: 'candidate' },
+    { id: 'timeline-sync', category: 'sync', status: 'experimental', title: '多機聲波同步', situation: '幾部機加外錄，要對齊再剪', input: '多個影片同錄音（最多 64 個來源）', output: '可編輯時間線：FCP7 XML（Resolve 用）同 OTIO；同主時間線對唔到嘅獨立錄音會自成一組，排喺後面', conditions: '用聲波相關對齊，並修正長錄音嘅時鐘漂移。合成測試（19 個來源、±50 ppm 漂移、一小時錄音）頭、中、尾誤差遠細過 1 格；真實 5 部 A 機、6 部 B 機同 8 支外錄嘅拍攝未經驗收。喺另一批真實素材試過，19 個來源只對到 12 個，其餘標「待處理」，冇標準答案可以核對。匯出嘅 XML 未喺 Resolve 入面開過；多機頁面未做實機點擊驗收。', evidence: 'candidate' },
+    { id: 'sync-pending', category: 'sync', status: 'experimental', title: '待確認片段', situation: '有啲片段對唔到', input: '同步結果', output: '已確認嘅繼續；未確認嘅標示「待處理」，列出原因同引擎估計嘅候選位置（唔會自動套用）；每個待處理來源可以排除、手動打位置，或者用候選值', conditions: '永遠唔會靜靜雞丟棄或者當已同步；有待處理來源嗰陣，完整匯出前要你逐個處理或者明確排除。分開錄嘅場面會變成另一組排喺主時間線後面，組同組之間嘅位置冇量度過。待處理嘅介面未做實機點擊驗收。', evidence: 'candidate' },
+    { id: 'sync-audio-pick', category: 'sync', status: 'dev', title: '自動揀最清楚嘅收音', situation: '同一段有幾支咪', input: '各支咪嘅獨立音軌', output: '匯出嘅 XML 有一條自動揀每秒最清楚收音嘅對白軌，每支咪嘅獨立音軌靜音保留，每個來源有音量基準', conditions: '只做咗揀咪同音量基準；降噪未做，亦未做逐段開關。喺真實素材試過音量平衡會將所有來源推到最大增益（+12 dB），未修。喺合成素材測過，未喺 Resolve 試過。', evidence: 'candidate' },
+    { id: 'camman-obs-switch', category: 'camman', status: 'experimental', title: 'OBS 自動轉鏡頭', situation: '直播或錄影時想跟講者轉機位', input: '已註冊講者、OBS 場景對應', output: '按講者切換 OBS 場景；未確定講者嗰陣切去指定全景', conditions: '一定有浮動停止掣同全域快捷鍵（⌃⌥⌘Esc）即時停；預設穩定模式（最短鏡頭 3 秒、連續兩次確認先轉、10 秒冇人講切全景），可以手動鎖定。用模擬 OBS 同真實訪談錄音重播測過；未連過真正嘅 OBS、相機或直播。多人同時講嘅情況現場偵測唔到，除非後端標示為未確定。', evidence: 'candidate' },
+    { id: 'camman-key-macro', category: 'camman', status: 'experimental', title: '按鍵輸出（按鍵精靈）', situation: '要驅動 OBS 以外嘅其他 App', input: '講者轉換事件', output: '向你揀嘅一個 App 送出你設定嘅快捷鍵；可以另設一個全景快捷鍵', conditions: '預設關閉，需要輔助使用權限；同樣受停止掣控制。只用單元測試測過，未喺真實 App 入面收過按鍵。', evidence: 'candidate' },
+    { id: 'live-session-archive', category: 'live', status: 'experimental', title: '即時字幕紀錄', situation: '用完即時字幕想翻睇', input: '即時字幕 session', output: '本機可重開紀錄', conditions: '只保存字幕同 AI 提示嘅文字，唔保存原始錄音；可以喺「已保存即時字幕記錄」重開。', evidence: 'historical' },
+    { id: 'color-log709', category: 'color', status: 'experimental', title: 'Log 一鍵轉 Rec.709', situation: 'Sony、Canon、Nikon、Panasonic Log 素材', input: 'Log 影片同相機 Log 類型（Sony S-Log3、Canon Log 2／3、Nikon N-Log、Panasonic V-Log）', output: 'Rec.709 預覽、.cube LUT，同套用到匯出嘅影片', conditions: '用相機廠公佈嘅公式，並同 colour-science 對過；用合成素材同 ffmpeg 試過預覽同燒入，輸入範圍可自動偵測或者手動揀。未試過真實相機素材，調色面板未喺螢幕上實測。預覽接近匯出結果，唔係逐像素一樣。唔係完整調色軟件，最終顏色要喺你嘅剪片軟件確認。', evidence: 'candidate' },
+    { id: 'color-basic-grade', category: 'color', status: 'experimental', title: '基本調色', situation: '輕微修正顏色', input: '影片', output: '白平衡、曝光、對比調整；揀咗相機 Log 嗰陣，調整會一齊做入 LUT', conditions: '只做基本調整。為咗保留高光細節，冇調整嗰陣漫反射白大約喺 214／255。用合成素材測過，未用真實素材，面板滑桿未喺螢幕上實測。', evidence: 'candidate' },
+    { id: 'color-xml-lut', category: 'color', status: 'experimental', title: 'FCP7 XML 加 LUT 註解', situation: '交剪前想將 Log 轉換帶入剪片軟件', input: '任何 FCP7 XML（例如 Timeline Sync 或 AI 粗剪匯出）同相機 Log 類型', output: '「檔名-color.xml」同一個 .cube，由你揀位置儲存', conditions: 'LUT 係以註解形式寫入 XML，唔會自動套用，要喺剪片軟件載入 .cube；唔會改你嘅原檔。用 Timeline Sync 同 AI 粗剪匯出嘅 XML 測過可以註解；未喺 Resolve 入面開過。', evidence: 'candidate' },
+    { id: 'model-picker', category: 'settings', status: 'experimental', title: '按記憶體預設模型', situation: '第一次開 App', input: '你部 Mac 嘅統一記憶體', output: '16GB 或以下預設較細嘅轉錄模型（Qwen3-ASR 0.6B）；即時字幕用嘅 Whisper 模型要自己剔先下載', conditions: '喺開發 Mac 全新啟動試過設定頁，並真係下載咗 0.6B 同用佢轉錄一段。記憶體較大嘅 Mac 維持原本 1.7B 預設，未喺其他記憶體級別實測。新模型通知同一鍵切換未做；之前已經揀過模型嘅唔會被改。', evidence: 'candidate' },
+    { id: 'agent-connect', category: 'settings', status: 'experimental', title: 'AI Agent 一鍵連接', situation: '想俾 Claude、Codex、Cursor 直接叫 Twilight', input: '放咗喺 Applications 嘅 Twilight.app', output: '自動備份你嘅 agent 設定，再加入 twilight server（用 App 內置 Python）；Claude Desktop 另有 .mcpb 擴充', conditions: '用暫存 HOME 喺真正嘅 App 包入面測過 Claude Desktop、Cursor、Codex 設定嘅寫入同移除；未撳過 App 入面個掣，亦未有真實 agent 載入過。搬咗 App 位置要再連接一次，喺 App Translocation 位置會拒絕。候選版另加 AI 粗剪、Timeline Sync、調色嘅 MCP 工具，只用合成素材測過。', evidence: 'candidate' },
+    { id: 'portable-runtime', category: 'settings', status: 'experimental', title: '免 Homebrew 可攜式安裝', situation: '喺另一部 Mac 直接用', input: '下載嘅 App ZIP', output: '拖入 Applications 就可以開', conditions: '0.9.0 目標。候選包喺開發 Mac 用清空環境變數嘅方式跑過一次真實轉錄，可攜式檢查 19 項通過、0 項失敗。未喺第二部乾淨 Mac 試過；Gatekeeper「仍要打開」流程，同覆蓋舊版安裝後權限保留，都未測。', evidence: 'candidate' },
     { id: 'signed-notarized', category: 'settings', status: 'roadmap', title: 'Developer ID 簽署同 Apple 公證', situation: '唔想每次都撳 Open Anyway', input: '正式簽署版本', output: '正常開啟，唔使手動允許', conditions: '目前未做；而家版本係 ad-hoc 簽署。', evidence: 'none' },
     { id: 'background-mode', category: 'settings', status: 'roadmap', title: '背景按需運行', situation: '唔想 App 長開食記憶體', input: '你開始嘅工作', output: '做完釋放模型記憶體', conditions: '永遠唔會自動繼續你暫停咗嘅工作。', evidence: 'none' },
     { id: 'ipad-iphone', category: 'settings', status: 'roadmap', title: 'iPad／iPhone 版', situation: '喺流動裝置用', input: '-', output: '-', conditions: '第二階段（V2）；而家只有 Apple Silicon Mac 版。', evidence: 'none' }
@@ -149,18 +155,18 @@ export const catalog = {
     intro: '網站唔會暗示以下功能已存在。',
     status: '未提供',
     items: [
-      { id: 'gimbal-control', title: '相機／gimbal 自動追蹤控制', note: 'Twilight 唔會控制相機或 gimbal；LazyCamman 提供嘅係講者提示，OBS 自動轉鏡頭開發中。' },
+      { id: 'gimbal-control', title: '相機／gimbal 自動追蹤控制', note: 'Twilight 唔會控制相機或 gimbal；LazyCamman 提供嘅係講者提示，同切換 OBS 場景（實驗性，未連過真正嘅 OBS）。' },
       { id: 'mobile-background', title: '電話／iPad 背景運行', note: '而家係 Mac App；未提供手機背景偵測或遙控 B 機。' },
-      { id: 'multicam-sync', title: '自動多機音訊同步與剪輯 XML', note: '已發佈版本未提供；正喺 Timeline Sync 開發中，未驗收前唔當已有。' }
+      { id: 'multicam-sync', title: '經真實多機拍攝驗收嘅自動同步與剪輯 XML', note: 'Timeline Sync 已有實驗性版本（見功能表），但未用真實多機拍攝驗收，匯出嘅 XML 亦未喺 Resolve 入面開過；驗收前唔好當已經可靠。' }
     ]
   }
 };
 
 // The three features Yin insists on. Order matters: shown first everywhere.
 export const core = [
-  { id: 'camman', name: 'LazyCamman', title: '邊個講，鏡頭就跟邊個。', body: '先逐位註冊聲音，再按講者提示；下一步係自動轉 OBS 鏡頭，一定有即時停止掣。', features: ['camman-switch-unknown', 'camman-obs-switch'], guide: 'guides.html#lazycamman' },
-  { id: 'firstcut', name: 'AI First Cut', title: '幾粒鐘素材，變一條可以改嘅粗剪。', body: '講低目標長度，本機模型按意思揀內容，砌成可以再剪嘅時間線，匯出 XML 同 SRT。', features: ['ai-first-cut', 'firstcut-locks'], guide: 'guides.html#first-cut' },
-  { id: 'sync', name: 'Timeline Sync', title: '多機多咪，用聲波對返齊。', body: '開源版嘅 PluralEyes 思路：聲波對齊、修正漂移；對唔到嘅片段清楚標示待處理，唔會扮已同步。', features: ['timeline-sync', 'sync-pending'], guide: 'guides.html#timeline-sync' }
+  { id: 'camman', name: 'LazyCamman', title: '邊個講，鏡頭就跟邊個。', body: '先逐位註冊聲音，再按講者提示。OBS 自動轉鏡頭已有實驗性版本，一定有浮動停止掣同全域快捷鍵；未連過真正嘅 OBS，現場未驗收。', features: ['camman-switch-unknown', 'camman-obs-switch'], guide: 'guides.html#lazycamman' },
+  { id: 'firstcut', name: 'AI First Cut', title: '幾粒鐘素材，變一條可以改嘅粗剪。', body: '講低目標長度，按意思揀內容，砌成可以再剪嘅時間線，匯出 FCP7 XML 同 SRT。冇本機模型就用離線評分；實驗性，XML 未喺 Resolve 開過。', features: ['ai-first-cut', 'firstcut-locks'], guide: 'guides.html#first-cut' },
+  { id: 'sync', name: 'Timeline Sync', title: '多機多咪，用聲波對返齊。', body: '開源版嘅 PluralEyes 思路：聲波對齊、修正漂移；對唔到嘅片段清楚標示待處理，唔會扮已同步。實驗性：合成素材測過，真實多機拍攝未驗收。', features: ['timeline-sync', 'sync-pending'], guide: 'guides.html#timeline-sync' }
 ];
 
 export function featureById(id, features = catalog.features) {

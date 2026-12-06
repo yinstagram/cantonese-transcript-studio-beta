@@ -46,7 +46,6 @@ test('whole suite passes after the documented release flip (synthetic ready rele
     [/sizeLabel: PLACEHOLDER,/, "sizeLabel: '約 400MB',"],
     [/sha256: PLACEHOLDER,/, `sha256: '${'c'.repeat(64)}',`],
     [/shaUrl: PLACEHOLDER,/, `shaUrl: '${base}Twilight-0.9.0-arm64.zip.sha256',`],
-    [/notes: \[PLACEHOLDER\],/, "notes: ['改名 Twilight。', '可攜式安裝，拖入 Applications 就用到。'],"],
     [/url: PLACEHOLDER,/, `url: '${base}Twilight-0.9.0.mcpb',`],
     [/sha256: PLACEHOLDER,/, `sha256: '${'d'.repeat(64)}',`]
   ];

@@ -65,7 +65,7 @@
             <div class="tw-guide-head"><h2 class="tw-h2" id="g1">第一次轉錄</h2><span data-status-of="media-import"></span></div>
             <div class="tw-prose">
               <ol>
-                <li>開 Twilight。<span data-bake="release:model-first-run">第一次用要先準備好轉錄模型（需要網絡，之後轉錄喺本機做）。</span>按記憶體揀模型嘅狀態：<span data-bake="status:model-picker">開發中</span>。</li>
+                <li>開 Twilight。<span data-bake="release:model-first-run">第一次用要先準備好轉錄模型（需要網絡，之後轉錄喺本機做）。</span>按記憶體預設模型（16GB 或以下預設較細嘅 0.6B）嘅狀態：<span data-bake="status:model-picker">實驗性</span>。</li>
                 <li>將錄音或者影片拖入視窗，或者撳「匯入」揀檔案。可以一次放幾個，佢會排隊。</li>
                 <li>預計有幾多個講者就填幾多個；唔肯定可以留空。</li>
                 <li>等進度完成。完成唔代表一定啱，請睇低信心提示，優先覆核。</li>
@@ -92,35 +92,38 @@
           <article class="tw-guide" id="timeline-sync" aria-labelledby="g3">
             <div class="tw-guide-head"><h2 class="tw-h2" id="g3">Timeline Sync</h2><span data-status-of="timeline-sync"></span></div>
             <div class="tw-prose">
-              <p>用聲波對齊多部機同外錄（類似 PluralEyes 嘅做法），然後匯出可以再剪嘅時間線。<span data-bake="flow:timeline-sync">未發佈（開發中）。以下係設計流程，發佈之後以 App 為準：</span></p>
+              <p>用聲波對齊多部機同外錄（類似 PluralEyes 嘅做法），然後匯出可以再剪嘅時間線。<span data-bake="flow:timeline-sync">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span></p>
               <ol>
-                <li>將所有機位同錄音機檔案放入同一個 Sync project。目標係接受 19 個或以上來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。</li>
-                <li>開始對齊。對到嘅片段會標「已確認」，連長錄音嘅時鐘漂移一齊修正。</li>
-                <li>對唔到嘅片段會標「待處理」。佢哋唔會被靜靜雞丟走，亦唔會當成已同步。</li>
-                <li>完整匯出之前，每個待處理片段都要你手動對好，或者明確排除。</li>
-                <li>匯出 FCP7 XML，喺 DaVinci Resolve 開。之後再支援其他格式。</li>
+                <li>喺「多機同步」頁將所有機位同錄音機檔案放入同一個 project，最多 64 個來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。揀一個做參考，佢只係時間線嘅起點。</li>
+                <li>開始對齊。對得實嘅來源會標「已確認」，連長錄音嘅時鐘漂移一齊修正；背景做，離開呢頁再返嚟，進度同結果都仲喺度。</li>
+                <li>對唔到嘅來源會標「待處理」，同埋講明原因，仲會顯示引擎估計嘅候選位置（唔會自動套用）。佢哋唔會被靜靜雞丟走，亦唔會當成已同步。</li>
+                <li>同主時間線對唔到、但互相對到嘅來源（例如另一場嘅錄音）會自成一組，排喺主時間線後面；組同組之間嘅位置冇量度過。</li>
+                <li>每個待處理來源可以「排除呢個來源」、手動打秒數，或者用候選值。完整匯出前，所有待處理來源都要處理或者明確排除，唔會靜靜雞跳過。</li>
+                <li>匯出 FCP7 XML（DaVinci Resolve 用）同 OTIO。XML 入面有一條自動揀每秒最清楚收音嘅對白軌，每支咪嘅獨立音軌靜音保留。</li>
               </ol>
-              <p>目標精度係頭、中、尾誤差唔超過 1 格；未經真實多機素材驗收之前，唔當已經做到。</p>
+              <p>合成測試（19 個來源、±50 ppm 漂移、一小時錄音）嘅頭、中、尾誤差遠細過 1 格。真實素材試過只對到一部份來源，其餘標「待處理」，冇標準答案核對；真實多機拍攝同 Resolve 匯入都未驗收，所以亦唔當已經做到。降噪未做，音量平衡喺真實素材試過偏大，未修。</p>
             </div>
           </article>
 
           <article class="tw-guide" id="first-cut" aria-labelledby="g4">
             <div class="tw-guide-head"><h2 class="tw-h2" id="g4">AI First Cut</h2><span data-status-of="ai-first-cut"></span></div>
             <div class="tw-prose">
-              <p>放入影音，講低目標長度，本機模型按意思揀值得留嘅內容，砌出一條可以喺 App 入面再改嘅粗剪。<span data-bake="flow:ai-first-cut">未發佈（開發中）。以下係設計流程，發佈之後以 App 為準：</span></p>
+              <p>放入影音，講低目標長度，按意思揀值得留嘅內容（本機模型已載入就用模型評分，否則用離線評分），砌出一條可以喺 App 入面再改嘅粗剪。<span data-bake="flow:ai-first-cut">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span></p>
               <ol>
-                <li>放入影片同音訊，揀目標長度。</li>
+                <li>先將影片同音訊轉錄完成，然後喺「AI 粗剪」頁揀呢啲 job，再揀目標長度。</li>
                 <li>揀次序：「保留原順序」或者「按主題重排」。</li>
-                <li>預設意思完整優先；要嚴格對準長度可以另外開。預設節奏自然，想緊湊啲可以揀緊湊模式。</li>
+                <li>預設意思完整優先；要嚴格對準長度可以另外開，但逐字稿分段太粗（每段約 23 秒）嗰陣做唔到 ±2 秒，會顯示警告。預設節奏自然，想緊湊啲可以揀緊湊模式。</li>
                 <li>可以先睇大綱，或者直接出可以播嘅粗剪。</li>
                 <li>每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。</li>
-                <li>匯出 XML（Resolve／Premiere／FCP）同 SRT，兩者用同一條時間線。</li>
+                <li>匯出 FCP7 XML（DaVinci Resolve 用）、OTIO 同 SRT，XML 同 SRT 用同一條時間線。Premiere 同 FCP 未測。</li>
               </ol>
               <h3>幾樣要知</h3>
               <ul>
                 <li>「必留」同「排除」係選項。必留內容同嚴格長度有衝突時會提你，唔會靜靜雞刪走。</li>
                 <li>唔會自動揀 B-roll。</li>
                 <li>單一全景機位：你為每個講者設定裁切；多機：你自己揀用邊部機。</li>
+                <li>冇本機模型已載入嗰陣，用離線評分揀內容（睇字句同講者分佈，唔係按意思理解）。要用模型評分，先開好本機模型，或者剔「需要時載入 Gemma 4 E2B」；載入唔到會自動轉返離線評分。</li>
+                <li>喺真實訪談素材試過後端剪出嘅粗剪，XML 未喺 Resolve、Premiere 或 FCP 開過，介面亦未做實機點擊驗收，所以標「實驗性」。</li>
                 <li>加新素材時，預設只分析新素材，保留你改過嘅剪接、字幕同鎖定；亦可以「用新素材再剪一版」，舊版本可以重開比較。</li>
               </ul>
             </div>
@@ -138,20 +141,22 @@
                 <li>全部完成先可以撳「開始」。畫面會顯示邊個講緊同轉人提示；未有把握就顯示「未確定」。</li>
               </ol>
               <p>聲音特徵加密存喺本機，只用嚟比較呢個 project 入面嘅講者，唔係身份認證。邊啲人入講者庫由你逐個 project 決定。</p>
-              <h3>OBS 自動轉鏡頭（<span data-bake="status:camman-obs-switch">開發中</span>）</h3>
-              <p data-bake="flow:camman-obs-switch">未發佈（開發中）。以下係設計流程，發佈之後以 App 為準：</p>
+              <h3>OBS 自動轉鏡頭（<span data-bake="status:camman-obs-switch">實驗性</span>）</h3>
+              <p data-bake="flow:camman-obs-switch">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</p>
               <ul>
-                <li>按講者切換 OBS 場景；未確定或者多人同時講，就切去你指定嘅全景鏡頭。</li>
-                <li>一定有浮動停止掣同全域快捷鍵，一撳即停。</li>
-                <li>預設穩定模式，可以手動鎖定某個鏡頭。</li>
+                <li>按講者切換 OBS 場景；未確定講者嗰陣，切去你指定嘅全景鏡頭。多人同時講暫時偵測唔到，除非後端標示為未確定。</li>
+                <li>一定有浮動停止掣同全域快捷鍵（⌃⌥⌘Esc），一撳即停；停咗唔會自己再啟動。</li>
+                <li>預設穩定模式：最短鏡頭 3 秒、連續兩次確認先轉、避免 A→B→A 來回跳、10 秒冇人講切全景；可以手動鎖定某個鏡頭。</li>
+                <li>驅動 OBS 以外嘅 App，用按鍵精靈模式：預設關閉，要輔助使用權限，亦可以另設一個全景快捷鍵。</li>
               </ul>
+              <p>只用模擬 OBS 同真實訪談錄音重播測過，未連過真正嘅 OBS、相機或現場拍攝，所以第一次現場用請預先彩排。</p>
             </div>
           </article>
 
           <article class="tw-guide" id="color" aria-labelledby="g6">
             <div class="tw-guide-head"><h2 class="tw-h2" id="g6">調色</h2><span data-status-of="color-log709"></span></div>
             <div class="tw-prose">
-              <p><span data-bake="flow:color-log709">未發佈（開發中）。以下係設計流程，發佈之後以 App 為準：</span>揀相機 Log（Sony、Canon、Nikon、Panasonic），一鍵轉 Rec.709 預覽；再微調白平衡、曝光同對比。呢個係基本調整，唔係完整調色軟件，最終顏色請喺你嘅剪片軟件確認。</p>
+              <p><span data-bake="flow:color-log709">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span>揀相機 Log（Sony S-Log3、Canon Log 2／3、Nikon N-Log、Panasonic V-Log），一鍵轉 Rec.709 預覽；再微調白平衡、曝光同對比，可以匯出 .cube，或者將 LUT 註解加入任何 FCP7 XML（唔會自動套用，要喺剪片軟件載入）。公式用相機廠公佈嘅，同 colour-science 對過；只用合成素材試過，未試過真實相機素材，面板亦未喺螢幕上實測。呢個係基本調整，唔係完整調色軟件，最終顏色請喺你嘅剪片軟件確認。</p>
             </div>
           </article>
 

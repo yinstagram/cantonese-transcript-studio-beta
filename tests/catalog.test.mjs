@@ -23,12 +23,23 @@ const requiredFeatures = [
   'ai-first-cut', 'firstcut-locks', 'firstcut-versions',
   'timeline-sync', 'sync-pending', 'sync-audio-pick',
   'camman-obs-switch', 'camman-key-macro', 'live-session-archive',
-  'color-log709', 'color-basic-grade',
-  'model-picker', 'portable-runtime', 'signed-notarized', 'background-mode', 'ipad-iphone'
+  'color-log709', 'color-basic-grade', 'color-xml-lut',
+  'model-picker', 'agent-connect', 'portable-runtime', 'signed-notarized', 'background-mode', 'ipad-iphone'
 ];
-// Features that already shipped in a published build. Everything else must be
-// dev or roadmap until the coordinator moves it after a real verification.
+// Features that already shipped in a published build (Build 74 and earlier).
 const shippedFeatures = new Set(requiredFeatures.slice(0, 30).concat(['natural-sentence-break', 'telegram-download', 'live-session-archive']));
+// Features that exist only in the 0.9.0 (Build 75) candidate. Statuses come from
+// the 2026-12-07 lane reports and review verdicts: built and tested here with
+// synthetic or limited real material, never field-validated, so never 'beta'.
+const candidateFeatures = new Set([
+  'ai-first-cut', 'firstcut-locks', 'firstcut-versions',
+  'timeline-sync', 'sync-pending', 'sync-audio-pick',
+  'camman-obs-switch', 'camman-key-macro',
+  'color-log709', 'color-basic-grade', 'color-xml-lut',
+  'model-picker', 'agent-connect', 'portable-runtime'
+]);
+// Not built at all.
+const plannedFeatures = new Set(['text-based-cut', 'whatsapp-voice', 'signed-notarized', 'background-mode', 'ipad-iphone']);
 
 test('catalog covers every required category without duplicates', () => {
   assert.deepEqual(catalog.categories.map(category => category.id), requiredCategories);
@@ -50,13 +61,21 @@ test('every feature uses the same four-field public format', () => {
       assert.equal(typeof feature[key], 'string', `${feature.id}.${key}`);
       assert.ok(feature[key].trim().length > 0, `${feature.id}.${key}`);
     }
-    assert.ok(['implemented', 'historical', 'limited', 'none'].includes(feature.evidence), feature.id);
+    assert.ok(['implemented', 'historical', 'limited', 'candidate', 'none'].includes(feature.evidence), feature.id);
     assert.ok(statusOrder.includes(feature.status), `${feature.id}.status`);
-    if (!shippedFeatures.has(feature.id)) {
-      assert.ok(['dev', 'roadmap'].includes(feature.status), `${feature.id} has not shipped, so it cannot be ${feature.status}`);
-      assert.equal(feature.evidence, 'none', `${feature.id} has no shipped evidence`);
+    if (candidateFeatures.has(feature.id)) {
+      // Built in the candidate, never published or field-validated: at most experimental.
+      assert.equal(feature.evidence, 'candidate', `${feature.id} is a Build 75 candidate feature`);
+      assert.ok(['experimental', 'dev'].includes(feature.status), `${feature.id} is unpublished and unvalidated, so it cannot be ${feature.status}`);
+      // The limits must be written down: every candidate feature says what was NOT tested.
+      assert.match(feature.conditions, /未/, `${feature.id} must state what is not verified`);
+    } else if (plannedFeatures.has(feature.id)) {
+      assert.ok(['dev', 'roadmap'].includes(feature.status), `${feature.id} is not built, so it cannot be ${feature.status}`);
+      assert.equal(feature.evidence, 'none', `${feature.id} has no evidence`);
+    } else {
+      assert.ok(shippedFeatures.has(feature.id), `${feature.id} must be classed as shipped, candidate or planned`);
     }
-    if (feature.evidence === 'none') assert.notEqual(feature.status, 'beta', `${feature.id}: beta needs evidence`);
+    if (['none', 'candidate'].includes(feature.evidence)) assert.notEqual(feature.status, 'beta', `${feature.id}: beta needs published-build evidence`);
   }
   const historical = catalog.features.filter(feature => feature.evidence === 'historical').map(feature => feature.id);
   assert.deepEqual(historical, [
