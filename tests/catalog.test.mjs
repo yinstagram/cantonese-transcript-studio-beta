@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { catalog, featuresByCategory } from '../features.js';
+import { catalog, featuresByCategory, statuses, statusOrder, core, featureById } from '../features.js';
 
 const requiredCategories = [
   'import', 'review', 'dictionary', 'editing', 'style',
-  'outputs', 'insights', 'live', 'camman', 'settings'
+  'outputs', 'insights', 'live', 'camman', 'firstcut', 'sync', 'color', 'settings'
 ];
 
 const requiredFeatures = [
@@ -18,8 +18,17 @@ const requiredFeatures = [
   'ai-insights', 'concept-explanation',
   'live-captions', 'live-light-qa', 'interview-coach',
   'camman-project-enroll', 'camman-switch-unknown',
-  'local-api-shortcuts', 'mcp-native', 'models-hardware', 'local-network-boundary'
+  'local-api-shortcuts', 'mcp-native', 'models-hardware', 'local-network-boundary',
+  'natural-sentence-break', 'text-based-cut', 'telegram-download', 'whatsapp-voice',
+  'ai-first-cut', 'firstcut-locks', 'firstcut-versions',
+  'timeline-sync', 'sync-pending', 'sync-audio-pick',
+  'camman-obs-switch', 'camman-key-macro', 'live-session-archive',
+  'color-log709', 'color-basic-grade',
+  'model-picker', 'portable-runtime', 'signed-notarized', 'background-mode', 'ipad-iphone'
 ];
+// Features that already shipped in a published build. Everything else must be
+// dev or roadmap until the coordinator moves it after a real verification.
+const shippedFeatures = new Set(requiredFeatures.slice(0, 30).concat(['natural-sentence-break', 'telegram-download', 'live-session-archive']));
 
 test('catalog covers every required category without duplicates', () => {
   assert.deepEqual(catalog.categories.map(category => category.id), requiredCategories);
@@ -41,12 +50,40 @@ test('every feature uses the same four-field public format', () => {
       assert.equal(typeof feature[key], 'string', `${feature.id}.${key}`);
       assert.ok(feature[key].trim().length > 0, `${feature.id}.${key}`);
     }
-    assert.ok(['implemented', 'historical', 'limited'].includes(feature.evidence), feature.id);
+    assert.ok(['implemented', 'historical', 'limited', 'none'].includes(feature.evidence), feature.id);
+    assert.ok(statusOrder.includes(feature.status), `${feature.id}.status`);
+    if (!shippedFeatures.has(feature.id)) {
+      assert.ok(['dev', 'roadmap'].includes(feature.status), `${feature.id} has not shipped, so it cannot be ${feature.status}`);
+      assert.equal(feature.evidence, 'none', `${feature.id} has no shipped evidence`);
+    }
+    if (feature.evidence === 'none') assert.notEqual(feature.status, 'beta', `${feature.id}: beta needs evidence`);
   }
   const historical = catalog.features.filter(feature => feature.evidence === 'historical').map(feature => feature.id);
   assert.deepEqual(historical, [
-    'dictionary-memory', 'subtitle-translation', 'ass-export', 'burned-mp4'
+    'dictionary-memory', 'subtitle-translation', 'ass-export', 'burned-mp4',
+    'natural-sentence-break', 'live-session-archive'
   ]);
+});
+
+test('status vocabulary is the four honest badges', () => {
+  assert.deepEqual(statusOrder, ['beta', 'experimental', 'dev', 'roadmap']);
+  assert.deepEqual(statusOrder.map(s => statuses[s].label), ['已可用 Beta', '實驗性', '開發中', '路線圖']);
+  for (const s of statusOrder) assert.ok(statuses[s].note.length > 10);
+});
+
+test('the three core features are highlighted and point at real features and guides', async () => {
+  assert.deepEqual(core.map(item => item.name), ['LazyCamman', 'AI First Cut', 'Timeline Sync']);
+  const guides = await readFile('guides.html', 'utf8');
+  for (const item of core) {
+    assert.ok(catalog.categories.some(category => category.id === item.id), item.id);
+    for (const id of item.features) assert.ok(featureById(id), `${item.id} -> ${id}`);
+    const anchor = item.guide.split('#')[1];
+    assert.ok(guides.includes(`id="${anchor}"`), `guide anchor ${anchor}`);
+  }
+  // Timeline Sync must keep the never-silently-drop promise visible.
+  assert.match(featureById('sync-pending').conditions, /唔會靜靜雞丟棄/);
+  assert.match(featureById('camman-obs-switch').conditions, /停止掣/);
+  assert.match(featureById('firstcut-locks').conditions, /唔會靜靜雞刪走必留/);
 });
 
 test('not-provided roadmap items stay outside shipped feature claims', () => {
@@ -61,20 +98,16 @@ test('not-provided roadmap items stay outside shipped feature claims', () => {
   assert.match(catalog.boundary, /未逐項重新驗證/);
 });
 
-test('website markup renders the catalog from the single feature authority', async () => {
-  const html = await readFile('index.html', 'utf8');
-  const app = await readFile('app.js', 'utf8');
-  const styles = await readFile('styles.css', 'utf8');
-  assert.ok(html.includes('id="catalog"'));
-  assert.ok(html.includes('id="catalog-list"'));
-  assert.ok(html.includes('id="not-provided-items"'));
-  assert.ok(html.includes('id="agent-mcp"'));
-  assert.ok(app.includes("from './features.js'"));
-  assert.ok(app.includes('featuresByCategory(category.id)'));
-  assert.ok(app.includes("evidenceLabels[feature.evidence]"));
-  assert.ok(styles.includes('.catalog-category'));
-  assert.ok(styles.includes('.not-provided'));
-  assert.ok(styles.includes('.mcp-section'));
+test('features page renders the catalog from the single feature authority', async () => {
+  const html = await readFile('features.html', 'utf8');
+  const site = await readFile('site.js', 'utf8');
+  for (const hook of ['status-filter', 'status-legend', 'core', 'categories', 'not-provided']) {
+    assert.ok(html.includes(`data-render="${hook}"`), hook);
+  }
+  assert.ok(site.includes("from './features.js'"));
+  assert.ok(site.includes("mount('categories', categorySections(catalog, core))"));
+  const download = await readFile('download.html', 'utf8');
+  assert.ok(download.includes('id="agent-mcp"'));
 });
 
 test('every category has a concise animated demonstration', () => {
@@ -97,22 +130,6 @@ test('every category has a concise animated demonstration', () => {
   for (const output of Object.values(importDemo.modeOutputs)) assert.match(output, /示意|^MP4|^M4A|^SRT/);
 });
 
-test('animated feature demos render once and honor reduced motion', async () => {
-  const html = await readFile('index.html', 'utf8');
-  const app = await readFile('app.js', 'utf8');
-  const styles = await readFile('styles.css', 'utf8');
-
-  assert.ok(html.includes('id="feature-demo-grid"'));
-  assert.ok(app.includes('function demoVisual(id)'));
-  assert.ok(app.includes('renderFeatureDemos();'));
-  for (const category of catalog.categories) {
-    assert.ok(app.includes(`if (id === '${category.id}')`), category.id);
-  }
-  assert.match(app, /data-open-category="\$\{category\.id\}"/);
-  assert.match(styles, /animation:bPacket 10s/);
-  assert.match(styles, /@media\(prefers-reduced-motion:reduce\)/);
-  assert.match(styles, /animation:none!important/);
-});
 
 test('MCP feature describes direct agent access without overclaiming', () => {
   const feature = featuresByCategory('settings').find(item => item.id === 'mcp-native');
@@ -135,15 +152,11 @@ test('site provides the waveform favicon referenced by the page', async () => {
   assert.ok(favicon.isFile() && favicon.size > 100);
 });
 
-test('hero uses the illustration first and keeps the real screenshot secondary', async () => {
+test('hero shows the real screenshot with an honest caption', async () => {
   const html = await readFile('index.html', 'utf8');
-  const illustration = html.indexOf('assets/lazycamman-tutorial-short-poster.jpg');
-  const screenshot = html.indexOf('assets/cts-subtitle-editor.jpg');
-  assert.ok(illustration >= 0 && screenshot > illustration);
-  assert.match(html, /<figure class="hero-illustration">/);
-  assert.match(html, /動畫示意/);
   assert.ok(html.includes('id="open-screenshot"'));
-  assert.match(html, /<h3 id="feature-demos-title">由輸入，到你要嘅輸出。<\/h3>/);
-  assert.ok(html.includes('class="quick-flow"'));
+  assert.ok(html.includes('assets/cts-subtitle-editor.jpg'));
+  assert.match(html, /真實 App 畫面/);
+  assert.match(html, /其餘兩格係示意圖，唔係產品畫面/);
   assert.ok(!html.includes('B 風格'));
 });

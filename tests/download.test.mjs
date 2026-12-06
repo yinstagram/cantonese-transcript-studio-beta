@@ -54,7 +54,7 @@ test('friend beta install guidance is concise, safe, and complete', () => {
   assert.equal(download.warning, '內部更新包，未經 Apple 公證；需要已有 beta runtime。');
   assert.match(download.damagedWarning, /已損壞|惡意軟件/);
   assert.match(download.damagedWarning, /唔好繼續開啟/);
-  assert.match(download.damagedWarning, /聯絡 Yin/);
+  assert.match(download.damagedWarning, /GitHub Issues/);
   assert.equal(download.supportUrl, 'https://support.apple.com/zh-hk/102445');
   assert.equal(content.beta.updates.length, 5);
   assert.match(content.beta.updates[0], /MCP v1 上線/);
@@ -75,15 +75,14 @@ test('friend beta install guidance is concise, safe, and complete', () => {
 });
 
 test('markup keeps download metadata in one file and noscript honest', async () => {
-  const html = await readFile('index.html', 'utf8');
+  const html = await readFile('download.html', 'utf8');
   const app = await readFile('app.js', 'utf8');
   const styles = await readFile('styles.css', 'utf8');
-  const share = await stat('assets/cts-share-v0.8.24.jpg');
+  const share = await stat('assets/twilight-share.png');
   assert.ok(share.isFile());
-  assert.ok(share.size > 50000);
+  assert.ok(share.size > 20000);
   const ctaCount = (html.match(/data-download-cta/g) || []).length;
-  assert.equal(ctaCount, 2);
-  assert.ok(html.includes('id="download-hero"'));
+  assert.equal(ctaCount, 1);
   assert.ok(html.includes('id="download-beta"'));
   assert.ok(html.includes('id="install-steps"'));
   assert.ok(html.includes('id="download-walkthrough"'));
@@ -98,12 +97,10 @@ test('markup keeps download metadata in one file and noscript honest', async () 
   assert.ok(html.includes('id="mcp-steps"'));
   assert.ok(html.includes('id="mcp-tools"'));
   assert.ok(html.includes('未有 OTA 自動更新'));
-  assert.ok(html.includes('assets/cts-share-v0.8.24.jpg'));
+  assert.ok(html.includes('assets/twilight-share.png'));
   assert.ok(!html.includes('cts-share-v0.8.22'));
   assert.ok(!html.includes('assets/interview-guests.webp'));
-  assert.ok(html.includes('class="skip-link"'));
-  assert.match(styles, /\.skip-link\{top:10px;opacity:0;pointer-events:none;transform:translateY\(-180%\)\}/);
-  assert.match(styles, /\.skip-link:focus\{opacity:1;pointer-events:auto;transform:none\}/);
+  assert.ok(html.includes('class="tw-skip" href="#main"'));
   assert.ok(app.includes('renderInstallStep(0)'));
   assert.ok(app.includes('const INSTALL_TOTAL = 12000'));
   assert.ok(app.includes('function pauseInstall(fromUser = true)'));

@@ -77,10 +77,12 @@ test('O8 automatic gate is separated from human playback acceptance', async () =
 });
 
 test('queue section is navigable, rendered from one authority, and styled', async () => {
-  const html = await readFile('index.html', 'utf8');
+  const html = await readFile('roadmap.html', 'utf8');
   const app = await readFile('app.js', 'utf8');
   const styles = await readFile('styles.css', 'utf8');
-  assert.ok(html.includes('href="#queue"'));
+  assert.ok(html.includes('href="roadmap.html"'));
+  assert.ok(html.includes('<link rel="stylesheet" href="styles.css">'));
+  assert.ok(html.includes('<script type="module" src="app.js"></script>'));
   assert.ok(html.includes('id="queue"'));
   assert.ok(html.includes('id="queue-evidence-list"'));
   assert.ok(html.includes('id="queue-list"'));

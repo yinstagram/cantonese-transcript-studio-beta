@@ -378,3 +378,12 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
   .tw *, .tw *::before, .tw *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 @media print { .tw-header, .tw-footer, .tw-toc { display: none; } }
+
+/* Legacy-block alignment inside the new shell */
+.tw h1 br { display: inline; }
+.tw .wrap { width: min(1180px, 100% - 48px); }
+.tw #formats { padding-block: clamp(48px, 7vw, 88px); }
+.tw #formats .export-example { margin-top: 0; border-top: 0; padding-top: 0; }
+@media (max-width: 760px) { .tw .wrap { width: min(1180px, 100% - 32px); } }
+/* The demo app window stays a light "screen", like a screenshot of the Mac app. */
+.tw .app-demo { color: #202624; }
