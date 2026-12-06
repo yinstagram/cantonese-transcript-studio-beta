@@ -65,7 +65,7 @@
             <div class="tw-guide-head"><h2 class="tw-h2" id="g1">第一次轉錄</h2><span data-status-of="media-import"></span></div>
             <div class="tw-prose">
               <ol>
-                <li>開 Twilight。<span data-bake="release:model-first-run">第一次用要先準備好轉錄模型（需要網絡，之後轉錄喺本機做）。</span>按記憶體預設模型（16GB 或以下預設較細嘅 0.6B）嘅狀態：<span data-bake="status:model-picker">實驗性</span>。</li>
+                <li>開 Twilight。<span data-bake="release:model-first-run">第一次用要下載轉錄模型，App 會按你部 Mac 嘅記憶體建議大小（需要網絡，之後轉錄喺本機做）。</span>按記憶體預設模型（16GB 或以下預設較細嘅 0.6B）嘅狀態：<span data-bake="status:model-picker">實驗性</span>。</li>
                 <li>將錄音或者影片拖入視窗，或者撳「匯入」揀檔案。可以一次放幾個，佢會排隊。</li>
                 <li>預計有幾多個講者就填幾多個；唔肯定可以留空。</li>
                 <li>等進度完成。完成唔代表一定啱，請睇低信心提示，優先覆核。</li>
@@ -189,7 +189,7 @@
             <div class="tw-prose">
               <p>俾 Claude Code、Claude Desktop、Codex 或 Cursor 等本機 agent 直接叫 Twilight 轉錄同讀結果，唔使模擬撳 App。</p>
               <h3>0.9.0 起：一鍵連接</h3>
-              <p class="tw-muted" data-bake="release:mcp-090-note">0.9.0 發佈之後先適用；而家用緊 Build 74 嘅話，睇下面「Build 74 舊版設定」。</p>
+              <p class="tw-muted" data-bake="release:mcp-090-note">0.9.0 已發佈：用 App 入面嘅一鍵連接就得。</p>
               <ol>
                 <li>App → 設定 → Local API 啟用，按提示重開 App。</li>
                 <li>同一頁撳「一鍵連接 AI Agent」。App 會搵你部機已裝嘅 Claude Desktop、Claude Code、Codex 同 Cursor，先備份每個設定檔，再加入一個叫 <code>twilight</code> 嘅 MCP server。用 App 內置嘅 Python，唔使 <code>/usr/bin/python3</code>，唔使自己改設定檔。</li>
@@ -235,7 +235,7 @@
               <h3>話 App「已損壞」</h3>
               <p>唔好繼續開，亦唔好關閉系統保護。重新由官方頁面下載並核對 SHA-256；仍然一樣就喺 GitHub Issues 報告。</p>
               <h3>話「本機處理器未安裝完成」</h3>
-              <p>Build 74 係更新包，需要已裝 Build 55 或之後嘅 runtime。<span data-bake="release:fresh-mac">全新 Mac 請等 0.9.0 可攜式版。</span></p>
+              <p>Build 74 係更新包，需要已裝 Build 55 或之後嘅 runtime。<span data-bake="release:fresh-mac">全新 Mac 請直接下載 0.9.0 可攜式版。</span></p>
               <h3>轉錄好慢或者卡住</h3>
               <p>關閉其他食記憶體嘅 App（特別係其他本機 AI 模型），或者喺設定揀較細嘅模型。16GB Mac 建議用細模型。</p>
               <h3>MCP 連唔到</h3>

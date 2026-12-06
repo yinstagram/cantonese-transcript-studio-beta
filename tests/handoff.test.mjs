@@ -38,21 +38,26 @@ test('whole suite passes after the documented release flip (synthetic ready rele
   const contentPath = join(dir, 'content.js');
   let js = await readFile(contentPath, 'utf8');
   const base = 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.0-build75/';
-  const fills = [
-    [/ready: false,/, 'ready: true,'],
-    [/date: PLACEHOLDER,/, "date: '2026-12-08',"],
-    [/url: PLACEHOLDER,/, `url: '${base}Twilight-0.9.0-arm64.zip',`],
-    [/fileName: PLACEHOLDER,/, "fileName: 'Twilight-0.9.0-arm64.zip',"],
-    [/sizeLabel: PLACEHOLDER,/, "sizeLabel: '約 400MB',"],
-    [/sha256: PLACEHOLDER,/, `sha256: '${'c'.repeat(64)}',`],
-    [/shaUrl: PLACEHOLDER,/, `shaUrl: '${base}Twilight-0.9.0-arm64.zip.sha256',`],
-    [/url: PLACEHOLDER,/, `url: '${base}Twilight-0.9.0.mcpb',`],
-    [/sha256: PLACEHOLDER,/, `sha256: '${'d'.repeat(64)}',`]
-  ];
-  for (const [re, value] of fills) {
-    assert.match(js, re, `release block no longer has ${re}`);
-    js = js.replace(re, value);
-  }
+  // Works from either state (placeholders or an already-filled release): the
+  // release block's field lines are overwritten with synthetic values, the
+  // first url/sha256 (portable ZIP) and the second (mcp) in order.
+  const start = js.indexOf('export const release');
+  const end = js.indexOf('const releaseAssetBase');
+  const seen = {};
+  const synthetic = {
+    ready: () => 'true', date: () => "'2026-12-08'", fileName: () => "'Twilight-0.9.0-arm64.zip'", sizeLabel: () => "'約 400MB'",
+    shaUrl: () => `'${base}Twilight-0.9.0-arm64.zip.sha256'`,
+    url: n => `'${base}${n === 1 ? 'Twilight-0.9.0-arm64.zip' : 'Twilight-0.9.0.mcpb'}'`,
+    sha256: n => `'${(n === 1 ? 'c' : 'd').repeat(64)}'`
+  };
+  const block = js.slice(start, end).split('\n').map(line => {
+    const m = line.match(/^(\s*)(ready|date|fileName|sizeLabel|shaUrl|url|sha256):\s*(?:'[^']*'|true|false|PLACEHOLDER)(,?)/);
+    if (!m) return line;
+    seen[m[2]] = (seen[m[2]] || 0) + 1;
+    return `${m[1]}${m[2]}: ${synthetic[m[2]](seen[m[2]])}${m[3]}`;
+  }).join('\n');
+  assert.deepEqual(seen, { ready: 1, date: 1, url: 2, fileName: 1, sizeLabel: 1, sha256: 2, shaUrl: 1 }, 'release block fields found');
+  js = js.slice(0, start) + block + js.slice(end);
   assert.ok(!/PLACEHOLDER,/.test(js.slice(js.indexOf('export const release'), js.indexOf('const releaseAssetBase'))), 'all release placeholders filled');
   await writeFile(contentPath, js);
 

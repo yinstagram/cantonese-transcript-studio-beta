@@ -7,3 +7,6 @@ exclude:
   - README.md
   - package.json
   - tests
+  - "*.zip"
+  - "*.mcpb"
+  - "*.sha256"

@@ -143,16 +143,16 @@ export const content = {
 // Everything release-dependent on the site (download panel, changelog entry,
 // "fresh Mac" advice, MCP guide notes) is derived from this object.
 export const release = {
-  ready: false,
+  ready: true,
   version: '0.9.0',
   build: 75,
   channel: 'Beta',
-  date: PLACEHOLDER,            // 'YYYY-MM-DD'
-  url: PLACEHOLDER,             // https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/<tag>/Twilight-0.9.0-arm64.zip
-  fileName: PLACEHOLDER,        // must equal the last part of url
-  sizeLabel: PLACEHOLDER,       // e.g. '約 420MB'
-  sha256: PLACEHOLDER,          // 64 lowercase hex
-  shaUrl: PLACEHOLDER,          // must be url + '.sha256'
+  date: '2026-12-07',
+  url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.0-build75-beta/Twilight-0.9.0-build75-arm64.zip',
+  fileName: 'Twilight-0.9.0-build75-arm64.zip',
+  sizeLabel: '約 172MB（180,322,656 bytes，解壓後約 488MB）',
+  sha256: 'e960fa749a196e55ca34096e5c05eb9483c0425961d79126f068bbc848c4ba4d',
+  shaUrl: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.0-build75-beta/Twilight-0.9.0-build75-arm64.zip.sha256',
   // Changelog bullets for what Build 75 really ships (at least 2, plain facts).
   // Written from the 2026-12-07 lane reports and review verdicts. Every status
   // word here must match features.js; if a lane changes before release, edit
@@ -179,8 +179,8 @@ export const release = {
   // Claude Desktop extension built by scripts/package_portable.sh. Set to null
   // (not PLACEHOLDER) only if no separate .mcpb is published.
   mcp: {
-    url: PLACEHOLDER,           // .../Twilight-0.9.0.mcpb (same release tag as url)
-    sha256: PLACEHOLDER,
+    url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.0-build75-beta/Twilight-0.9.0.mcpb',
+    sha256: '164e31e1ad6229cbf60b5369920d968beb97ec4e59c0cf994245e782c5ebfca1',
     note: 'Claude Desktop 可以直接裝呢個擴充；其他 agent 用 App 入面「一鍵連接 AI Agent」。'
   }
 };
