@@ -1,5 +1,7 @@
+// Page behaviour for the legacy interactive blocks: Lazy Camman tutorial and
+// export example (home), Build 74 install theater and MCP pack (download), and
+// the evidence queue (roadmap). Each block only runs when its markup exists.
 import { content, releaseDownload } from './content.js';
-import { catalog, featuresByCategory } from './features.js';
 import { testQueue } from './queue.js';
 import { icons } from './assets/vendor/icons.js';
 import { DURATION, stateAt, formatExample } from './demo-state.js';
@@ -23,145 +25,8 @@ function icon(name, className = '') {
   }
   return svg;
 }
-
-function demoVisual(id) {
-  if (id === 'import') {
-    const demo = catalog.categories[0].demo;
-    return `
-      <p class="demo-note">網址匯入示意</p>
-      <div class="url-shell">
-        <span class="url-text">https://www.youtube.com/watch?v=…</span>
-        <div class="platform-row">${demo.platforms.map(platform => `<span class="platform-chip" data-state="${demo.platformStates[platform] || 'limited'}">${platform}</span>`).join('')}</div>
-        <p class="platform-note">${demo.platformNote}</p>
-        <div class="download-options" role="group" aria-label="匯入模式示意">${demo.modes.map((mode, index) => `<button type="button" data-import-mode="${mode}" aria-pressed="${index === 0}">${mode}</button>`).join('')}</div>
-      </div>
-      <div class="flow-path"><span class="flow-packet"></span></div>
-      <div class="import-result"><b>示意輸出</b><span id="import-output">${demo.modeOutputs[demo.modes[0]]}</span></div>
-      <button type="button" class="import-replay" id="import-replay"><i data-icon="RotateCcw"></i><span>${demo.replay}</span></button>`;
-  }
-  if (id === 'review') {
-    return `<div class="scan-document"><span class="scan-row">00:01 今天我哋想講…</span><span class="scan-row low">00:04 呢個名詞唔太確定</span><span class="scan-row">00:09 先整理問題</span><span class="scan-lens"></span></div>`;
-  }
-  if (id === 'dictionary') return `<div class="dictionary-stage"><span class="wrong-term">阿 Yin？</span><span class="term-arrow"></span><span class="correct-term">Ng Cho Yin</span><span class="term-book">個人詞庫</span></div>`;
-  if (id === 'editing') return `<div class="editing-stage"><span class="subtitle-preview">先整理問題</span><div class="cute-strip"><i></i><i></i><i></i><i></i></div><span class="autosave-chip">自動儲存</span></div>`;
-  if (id === 'style') return `<div class="style-stage"><div class="safe-frame"><span class="styled-caption">雙語字幕</span><span class="safe-guide"></span></div><div class="style-dots"><i></i><i></i><i></i><i></i></div></div>`;
-  if (id === 'outputs') return `<div class="output-stage"><span class="format-chip">TXT</span><span class="format-chip">SRT</span><span class="format-chip">VTT</span><span class="format-chip">JSON</span><span class="format-chip">CSV</span><span class="format-chip">ASS</span><span class="burned-file">MP4</span></div>`;
-  if (id === 'insights') return `<div class="insight-stage"><div class="source-lines"><i></i><i></i><i></i><i></i></div><span class="insight-arrow"></span><div class="insight-result"><strong>摘要</strong><span>行動 1</span><span>行動 2</span></div></div>`;
-  if (id === 'live') return `<div class="live-stage"><div class="mic-orb"><i></i><i></i><i></i></div><div class="live-caption-lines"><span>而家講緊…</span><i></i><i></i></div><span class="prompt-card">短提示</span></div>`;
-  if (id === 'camman') return `<div class="camman-stage"><div class="cam-people"><i></i><i></i><i></i><i></i></div><div class="cam-laptop"><i></i><i></i><i></i><i></i></div></div>`;
-  if (id === 'settings') return `<div class="settings-stage"><div class="local-api">Local API</div><span class="shortcut-path"></span><div class="model-disk">模型</div><span class="loopback-label">127.0.0.1</span></div>`;
-  return '<div class="demo-placeholder"></div>';
-}
-
-document.querySelectorAll('[data-icon]').forEach(el => el.replaceWith(icon(el.dataset.icon, el.className)));
 document.querySelectorAll('[data-content]').forEach(el => el.textContent = content[el.dataset.content]);
-const evidenceLabels = { implemented: '本機功能', historical: '有歷史實測紀錄', limited: '平台限制' };
-text('catalog-intro', catalog.intro);
-text('catalog-boundary-text', catalog.boundary);
-text('not-provided-title', catalog.notProvided.title);
-text('not-provided-intro', catalog.notProvided.intro);
-catalog.categories.forEach((category, index) => {
-  const items = featuresByCategory(category.id);
-  const details = document.createElement('details');
-  details.className = 'catalog-category';
-  details.dataset.categoryId = category.id;
-  details.open = false;
-  const summary = document.createElement('summary');
-  const indexLabel = document.createElement('span');
-  indexLabel.className = 'catalog-index';
-  indexLabel.textContent = String(index + 1).padStart(2, '0');
-  const categoryIcon = document.createElement('span');
-  categoryIcon.className = 'catalog-icon';
-  categoryIcon.append(icon(category.icon));
-  const heading = document.createElement('span');
-  heading.className = 'catalog-heading';
-  const title = document.createElement('strong');
-  title.textContent = category.title;
-  const summaryText = document.createElement('p');
-  summaryText.textContent = category.summary;
-  heading.append(title, summaryText);
-  const count = document.createElement('span');
-  count.className = 'catalog-count';
-  count.textContent = `${items.length} 項`;
-  const chevron = document.createElement('span');
-  chevron.className = 'catalog-chevron';
-  chevron.append(icon('ChevronRight'));
-  summary.append(indexLabel, categoryIcon, heading, count, chevron);
-  const body = document.createElement('div');
-  body.className = 'catalog-body';
-  items.forEach(feature => {
-    const card = document.createElement('article');
-    card.className = 'catalog-card';
-    const cardHeader = document.createElement('div');
-    cardHeader.className = 'catalog-card-header';
-    const cardTitle = document.createElement('h4');
-    cardTitle.textContent = feature.title;
-    const badge = document.createElement('span');
-    badge.className = 'catalog-badge';
-    badge.dataset.evidence = feature.evidence;
-    badge.textContent = evidenceLabels[feature.evidence];
-    cardHeader.append(cardTitle, badge);
-    const fields = document.createElement('dl');
-    for (const key of ['situation', 'input', 'output', 'conditions']) {
-      const field = document.createElement('div');
-      field.className = 'catalog-field';
-      const label = document.createElement('dt');
-      label.textContent = catalog.labels[key];
-      const value = document.createElement('dd');
-      value.textContent = feature[key];
-      field.append(label, value);
-      fields.append(field);
-    }
-    card.append(cardHeader, fields);
-    body.append(card);
-  });
-  details.append(summary, body);
-  $('catalog-list').append(details);
-});
-
-function renderFeatureDemos() {
-  const grid = $('feature-demo-grid');
-  catalog.categories.forEach(category => {
-    const demo = category.demo;
-    const card = document.createElement('article');
-    card.className = 'feature-demo-card';
-    card.dataset.categoryId = category.id;
-    card.innerHTML = `
-      <div class="demo-stage" data-demo="${category.id}" data-running="true" aria-hidden="${category.id !== 'import'}">${demoVisual(category.id)}</div>
-      <div class="feature-demo-copy">
-        <p class="eyebrow"><span class="small-dot"></span> ${category.title}</p>
-        <h3>${demo.hook}</h3>
-        <ol class="demo-steps">${demo.steps.map(step => `<li>${step}</li>`).join('')}</ol>
-        <p class="demo-output">${demo.output}</p>
-      </div>
-      <button type="button" class="text-link demo-more" data-open-category="${category.id}">睇細節 <i data-icon="ArrowRight"></i></button>`;
-    card.querySelectorAll('[data-icon]').forEach(el => el.replaceWith(icon(el.dataset.icon, el.className)));
-    grid.append(card);
-  });
-
-  const importCard = grid.querySelector('[data-category-id="import"]');
-  const importDemo = catalog.categories[0].demo;
-  function restartImportAnimation() {
-    const stage = importCard.querySelector('.demo-stage');
-    stage.dataset.running = 'false';
-    void stage.offsetWidth;
-    stage.dataset.running = 'true';
-  }
-  importCard.querySelectorAll('[data-import-mode]').forEach(button => button.addEventListener('click', () => {
-    importCard.querySelectorAll('[data-import-mode]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    importCard.querySelector('#import-output').textContent = importDemo.modeOutputs[button.dataset.importMode];
-    restartImportAnimation();
-  }));
-  importCard.querySelector('#import-replay').addEventListener('click', restartImportAnimation);
-
-  document.querySelectorAll('[data-open-category]').forEach(button => button.addEventListener('click', () => {
-    const details = document.querySelector(`.catalog-category[data-category-id="${button.dataset.openCategory}"]`);
-    if (!details) return;
-    details.open = true;
-    details.scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
-  }));
-}
-renderFeatureDemos();
+if ($('queue-list')) {
 document.querySelectorAll('[data-queue-field]').forEach(el => {
   el.textContent = testQueue[el.dataset.queueField];
 });
@@ -242,22 +107,9 @@ testQueue.items.forEach(item => {
   }
   $('queue-list').append(card);
 });
-catalog.notProvided.items.forEach(item => {
-  const listItem = document.createElement('li');
-  const itemHeader = document.createElement('div');
-  const title = document.createElement('strong');
-  title.textContent = item.title;
-  const status = document.createElement('span');
-  status.className = 'status-chip';
-  status.textContent = catalog.notProvided.status;
-  itemHeader.append(title, status);
-  const note = document.createElement('p');
-  note.textContent = item.note;
-  listItem.append(itemHeader, note);
-  $('not-provided-items').append(listItem);
-});
-text('simulation-label', ui.simulated); text('demo-app-name', ui.app); text('time-note', ui.compressed);
-text('example-label', content.examples.label);
+}
+if ($('export-panel')) text('example-label', content.examples.label);
+if ($('download-walkthrough')) {
 text('beta-title', content.beta.title); text('beta-status', content.beta.status); text('beta-body', content.beta.body);
 content.beta.updates.forEach(update => {
   const item = document.createElement('li');
@@ -449,6 +301,9 @@ content.beta.details.forEach(([title, body], index) => {
   const paragraph = document.createElement('p'); paragraph.textContent = body;
   detail.append(summary, paragraph); detail.open = index === 0; $('beta-details').append(detail);
 });
+}
+if (video) {
+text('simulation-label', ui.simulated); text('demo-app-name', ui.app); text('time-note', ui.compressed);
 content.speakers.forEach((speaker, index) => {
   const tile = document.createElement('div'); tile.className = 'speaker-tile'; tile.style.setProperty('--speaker-color', speaker.color);
   const avatar = document.createElement('span'); avatar.className = 'speaker-avatar'; avatar.textContent = speaker.short;
@@ -550,7 +405,7 @@ $('replay').addEventListener('click', () => { seek(0); if (!motion.matches) play
 $('story-seek').addEventListener('input', e => seek(e.target.value));
 $('previous-scene').addEventListener('click', () => seek(content.scenes[Math.max(0, stateAt(video.currentTime).scene - 1)].start));
 $('next-scene').addEventListener('click', () => seek(content.scenes[Math.min(4, stateAt(video.currentTime).scene + 1)].start));
-$('hero-demo').addEventListener('click', e => {
+$('hero-demo')?.addEventListener('click', e => {
   e.preventDefault();
   seek(0);
   $('story').scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
@@ -568,7 +423,8 @@ document.addEventListener('visibilitychange', () => {
   else if (scenario === 'review') scenarioTimer = setTimeout(() => { scenario = 'confirmed'; render(); }, motion.matches ? 0 : 1400);
 });
 motion.addEventListener('change', () => { pause(); render(); });
-
+render(); playButton();
+}
 function settleInitialHash() {
   if (!initialHash) return;
   const target = document.querySelector(initialHash);
@@ -580,7 +436,7 @@ function settleInitialHash() {
 }
 if (document.readyState === 'complete') settleInitialHash();
 else window.addEventListener('load', settleInitialHash, { once: true });
-
+if ($('export-panel')) {
 function selectFormat(value) {
   format = value; text('export-panel', formatExample(format));
   $('export-panel').setAttribute('aria-labelledby', `tab-${format}`);
@@ -605,8 +461,5 @@ $('download-example').addEventListener('click', () => {
   const blob = new Blob([formatExample(format)], {type:format === 'vtt' ? 'text/vtt;charset=utf-8' : 'text/plain;charset=utf-8'});
   const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `CTS-format-example.${format}`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
-const dialog = $('screenshot-dialog');
-$('open-screenshot').addEventListener('click', () => dialog.showModal());
-$('close-screenshot').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', e => { if (e.target === dialog) { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); } });
-selectFormat('srt'); render(); playButton();
+selectFormat('srt');
+}

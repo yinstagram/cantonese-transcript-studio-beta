@@ -1,6 +1,20 @@
 // One text authority for the website, storyboard and interactive demonstration.
+// PLACEHOLDER marks a value the release coordinator must fill before setting
+// `release.ready` to true. Tests refuse a ready release that still has one.
+export const PLACEHOLDER = '待填（release coordinator）';
+
+export const links = {
+  repo: 'https://github.com/yinstagram/cantonese-transcript-studio-beta',
+  issues: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/issues',
+  newIssue: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/issues/new',
+  releases: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases',
+  site: 'https://yinstagram.github.io/cantonese-transcript-studio-beta/',
+  appleOpenAnyway: 'https://support.apple.com/zh-hk/102445'
+};
+
 export const content = {
-  brand: 'Cantonese Transcript Studio',
+  brand: 'Twilight',
+  formerName: 'Cantonese Transcript Studio',
   subtitle: '由廣東話，去到你嘅下一個作品。',
   intro: '整理錄音、編輯字幕，拍攝時知道邊個接住講。為 Mac 上嘅廣東話製作流程而設。',
   speakers: [
@@ -81,7 +95,7 @@ export const content = {
         }
       ],
       warning: '內部更新包，未經 Apple 公證；需要已有 beta runtime。',
-      damagedWarning: '如果系統提示「已損壞」或「惡意軟件」，唔好繼續開啟，直接聯絡 Yin。',
+      damagedWarning: '如果系統提示「已損壞」或「惡意軟件」，唔好繼續開啟，喺 GitHub Issues 報告。',
       supportUrl: 'https://support.apple.com/zh-hk/102445'
     },
     details: [
@@ -118,6 +132,104 @@ export const content = {
   boundary: '只連 127.0.0.1；token 讀自本機 0600 status file；v1 唔接受 URL，唔會跳過雙模型覆核。'
   }
 };
+
+// Upcoming portable build. Coordinator fills the PLACEHOLDER fields, then sets
+// ready: true. Until then the Download page offers Build 74 to existing testers.
+export const release = {
+  ready: false,
+  version: '0.9.0',
+  build: 75,
+  channel: 'Beta',
+  date: PLACEHOLDER,
+  url: PLACEHOLDER,
+  fileName: PLACEHOLDER,
+  sizeLabel: PLACEHOLDER,
+  sha256: PLACEHOLDER,
+  shaUrl: PLACEHOLDER,
+  minMacOS: '15.5',
+  arch: 'Apple Silicon（M1 或之後）',
+  memory: '16GB 統一記憶體或以上（建議）',
+  disk: '首次下載模型另需約 4 至 10GB 空間，視乎你揀嘅模型',
+  signing: 'ad-hoc 簽署，未經 Apple 公證；第一次開要用「仍要打開（Open Anyway）」。',
+  mcp: {
+    url: PLACEHOLDER,
+    sha256: PLACEHOLDER,
+    note: 'MCP 包隨 App 一齊提供；目標係下載後即用，唔使 /usr/bin/python3，唔使手動合併設定。'
+  }
+};
+
+export function releaseIsComplete(r = release) {
+  const filled = [r.date, r.url, r.fileName, r.sizeLabel, r.sha256, r.shaUrl].every(value => typeof value === 'string' && value.length > 0 && value !== PLACEHOLDER);
+  return filled && /^[0-9a-f]{64}$/.test(r.sha256) && /^https:\/\//.test(r.url);
+}
+
+// Newest first. Build 75 stays `upcoming` until the coordinator ships it.
+export const changelog = [
+  {
+    version: '0.9.0', build: 75, date: PLACEHOLDER, upcoming: true, title: 'Twilight 0.9.0（準備中）',
+    summary: '改名 Twilight；目標係免 Homebrew 嘅可攜式 Beta，同埋三大核心功能嘅第一版。內容以實際發佈為準。',
+    items: [
+      '目標：可攜式安裝，macOS 15.5 或以上嘅 Apple Silicon Mac 拖入 Applications 就用到。',
+      '目標：MCP 包下載後即用，唔再依賴 /usr/bin/python3，唔使手動合併設定。',
+      '開發中：AI First Cut、Timeline Sync、LazyCamman OBS 自動轉鏡頭、Log 轉 Rec.709。實際包含邊啲，以發佈時功能頁狀態為準。'
+    ]
+  },
+  {
+    version: '0.8.36', build: 74, date: '2026-11-30', title: 'MCP v1 內部更新',
+    summary: '本機 agent 可以直接叫 CTS 轉錄；App-only 更新包，需要已裝 Build 55 或之後嘅 runtime。',
+    items: [
+      'MCP v1：create job、查狀態、取消同讀取 TXT／SRT／VTT／JSON／CSV。',
+      '新增 /v1/capabilities，列明 workflow、模型狀態同安全邊界。',
+      '已用真實 M4A 驗收 create → poll → export → 重啟讀回。',
+      '公開網址匯入維持 best-effort；Telegram 有獨立輸入欄。'
+    ],
+    sha256: '15632430fb740c3fd36d29b5a3e4c317f9fc01c738a26e16e4c84d8ee8c2cf74'
+  },
+  {
+    version: '0.8.24', build: 55, date: '2026-09-22', title: '朋友測試版',
+    summary: '三重覆核修復、自然斷句、剪片式字幕 timeline。',
+    items: [
+      'Accuracy Mode 用真實 60 秒純音訊離線跑完，產生六種輸出。',
+      '自然斷句：文字不變，按意思重新分段。',
+      'SRT／VTT／TXT 預設唔再強制加 Speaker 1。',
+      '字幕編輯加入剪片式 timeline 同一鍵套用修正建議；即時字幕可留低紀錄。'
+    ],
+    sha256: '07617a96d219146f0f486b51f64febb35fe8f0041bb8bf4acada74ec5de544e5'
+  },
+  {
+    version: '0.8.20', build: 44, date: '2026-09-18', title: '第一個網站 Beta',
+    summary: '第一次經網站提供嘅 Beta；屬歷史版本，唔係可攜式安裝。',
+    items: [
+      '本機廣東話轉錄、字幕編輯同多種匯出。',
+      'Lazy Camman 講者提示（實驗性）。',
+      '後來嘅 portable 檢查顯示要依賴本機 runtime，所以唔再推薦下載。'
+    ]
+  }
+];
+
+export const roadmap = [
+  { phase: '本機創作者 Beta', state: 'now', body: '長素材壓力測試、清楚嘅錯誤提示、歷史搜尋同重試、記憶體保護。' },
+  { phase: '可攜式 Beta', state: 'now', body: '內置 runtime，免 Homebrew、免 Terminal；macOS 15.5 或以上；之後先處理 Developer ID 同公證。' },
+  { phase: '交剪核心', state: 'next', body: 'Timeline Sync、AI First Cut、FCP7 XML；Resolve 實測通過先做 FCP／Premiere。' },
+  { phase: '公開 Beta', state: 'later', body: '更多廣東話創作者試用；網站只寫已驗證嘅功能。' },
+  { phase: 'iPad／iPhone', state: 'later', body: 'V2；先做好 Mac 本機核心。' }
+];
+
+export const knownIssues = [
+  { title: '未經 Apple 公證', body: '第一次開要喺「系統設定 → 私隱與保安」撳「仍要打開」。如果見到「已損壞」或「惡意軟件」，唔好繼續，喺 GitHub Issues 報告。' },
+  { title: 'Build 74 唔係可攜式安裝', body: 'Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；全新 Mac 請等 0.9.0。' },
+  { title: '多人同時講嘢', body: '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。' },
+  { title: '時間碼仍要覆核', body: '個別素材嘅字幕時間可能有偏差；交片前請睇一次。' },
+  { title: '公開網址匯入', body: '受平台匿名政策、地區限制同頁面改動影響；需要登入或會員專屬嘅來源會跳過，唔會繞過。' },
+  { title: 'Intel Mac 唔支援', body: '只支援 Apple Silicon。' }
+];
+
+export const mcpClients = [
+  { id: 'claude-code', name: 'Claude Code', kind: 'command', where: 'Terminal', snippet: 'claude mcp add --scope user cts-local -- /usr/bin/python3 "$HOME/.cts-mcp/cts-mcp-stdio.py"' },
+  { id: 'claude-desktop', name: 'Claude Desktop', kind: 'json', where: '~/Library/Application Support/Claude/claude_desktop_config.json', snippet: '{\n  "mcpServers": {\n    "cts-local": {\n      "command": "/usr/bin/python3",\n      "args": ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]\n    }\n  }\n}' },
+  { id: 'codex', name: 'Codex', kind: 'toml', where: '~/.codex/config.toml', snippet: '[mcp_servers.cts-local]\ncommand = "/usr/bin/python3"\nargs = ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]' },
+  { id: 'cursor', name: 'Cursor', kind: 'json', where: '~/.cursor/mcp.json', snippet: '{\n  "mcpServers": {\n    "cts-local": {\n      "command": "/usr/bin/python3",\n      "args": ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]\n    }\n  }\n}' }
+];
 
 export function releaseDownload(download = content.beta.download) {
   return {

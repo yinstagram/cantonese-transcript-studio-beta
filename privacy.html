@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>私隱 · Twilight</title>
+  <meta name="description" content="Twilight 點樣處理你嘅素材：本機處理，邊啲情況會連網。">
+  <link rel="canonical" href="https://yinstagram.github.io/cantonese-transcript-studio-beta/privacy.html">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Twilight">
+  <meta property="og:title" content="私隱 · Twilight">
+  <meta property="og:description" content="Twilight 點樣處理你嘅素材：本機處理，邊啲情況會連網。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/privacy.html">
+  <meta property="og:image" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/assets/twilight-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/assets/twilight-share.png">
+  <script>try{var t=localStorage.getItem('tw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body class="tw">
+  <!-- shell:header -->
+  <a class="tw-skip" href="#main">跳到內容</a>
+  <header class="tw-header">
+    <div class="tw-wrap tw-header-inner">
+      <a class="tw-brand" href="index.html"><span style="color:var(--tw-accent)"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".08"/><path d="M15 27v10M23 20v24M31 28v8M39 17v30M47 24v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></span>Twilight<small>前稱 CTS</small></a>
+      <button type="button" class="tw-icon-btn tw-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><i data-icon="Menu"></i></button>
+      <nav class="tw-nav" id="site-nav" aria-label="主要導覽">
+        <ul><li><a href="features.html">功能</a></li><li><a href="guides.html">指南</a></li><li><a href="roadmap.html">路線圖</a></li><li><a href="changelog.html">更新紀錄</a></li><li><a href="faq.html">FAQ</a></li></ul>
+        <a class="tw-nav-cta" href="download.html"><i data-icon="Download"></i>下載</a>
+        <button type="button" class="tw-icon-btn tw-theme" data-theme-toggle aria-label="切換深淺色（而家跟系統）" title="切換深淺色"><i data-icon="SunMoon"></i></button>
+      </nav>
+    </div>
+  </header>
+  <!-- /shell:header -->
+  <main id="main">
+    <section class="tw-page-head">
+      <div class="tw-wrap">
+        <h1 class="tw-h1-page">私隱</h1>
+        <p class="tw-lead">Twilight 係本機 App。你嘅素材喺你部 Mac 處理，唔會上傳去我哋或者雲端 AI 服務。</p>
+      </div>
+    </section>
+    <section class="tw-section">
+      <div class="tw-wrap tw-prose">
+        <h2>留喺本機嘅嘢</h2>
+        <ul>
+          <li>你匯入嘅錄音同影片（預設引用原檔位置，唔會複製一份去第二度，除非你揀打包）。</li>
+          <li>轉錄結果、字幕 project、匯出檔案。</li>
+          <li>個人詞庫同修正記憶。</li>
+          <li>LazyCamman 講者聲音特徵：加密存喺本機，金鑰放喺 macOS Keychain，只用嚟比較同一個 project 入面嘅講者。</li>
+          <li>即時字幕嘅錄音、字幕同問答紀錄（可以揀只保存文字）。</li>
+        </ul>
+        <h2>幾時會連網</h2>
+        <ul>
+          <li><strong>下載模型：</strong>第一次設定或者你揀新模型時，由模型原本發佈嘅地方（例如 Hugging Face、GitHub Releases）下載。呢啲網站會見到一般網絡請求資料（例如 IP）。</li>
+          <li><strong>公開網址匯入：</strong>你主動貼網址時，App 會向嗰個平台同佢嘅 CDN 發出一般請求。唔會用你嘅瀏覽器 cookies 或者登入資料。</li>
+          <li><strong>網上驗證（可選）：</strong>即時提示嘅網上驗證預設關閉，要你自己開先會用。</li>
+        </ul>
+        <p>除咗以上情況，轉錄、字幕編輯、燒字幕同匯出都唔需要網絡。</p>
+        <h2>本機 API 同 MCP</h2>
+        <p>Local API 預設關閉，要你喺設定開。開咗之後只聽 127.0.0.1（即係只有你部機入面嘅程式連到），需要本機 token。MCP 包只連呢個本機 API。</p>
+        <h2>呢個網站</h2>
+        <p>網站由 GitHub Pages 提供。我哋冇加任何分析追蹤或者廣告 script；GitHub 作為主機可能會記錄一般伺服器紀錄，詳情睇 GitHub 私隱聲明。深淺色設定只存喺你瀏覽器嘅 localStorage。</p>
+        <h2>問題</h2>
+        <p>對私隱有疑問，喺 <a class="tw-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 提出。請唔好喺 Issues 貼私人素材或者 token。</p>
+      </div>
+    </section>
+  </main>
+  <!-- shell:footer -->
+  <footer class="tw-footer">
+    <div class="tw-wrap tw-footer-grid">
+      <div class="tw-footer-about"><a class="tw-brand" href="index.html"><span style="color:var(--tw-accent)"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".08"/><path d="M15 27v10M23 20v24M31 28v8M39 17v30M47 24v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></span>Twilight</a><p>前稱 Cantonese Transcript Studio。為廣東話創作而做，喺你部 Mac 本機處理。</p></div>
+      <div><h2>產品</h2><ul><li><a href="features.html">功能</a></li><li><a href="download.html">下載</a></li><li><a href="changelog.html">更新紀錄</a></li><li><a href="roadmap.html">路線圖同已知問題</a></li></ul></div><div><h2>支援</h2><ul><li><a href="guides.html">使用指南</a></li><li><a href="faq.html">常見問題</a></li><li><a href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">回報問題（GitHub Issues）</a></li></ul></div><div><h2>關於</h2><ul><li><a href="privacy.html">私隱</a></li><li><a href="licenses.html">模型授權同鳴謝</a></li><li><a href="https://github.com/yinstagram/cantonese-transcript-studio-beta" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+</body>
+</html>

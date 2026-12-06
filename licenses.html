@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型授權同鳴謝 · Twilight</title>
+  <meta name="description" content="Twilight 用到嘅模型、runtime 同開源項目授權。">
+  <link rel="canonical" href="https://yinstagram.github.io/cantonese-transcript-studio-beta/licenses.html">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Twilight">
+  <meta property="og:title" content="模型授權同鳴謝 · Twilight">
+  <meta property="og:description" content="Twilight 用到嘅模型、runtime 同開源項目授權。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/licenses.html">
+  <meta property="og:image" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/assets/twilight-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/assets/twilight-share.png">
+  <script>try{var t=localStorage.getItem('tw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body class="tw">
+  <!-- shell:header -->
+  <a class="tw-skip" href="#main">跳到內容</a>
+  <header class="tw-header">
+    <div class="tw-wrap tw-header-inner">
+      <a class="tw-brand" href="index.html"><span style="color:var(--tw-accent)"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".08"/><path d="M15 27v10M23 20v24M31 28v8M39 17v30M47 24v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></span>Twilight<small>前稱 CTS</small></a>
+      <button type="button" class="tw-icon-btn tw-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><i data-icon="Menu"></i></button>
+      <nav class="tw-nav" id="site-nav" aria-label="主要導覽">
+        <ul><li><a href="features.html">功能</a></li><li><a href="guides.html">指南</a></li><li><a href="roadmap.html">路線圖</a></li><li><a href="changelog.html">更新紀錄</a></li><li><a href="faq.html">FAQ</a></li></ul>
+        <a class="tw-nav-cta" href="download.html"><i data-icon="Download"></i>下載</a>
+        <button type="button" class="tw-icon-btn tw-theme" data-theme-toggle aria-label="切換深淺色（而家跟系統）" title="切換深淺色"><i data-icon="SunMoon"></i></button>
+      </nav>
+    </div>
+  </header>
+  <!-- /shell:header -->
+  <main id="main">
+    <section class="tw-page-head">
+      <div class="tw-wrap">
+        <h1 class="tw-h1-page">模型授權同鳴謝</h1>
+        <p class="tw-lead">Twilight 靠好多開源模型同工具先做到。模型唔會包喺 App 下載入面，第一次使用時由原本發佈嘅地方下載。呢頁唔係法律意見。</p>
+      </div>
+    </section>
+    <section class="tw-section" aria-labelledby="models-title">
+      <div class="tw-wrap tw-stack">
+        <h2 class="tw-h2" id="models-title">模型</h2>
+        <div class="tw-table-wrap">
+          <table class="tw-table">
+            <thead><tr><th scope="col">用途</th><th scope="col">模型</th><th scope="col">授權／來源</th></tr></thead>
+            <tbody>
+              <tr><td>主要轉錄</td><td><code>Qwen/Qwen3-ASR-1.7B</code>、<code>Qwen/Qwen3-ASR-0.6B</code></td><td>Apache-2.0；Qwen 官方 Hugging Face。Apple MLX 版本用第三方 <code>mlx-qwen3-asr</code>（Apache-2.0），唔係 Qwen 官方實作。</td></tr>
+              <tr><td>覆核</td><td>WenetSpeech-Yue U2++ Conformer（sherpa-onnx 版）</td><td>上游 WSYue-ASR model card 標示 Apache-2.0；sherpa-onnx 官方 release。</td></tr>
+              <tr><td>時間碼對齊</td><td><code>Qwen/Qwen3-ForcedAligner-0.6B</code></td><td>Apache-2.0（model metadata）；Qwen 官方。</td></tr>
+              <tr><td>時間碼參考（可選）</td><td>SenseVoice zh-en-ja-ko-yue（sherpa-onnx 版）</td><td>sherpa-onnx 官方 release。</td></tr>
+              <tr><td>即時字幕、高準確模式</td><td>Whisper Small、Whisper Large-v3（whisper.cpp GGML）</td><td>OpenAI Whisper：MIT；whisper.cpp 維護者提供嘅轉換檔，唔係 OpenAI 官方 GGML 檔。</td></tr>
+              <tr><td>講者分段（1 至 4 人）</td><td>Sortformer Core ML（FluidInference 轉換）</td><td>FluidAudio SDK：Apache-2.0；轉換檔：CC BY 4.0；NVIDIA 上游：NVIDIA Open Model License。</td></tr>
+              <tr><td>講者分段（多於 4 人）</td><td>PyAnnote segmentation 3.0（sherpa-onnx 版）</td><td>sherpa-onnx release。</td></tr>
+              <tr><td>講者聲音特徵（LazyCamman）</td><td>3D-Speaker CAM++ 中文 16k</td><td>sherpa-onnx release。</td></tr>
+              <tr><td>摘要、翻譯、概念解釋（可選）</td><td>Gemma 4 E2B／12B QAT</td><td>Apache-2.0；經你自己安裝嘅 LM Studio 使用，App 唔會分發。LM Studio 本身係專有軟件，條款由你自行接受。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="tw-section tw-section-tint" aria-labelledby="runtime-title">
+      <div class="tw-wrap tw-stack">
+        <h2 class="tw-h2" id="runtime-title">Runtime 同開源工具</h2>
+        <div class="tw-table-wrap">
+          <table class="tw-table">
+            <thead><tr><th scope="col">項目</th><th scope="col">授權</th><th scope="col">用途</th></tr></thead>
+            <tbody>
+              <tr><td>MLX</td><td>MIT</td><td>Apple Silicon 上跑模型</td></tr>
+              <tr><td>sherpa-onnx、ONNX Runtime</td><td>Apache-2.0、MIT</td><td>覆核、講者分段同聲音特徵</td></tr>
+              <tr><td>FluidAudio</td><td>Apache-2.0</td><td>Core ML 講者分段</td></tr>
+              <tr><td>whisper.cpp</td><td>MIT</td><td>即時字幕同高準確模式</td></tr>
+              <tr><td>OpenCC（opencc-py、opencc-data）</td><td>Apache-2.0</td><td>香港繁體字轉換</td></tr>
+              <tr><td>RapidFuzz</td><td>MIT</td><td>文字相似度比對</td></tr>
+              <tr><td>yt-dlp、yt-dlp-ejs</td><td>Unlicense；Unlicense、MIT、ISC</td><td>公開網址下載</td></tr>
+              <tr><td>Deno</td><td>MIT</td><td>yt-dlp 需要嘅 JavaScript runtime</td></tr>
+              <tr><td>FFmpeg</td><td>視乎 build 設定（LGPL／GPL）</td><td>影音處理同燒字幕；公開版本嘅授權義務會按最終 build 設定處理</td></tr>
+              <tr><td>Python</td><td>PSF License</td><td>本機處理程序</td></tr>
+              <tr><td>Lucide（網站圖示）</td><td>ISC</td><td>呢個網站嘅圖示</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tw-muted">軟件授權只規管程式本身，唔代表授權你下載第三方影片或字幕。呢度列出主要項目；如有遺漏，請喺 <a class="tw-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 話我哋知。</p>
+      </div>
+    </section>
+  </main>
+  <!-- shell:footer -->
+  <footer class="tw-footer">
+    <div class="tw-wrap tw-footer-grid">
+      <div class="tw-footer-about"><a class="tw-brand" href="index.html"><span style="color:var(--tw-accent)"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".08"/><path d="M15 27v10M23 20v24M31 28v8M39 17v30M47 24v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></span>Twilight</a><p>前稱 Cantonese Transcript Studio。為廣東話創作而做，喺你部 Mac 本機處理。</p></div>
+      <div><h2>產品</h2><ul><li><a href="features.html">功能</a></li><li><a href="download.html">下載</a></li><li><a href="changelog.html">更新紀錄</a></li><li><a href="roadmap.html">路線圖同已知問題</a></li></ul></div><div><h2>支援</h2><ul><li><a href="guides.html">使用指南</a></li><li><a href="faq.html">常見問題</a></li><li><a href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">回報問題（GitHub Issues）</a></li></ul></div><div><h2>關於</h2><ul><li><a href="privacy.html">私隱</a></li><li><a href="licenses.html">模型授權同鳴謝</a></li><li><a href="https://github.com/yinstagram/cantonese-transcript-studio-beta" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+</body>
+</html>
