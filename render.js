@@ -1,7 +1,7 @@
 // Pure HTML-string renderers. No DOM access, so node tests can check the exact
 // output that site.js puts on the page. Every value is escaped.
 import { statuses, statusOrder, featuresByCategory, featureById } from './features.js';
-import { PLACEHOLDER, releaseIsComplete } from './content.js';
+import { PLACEHOLDER, releaseIsLive, releaseText } from './content.js';
 
 export function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -71,11 +71,10 @@ export function coreCards(core, catalog) {
   }).join('');
 }
 
-const shown = value => (value && value !== PLACEHOLDER ? value : '發佈時公佈');
+const shown = value => (value && !String(value).includes(PLACEHOLDER) ? value : '發佈時公佈');
 
 export function releasePanel(release) {
-  const complete = releaseIsComplete(release);
-  const ready = release.ready === true && complete;
+  const ready = releaseIsLive(release);
   const title = `Twilight ${esc(release.version)}（Build ${esc(release.build)}）`;
   const action = ready
     ? `<a class="tw-btn tw-btn-primary" href="${esc(release.url)}" data-release-download><i data-icon="Download"></i>下載 ${esc(release.version)}</a>`
@@ -94,7 +93,8 @@ export function releasePanel(release) {
     <dt>發佈日期</dt><dd>${esc(shown(release.date))}</dd>
     <dt>簽署</dt><dd>${esc(release.signing)}</dd>
   </dl>
-  <div class="tw-stack"><p><strong>SHA-256</strong></p><p class="tw-hash">${esc(shown(release.sha256))}</p></div>
+  <div class="tw-stack"><p><strong>SHA-256</strong></p><p class="tw-hash">${esc(shown(release.sha256))}</p>${ready ? `<p><a class="tw-link" href="${esc(release.shaUrl)}" data-release-sha>下載 .sha256 檔案</a></p>` : ''}</div>
+  ${ready && release.mcp ? `<div class="tw-stack" data-release-mcp><p><strong>Claude Desktop 擴充（.mcpb）</strong></p><p class="tw-muted">${esc(release.mcp.note)}</p><p><a class="tw-link" href="${esc(release.mcp.url)}">下載 Twilight-${esc(release.version)}.mcpb</a></p><p class="tw-hash">${esc(release.mcp.sha256)}</p></div>` : ''}
 </div>`;
 }
 
@@ -120,11 +120,28 @@ function mcpInstruction(client) {
   return `加入 <code>${esc(client.where)}</code>（已有其他 server 就放入同一個 mcpServers 入面），然後重開 ${esc(client.name)}：`;
 }
 
-export function mcpTabs(clients) {
+export function mcpTabs(clients, label = 'MCP client') {
   const tabs = clients.map((client, index) => `<button type="button" role="tab" id="mcp-tab-${client.id}" aria-controls="mcp-panel-${client.id}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${esc(client.name)}</button>`).join('');
   const panels = clients.map((client, index) => `<div class="tw-tabpanel" role="tabpanel" id="mcp-panel-${client.id}" aria-labelledby="mcp-tab-${client.id}"${index === 0 ? '' : ' hidden'}>
   <p class="tw-muted">${mcpInstruction(client)}</p>
   <div class="tw-copy-wrap"><pre class="tw-code"><code>${esc(client.snippet)}</code></pre><button type="button" class="tw-copy" data-copy>複製</button></div>
 </div>`).join('');
-  return `<div class="tw-tabs" role="tablist" aria-label="MCP client">${tabs}</div>${panels}`;
+  return `<div class="tw-tabs" role="tablist" aria-label="${esc(label)}">${tabs}</div>${panels}`;
+}
+
+// Text that depends on feature status or release state. One function so the
+// static bake (tools/shell.mjs) and the runtime (site.js) can never disagree.
+//   status:<featureId>  status label, e.g. 開發中
+//   flow:<featureId>    intro line for a guide: design flow until it ships
+//   release:<key>       releaseText(key)
+export function bakeText(key, features) {
+  const [kind, id] = key.split(':');
+  if (kind === 'release') return releaseText(id);
+  const feature = featureById(id, features);
+  if (!feature) throw new Error(`unknown feature in bake key: ${key}`);
+  if (kind === 'status') return statuses[feature.status].label;
+  if (kind === 'flow') return ['dev', 'roadmap'].includes(feature.status)
+    ? `未發佈（${statuses[feature.status].label}）。以下係設計流程，發佈之後以 App 為準：`
+    : `${statuses[feature.status].label}。步驟：`;
+  throw new Error(`unknown bake key: ${key}`);
 }

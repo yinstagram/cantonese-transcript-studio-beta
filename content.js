@@ -107,9 +107,9 @@ export const content = {
   },
 
   mcp: {
-  title: 'MCP 原生連接',
-  eyebrow: 'Agent Ready',
-  body: '下載 MCP 包後執行一次 installer，就會裝到 ~/.cts-mcp/cts-mcp-stdio.py 並產生 MCP client config。Agent 用 stdio 連接本機 CTS，唔需要模擬 App UI。',
+  title: 'Build 74 MCP 包',
+  eyebrow: '舊版 · Build 74',
+  body: '畀 Build 74 用：下載 MCP 包後執行一次 installer，就會裝到 ~/.cts-mcp/cts-mcp-stdio.py 並產生 MCP client config。Agent 用 stdio 連接本機 CTS，唔需要模擬 App UI。0.9.0 起改用 App 入面嘅「一鍵連接 AI Agent」，唔使呢個包。',
   status: 'Build 74 已驗證',
   url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/cts-local-mcp-v0.8.36-build74.zip',
   shaUrl: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/cts-local-mcp-v0.8.36-build74.zip.sha256',
@@ -133,47 +133,116 @@ export const content = {
   }
 };
 
-// Upcoming portable build. Coordinator fills the PLACEHOLDER fields, then sets
-// ready: true. Until then the Download page offers Build 74 to existing testers.
+// Upcoming portable build: THE ONLY BLOCK THE RELEASE COORDINATOR EDITS.
+// 1. Fill every PLACEHOLDER below (url, fileName, sizeLabel, sha256, shaUrl,
+//    date, notes, mcp.*) and set ready: true.
+// 2. Update feature statuses in features.js to what Build 75 really ships.
+// 3. Run `node tools/shell.mjs` (re-bakes status/release text into the static
+//    pages), then `npm test`. Tests refuse an incomplete or malformed release
+//    and re-run the whole suite against a synthetic ready release.
+// Everything release-dependent on the site (download panel, changelog entry,
+// "fresh Mac" advice, MCP guide notes) is derived from this object.
 export const release = {
   ready: false,
   version: '0.9.0',
   build: 75,
   channel: 'Beta',
-  date: PLACEHOLDER,
-  url: PLACEHOLDER,
-  fileName: PLACEHOLDER,
-  sizeLabel: PLACEHOLDER,
-  sha256: PLACEHOLDER,
-  shaUrl: PLACEHOLDER,
+  date: PLACEHOLDER,            // 'YYYY-MM-DD'
+  url: PLACEHOLDER,             // https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/<tag>/Twilight-0.9.0-arm64.zip
+  fileName: PLACEHOLDER,        // must equal the last part of url
+  sizeLabel: PLACEHOLDER,       // e.g. '約 420MB'
+  sha256: PLACEHOLDER,          // 64 lowercase hex
+  shaUrl: PLACEHOLDER,          // must be url + '.sha256'
+  // Changelog bullets for what Build 75 really ships (at least 2, plain facts).
+  notes: [PLACEHOLDER],
   minMacOS: '15.5',
   arch: 'Apple Silicon（M1 或之後）',
   memory: '16GB 統一記憶體或以上（建議）',
-  disk: '首次下載模型另需約 4 至 10GB 空間，視乎你揀嘅模型',
+  disk: '模型唔包喺 ZIP 入面，首次下載另需約 4 至 22GB 空間，視乎你揀嘅模型',
   signing: 'ad-hoc 簽署，未經 Apple 公證；第一次開要用「仍要打開（Open Anyway）」。',
+  // Claude Desktop extension built by scripts/package_portable.sh. Set to null
+  // (not PLACEHOLDER) only if no separate .mcpb is published.
   mcp: {
-    url: PLACEHOLDER,
+    url: PLACEHOLDER,           // .../Twilight-0.9.0.mcpb (same release tag as url)
     sha256: PLACEHOLDER,
-    note: 'MCP 包隨 App 一齊提供；目標係下載後即用，唔使 /usr/bin/python3，唔使手動合併設定。'
+    note: 'Claude Desktop 可以直接裝呢個擴充；其他 agent 用 App 入面「一鍵連接 AI Agent」。'
   }
 };
 
+const releaseAssetBase = `${links.releases}/download/`;
+const hex64 = /^[0-9a-f]{64}$/;
+const filled = value => typeof value === 'string' && value.trim().length > 0 && !value.includes(PLACEHOLDER);
+
+// Every field the public page would show must be real, from this repo's own
+// GitHub Releases, and internally consistent.
+export function releaseProblems(r = release) {
+  const problems = [];
+  for (const key of ['date', 'url', 'fileName', 'sizeLabel', 'sha256', 'shaUrl']) if (!filled(r[key])) problems.push(`${key} not filled`);
+  if (filled(r.date) && !/^20\d\d-\d\d-\d\d$/.test(r.date)) problems.push('date must be YYYY-MM-DD');
+  if (filled(r.url) && !r.url.startsWith(releaseAssetBase)) problems.push('url must be a GitHub Releases asset of this repo');
+  if (filled(r.url) && filled(r.fileName) && !r.url.endsWith(`/${r.fileName}`)) problems.push('fileName must match url');
+  if (filled(r.sha256) && !hex64.test(r.sha256)) problems.push('sha256 must be 64 lowercase hex');
+  if (filled(r.shaUrl) && r.shaUrl !== `${r.url}.sha256`) problems.push('shaUrl must be url + .sha256');
+  if (!Array.isArray(r.notes) || r.notes.length < 2 || !r.notes.every(filled)) problems.push('notes need at least 2 real bullets');
+  if (r.mcp !== null) {
+    const m = r.mcp || {};
+    if (!filled(m.url) || !filled(m.sha256)) problems.push('mcp.url / mcp.sha256 not filled (or set mcp: null)');
+    else {
+      if (!m.url.startsWith(releaseAssetBase) || !m.url.endsWith('.mcpb')) problems.push('mcp.url must be a .mcpb asset of this repo');
+      if (!hex64.test(m.sha256)) problems.push('mcp.sha256 must be 64 lowercase hex');
+    }
+  }
+  return problems;
+}
 export function releaseIsComplete(r = release) {
-  const filled = [r.date, r.url, r.fileName, r.sizeLabel, r.sha256, r.shaUrl].every(value => typeof value === 'string' && value.length > 0 && value !== PLACEHOLDER);
-  return filled && /^[0-9a-f]{64}$/.test(r.sha256) && /^https:\/\//.test(r.url);
+  return releaseProblems(r).length === 0;
+}
+// The single switch the whole site keys on.
+export function releaseIsLive(r = release) {
+  return r.ready === true && releaseIsComplete(r);
 }
 
-// Newest first. Build 75 stays `upcoming` until the coordinator ships it.
-export const changelog = [
-  {
-    version: '0.9.0', build: 75, date: PLACEHOLDER, upcoming: true, title: 'Twilight 0.9.0（準備中）',
+// Visitor text that changes when 0.9.0 goes live. tools/shell.mjs bakes these
+// into the static pages; site.js re-renders them at runtime.
+export function releaseText(key, r = release) {
+  const live = releaseIsLive(r);
+  const texts = {
+    'fresh-mac': live
+      ? `全新 Mac 請直接下載 ${r.version} 可攜式版。`
+      : `全新 Mac 請等 ${r.version} 可攜式版。`,
+    'mcp-090-note': live
+      ? `${r.version} 已發佈：用 App 入面嘅一鍵連接就得。`
+      : `${r.version} 發佈之後先適用；而家用緊 Build 74 嘅話，睇下面「Build 74 舊版設定」。`,
+    'model-first-run': live
+      ? '第一次用要下載轉錄模型，App 會按你部 Mac 嘅記憶體建議大小（需要網絡，之後轉錄喺本機做）。'
+      : '第一次用要先準備好轉錄模型（需要網絡，之後轉錄喺本機做）。'
+  };
+  if (!(key in texts)) throw new Error(`unknown release text: ${key}`);
+  return texts[key];
+}
+
+// Newest first. The 0.9.0 entry is derived from `release`, so flipping
+// release.ready is the only change needed.
+export function upcomingEntry(r = release) {
+  return releaseIsLive(r)
+  ? {
+    version: r.version, build: r.build, date: r.date, upcoming: false, title: `Twilight ${r.version}：改名同可攜式 Beta`,
+    summary: '改名 Twilight；免 Homebrew、免 Terminal 嘅可攜式 Beta。每項功能嘅狀態以功能頁為準。',
+    items: r.notes, sha256: r.sha256
+  }
+  : {
+    version: r.version, build: r.build, date: r.date, upcoming: true, title: `Twilight ${r.version}（準備中）`,
     summary: '改名 Twilight；目標係免 Homebrew 嘅可攜式 Beta，同埋三大核心功能嘅第一版。內容以實際發佈為準。',
     items: [
       '目標：可攜式安裝，macOS 15.5 或以上嘅 Apple Silicon Mac 拖入 Applications 就用到。',
-      '目標：MCP 包下載後即用，唔再依賴 /usr/bin/python3，唔使手動合併設定。',
+      '目標：App 入面一鍵連接 AI Agent，唔再依賴 /usr/bin/python3，唔使手動合併設定。',
       '開發中：AI First Cut、Timeline Sync、LazyCamman OBS 自動轉鏡頭、Log 轉 Rec.709。實際包含邊啲，以發佈時功能頁狀態為準。'
     ]
-  },
+  };
+}
+
+export const changelog = [
+  upcomingEntry(release),
   {
     version: '0.8.36', build: 74, date: '2026-11-30', title: 'MCP v1 內部更新',
     summary: '本機 agent 可以直接叫 CTS 轉錄；App-only 更新包，需要已裝 Build 55 或之後嘅 runtime。',
@@ -217,19 +286,36 @@ export const roadmap = [
 
 export const knownIssues = [
   { title: '未經 Apple 公證', body: '第一次開要喺「系統設定 → 私隱與保安」撳「仍要打開」。如果見到「已損壞」或「惡意軟件」，唔好繼續，喺 GitHub Issues 報告。' },
-  { title: 'Build 74 唔係可攜式安裝', body: 'Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；全新 Mac 請等 0.9.0。' },
+  { title: 'Build 74 唔係可攜式安裝', body: `Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；${releaseText('fresh-mac')}` },
+  { title: '0.9.0 讀唔到舊開發版嘅加密講者 project', body: '0.9.0 起 App 身份改為 Twilight。舊版 Jobs、模型同設定會原位沿用，但舊開發版建立嘅加密 LazyCamman／即時講者 project，金鑰屬於舊 App，Twilight 讀唔到；仲要用就保留舊 App。' },
+  { title: '移動 App 之後要重新連接 agent', body: '0.9.0 嘅 agent 設定指向 App 所在位置；將 Twilight.app 搬去第二度之後，再撳一次「一鍵連接 AI Agent」。' },
   { title: '多人同時講嘢', body: '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。' },
   { title: '時間碼仍要覆核', body: '個別素材嘅字幕時間可能有偏差；交片前請睇一次。' },
   { title: '公開網址匯入', body: '受平台匿名政策、地區限制同頁面改動影響；需要登入或會員專屬嘅來源會跳過，唔會繞過。' },
   { title: 'Intel Mac 唔支援', body: '只支援 Apple Silicon。' }
 ];
 
+// 0.9.0: manual fallback when the one-click connector cannot write a config.
+// Paths point inside Twilight.app (bundled Python), matching what
+// scripts/portable/connect_agents.py writes in the app repo.
+const twPy = '/Applications/Twilight.app/Contents/Resources/Runtime/bin/python3';
+const twBridge = '/Applications/Twilight.app/Contents/Resources/MCP/twilight_mcp.py';
+const twJson = `{\n  "mcpServers": {\n    "twilight": {\n      "command": "${twPy}",\n      "args": ["-I", "${twBridge}"]\n    }\n  }\n}`;
 export const mcpClients = [
-  { id: 'claude-code', name: 'Claude Code', kind: 'command', where: 'Terminal', snippet: 'claude mcp add --scope user cts-local -- /usr/bin/python3 "$HOME/.cts-mcp/cts-mcp-stdio.py"' },
-  { id: 'claude-desktop', name: 'Claude Desktop', kind: 'json', where: '~/Library/Application Support/Claude/claude_desktop_config.json', snippet: '{\n  "mcpServers": {\n    "cts-local": {\n      "command": "/usr/bin/python3",\n      "args": ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]\n    }\n  }\n}' },
-  { id: 'codex', name: 'Codex', kind: 'toml', where: '~/.codex/config.toml', snippet: '[mcp_servers.cts-local]\ncommand = "/usr/bin/python3"\nargs = ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]' },
-  { id: 'cursor', name: 'Cursor', kind: 'json', where: '~/.cursor/mcp.json', snippet: '{\n  "mcpServers": {\n    "cts-local": {\n      "command": "/usr/bin/python3",\n      "args": ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]\n    }\n  }\n}' }
+  { id: 'claude-code', name: 'Claude Code', kind: 'command', where: 'Terminal', snippet: `claude mcp add --scope user twilight -- ${twPy} -I ${twBridge}` },
+  { id: 'claude-desktop', name: 'Claude Desktop', kind: 'json', where: '~/Library/Application Support/Claude/claude_desktop_config.json', snippet: twJson },
+  { id: 'codex', name: 'Codex', kind: 'toml', where: '~/.codex/config.toml', snippet: `[mcp_servers.twilight]\ncommand = "${twPy}"\nargs = ["-I", "${twBridge}"]` },
+  { id: 'cursor', name: 'Cursor', kind: 'json', where: '~/.cursor/mcp.json', snippet: twJson }
 ];
+
+// Build 74 MCP pack (legacy, needs macOS /usr/bin/python3 and a manual merge).
+export const mcpClientsLegacy = [
+  { id: 'legacy-claude-code', name: 'Claude Code', kind: 'command', where: 'Terminal', snippet: 'claude mcp add --scope user cts-local -- /usr/bin/python3 "$HOME/.cts-mcp/cts-mcp-stdio.py"' },
+  { id: 'legacy-claude-desktop', name: 'Claude Desktop', kind: 'json', where: '~/Library/Application Support/Claude/claude_desktop_config.json', snippet: '{\n  "mcpServers": {\n    "cts-local": {\n      "command": "/usr/bin/python3",\n      "args": ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]\n    }\n  }\n}' },
+  { id: 'legacy-codex', name: 'Codex', kind: 'toml', where: '~/.codex/config.toml', snippet: '[mcp_servers.cts-local]\ncommand = "/usr/bin/python3"\nargs = ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]' },
+  { id: 'legacy-cursor', name: 'Cursor', kind: 'json', where: '~/.cursor/mcp.json', snippet: '{\n  "mcpServers": {\n    "cts-local": {\n      "command": "/usr/bin/python3",\n      "args": ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]\n    }\n  }\n}' }
+];
+
 
 export function releaseDownload(download = content.beta.download) {
   return {

@@ -330,6 +330,13 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 .tw-faq details > div { padding: 0 0 22px; color: var(--tw-muted); max-width: 68ch; }
 .tw .tw-faq details > div > * + * { margin-top: 10px; }
 
+/* Collapsible blocks inside guides */
+.tw-details { border: 1px solid var(--tw-line); border-radius: 12px; padding: 0 18px; margin-top: 16px; }
+.tw-details > summary { cursor: pointer; padding: 14px 0; font-weight: 650; }
+.tw-details > summary:focus-visible { outline: 2px solid var(--tw-accent); outline-offset: 4px; border-radius: 6px; }
+.tw-details[open] { padding-bottom: 18px; }
+.tw .tw-details[open] > * + * { margin-top: 12px; }
+
 /* Footer */
 .tw-footer { border-top: 1px solid var(--tw-line); padding-block: var(--space-xl); margin-top: 0; font-size: 14px; }
 .tw-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--space-lg); }

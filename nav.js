@@ -2,7 +2,7 @@
 // `node tools/shell.mjs` writes the header/footer into every page; tests check
 // that every page matches what this file says.
 export const pages = [
-  { file: 'index.html', title: 'Twilight · Mac 上嘅廣東話影音工作室', description: 'Twilight（前稱 Cantonese Transcript Studio）：喺你部 Apple Silicon Mac 本機轉錄廣東話、編輯字幕、LazyCamman 講者提示，AI First Cut 同 Timeline Sync 開發中。' },
+  { file: 'index.html', title: 'Twilight · Mac 上嘅廣東話影音工作室', description: 'Twilight（前稱 Cantonese Transcript Studio）：喺你部 Apple Silicon Mac 本機轉錄廣東話、編輯字幕、LazyCamman 講者提示，同 AI First Cut、Timeline Sync 等交剪功能。每項功能都標明狀態。' },
   { file: 'features.html', title: '功能 · Twilight', description: 'Twilight 全部功能同誠實狀態：已可用 Beta、實驗性、開發中、路線圖。' },
   { file: 'download.html', title: '下載 · Twilight', description: '下載 Twilight Beta：系統要求、SHA-256、安裝同「仍要打開」步驟、更新、解除安裝同 MCP 包。' },
   { file: 'guides.html', title: '使用指南 · Twilight', description: 'Twilight 使用指南：第一次轉錄、字幕同匯出、Timeline Sync、AI First Cut、LazyCamman、調色、即時字幕、下載器、MCP 同疑難排解。' },

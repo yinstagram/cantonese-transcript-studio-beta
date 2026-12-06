@@ -1,9 +1,21 @@
 // Writes the shared header and footer into every page between the
-// <!-- shell:header --> / <!-- shell:footer --> markers. No build step is
-// needed to serve the site; run this only after editing nav.js.
+// <!-- shell:header --> / <!-- shell:footer --> markers, and bakes every
+// data-bake="..." element (feature status / release-dependent text) from
+// features.js and content.js. No build step is needed to serve the site; run
+// this after editing nav.js, features.js statuses or content.js release.
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { pages, nav, navCta, footerGroups } from '../nav.js';
+import { bakeText, esc } from '../render.js';
+import { catalog } from '../features.js';
+
+const bakeRe = /(<(span|p|strong|em|h3|li)\b[^>]*?\sdata-bake="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g;
+export function bake(html, features = catalog.features) {
+  return html.replace(bakeRe, (_, open, tag, key, inner, close) => `${open}${esc(bakeText(key, features))}${close}`);
+}
+export function bakeKeys(html) {
+  return [...html.matchAll(bakeRe)].map(m => ({ key: m[3], inner: m[4] }));
+}
 
 const mark = `<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".08"/><path d="M15 27v10M23 20v24M31 28v8M39 17v30M47 24v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg>`;
 
@@ -48,6 +60,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     let html = await readFile(page.file, 'utf8');
     html = replaceBetween(html, 'header', header(page.file));
     html = replaceBetween(html, 'footer', footer());
+    html = bake(html);
     await writeFile(page.file, html);
     console.log('shell →', page.file);
   }

@@ -42,7 +42,7 @@
     <section class="tw-page-head">
       <div class="tw-wrap">
         <h1 class="tw-h1-page">使用指南</h1>
-        <p class="tw-lead">由第一次轉錄，到接駁 agent。開發中嘅功能會標明，下面寫嘅係設計流程，發佈之後以 App 為準。</p>
+        <p class="tw-lead">由第一次轉錄，到接駁 agent。未發佈嘅功能會標明係設計流程，發佈之後以 App 為準。</p>
       </div>
     </section>
     <div class="tw-section">
@@ -65,7 +65,7 @@
             <div class="tw-guide-head"><h2 class="tw-h2" id="g1">第一次轉錄</h2><span data-status-of="media-import"></span></div>
             <div class="tw-prose">
               <ol>
-                <li>開 Twilight。第一次會叫你揀模型，跟提示下載（需要網絡，之後轉錄就喺本機做）。</li>
+                <li>開 Twilight。<span data-bake="release:model-first-run">第一次用要先準備好轉錄模型（需要網絡，之後轉錄喺本機做）。</span>按記憶體揀模型嘅狀態：<span data-bake="status:model-picker">開發中</span>。</li>
                 <li>將錄音或者影片拖入視窗，或者撳「匯入」揀檔案。可以一次放幾個，佢會排隊。</li>
                 <li>預計有幾多個講者就填幾多個；唔肯定可以留空。</li>
                 <li>等進度完成。完成唔代表一定啱，請睇低信心提示，優先覆核。</li>
@@ -92,7 +92,7 @@
           <article class="tw-guide" id="timeline-sync" aria-labelledby="g3">
             <div class="tw-guide-head"><h2 class="tw-h2" id="g3">Timeline Sync</h2><span data-status-of="timeline-sync"></span></div>
             <div class="tw-prose">
-              <p>用聲波對齊多部機同外錄（類似 PluralEyes 嘅做法），然後匯出可以再剪嘅時間線。以下係設計流程：</p>
+              <p>用聲波對齊多部機同外錄（類似 PluralEyes 嘅做法），然後匯出可以再剪嘅時間線。<span data-bake="flow:timeline-sync">未發佈（開發中）。以下係設計流程，發佈之後以 App 為準：</span></p>
               <ol>
                 <li>將所有機位同錄音機檔案放入同一個 Sync project。目標係接受 19 個或以上來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。</li>
                 <li>開始對齊。對到嘅片段會標「已確認」，連長錄音嘅時鐘漂移一齊修正。</li>
@@ -107,7 +107,7 @@
           <article class="tw-guide" id="first-cut" aria-labelledby="g4">
             <div class="tw-guide-head"><h2 class="tw-h2" id="g4">AI First Cut</h2><span data-status-of="ai-first-cut"></span></div>
             <div class="tw-prose">
-              <p>放入影音，講低目標長度，本機模型按意思揀值得留嘅內容，砌出一條可以喺 App 入面再改嘅粗剪。以下係設計流程：</p>
+              <p>放入影音，講低目標長度，本機模型按意思揀值得留嘅內容，砌出一條可以喺 App 入面再改嘅粗剪。<span data-bake="flow:ai-first-cut">未發佈（開發中）。以下係設計流程，發佈之後以 App 為準：</span></p>
               <ol>
                 <li>放入影片同音訊，揀目標長度。</li>
                 <li>揀次序：「保留原順序」或者「按主題重排」。</li>
@@ -138,7 +138,8 @@
                 <li>全部完成先可以撳「開始」。畫面會顯示邊個講緊同轉人提示；未有把握就顯示「未確定」。</li>
               </ol>
               <p>聲音特徵加密存喺本機，只用嚟比較呢個 project 入面嘅講者，唔係身份認證。邊啲人入講者庫由你逐個 project 決定。</p>
-              <h3>開發中：OBS 自動轉鏡頭</h3>
+              <h3>OBS 自動轉鏡頭（<span data-bake="status:camman-obs-switch">開發中</span>）</h3>
+              <p data-bake="flow:camman-obs-switch">未發佈（開發中）。以下係設計流程，發佈之後以 App 為準：</p>
               <ul>
                 <li>按講者切換 OBS 場景；未確定或者多人同時講，就切去你指定嘅全景鏡頭。</li>
                 <li>一定有浮動停止掣同全域快捷鍵，一撳即停。</li>
@@ -150,7 +151,7 @@
           <article class="tw-guide" id="color" aria-labelledby="g6">
             <div class="tw-guide-head"><h2 class="tw-h2" id="g6">調色</h2><span data-status-of="color-log709"></span></div>
             <div class="tw-prose">
-              <p>設計流程：揀相機 Log（Sony、Canon、Nikon、Panasonic），一鍵轉 Rec.709 預覽；再微調白平衡、曝光同對比。呢個係基本調整，唔係完整調色軟件，最終顏色請喺你嘅剪片軟件確認。</p>
+              <p><span data-bake="flow:color-log709">未發佈（開發中）。以下係設計流程，發佈之後以 App 為準：</span>揀相機 Log（Sony、Canon、Nikon、Panasonic），一鍵轉 Rec.709 預覽；再微調白平衡、曝光同對比。呢個係基本調整，唔係完整調色軟件，最終顏色請喺你嘅剪片軟件確認。</p>
             </div>
           </article>
 
@@ -159,8 +160,8 @@
             <div class="tw-prose">
               <ol>
                 <li>第一次用要允許咪高峰權限，同下載即時字幕模型。</li>
-                <li>開始前會顯示錄音同保存狀態；預設喺本機保存原始錄音、字幕同問答，亦可以揀「只保存文字」。</li>
-                <li>AI 提示按需要先出；答案只會以文字顯示，唔會讀出嚟，亦唔會傳出去。</li>
+                <li>開始之後，字幕同 AI 提示嘅文字紀錄會保存喺本機，可以喺「已保存即時字幕記錄」重開。目前版本唔會另外保存原始錄音。</li>
+                <li>AI 提示只會以文字顯示，唔會讀出嚟。</li>
               </ol>
               <p>延遲同準確度會受收音、口音同部機影響，未做完整實地驗收。</p>
             </div>
@@ -182,13 +183,33 @@
             <div class="tw-guide-head"><h2 class="tw-h2" id="g9">MCP／Agent 設定</h2><span data-status-of="mcp-native"></span></div>
             <div class="tw-prose">
               <p>俾 Claude Code、Claude Desktop、Codex 或 Cursor 等本機 agent 直接叫 Twilight 轉錄同讀結果，唔使模擬撳 App。</p>
+              <h3>0.9.0 起：一鍵連接</h3>
+              <p class="tw-muted" data-bake="release:mcp-090-note">0.9.0 發佈之後先適用；而家用緊 Build 74 嘅話，睇下面「Build 74 舊版設定」。</p>
               <ol>
                 <li>App → 設定 → Local API 啟用，按提示重開 App。</li>
-                <li>喺<a class="tw-link" href="download.html#agent-mcp">下載頁</a>攞 MCP 包，解壓後喺 Terminal 執行 <code>zsh ./install-cts-mcp.sh</code>。會裝到 <code>~/.cts-mcp/</code>。</li>
-                <li>揀你用緊嘅 agent，跟下面設定：</li>
+                <li>同一頁撳「一鍵連接 AI Agent」。App 會搵你部機已裝嘅 Claude Desktop、Claude Code、Codex 同 Cursor，先備份每個設定檔，再加入一個叫 <code>twilight</code> 嘅 MCP server。用 App 內置嘅 Python，唔使 <code>/usr/bin/python3</code>，唔使自己改設定檔。</li>
+                <li>重開對應嘅 agent。用 <code>cts_health</code> 試一次。</li>
               </ol>
-              <div data-render="mcp-tabs"></div>
-              <p class="tw-muted">以上係 Build 74 MCP 包嘅設定，需要 macOS 內置 <code>/usr/bin/python3</code>，並將「你的用戶名」換成你自己嘅。0.9.0 嘅目標係下載後即用，唔使呢兩步；發佈後呢度會更新。</p>
+              <ul>
+                <li><strong>Claude Desktop 另一個方法：</strong>喺<a class="tw-link" href="download.html#latest">下載頁</a>攞 <code>Twilight-0.9.0.mcpb</code>，雙擊安裝。</li>
+                <li><strong>唔想開 App 設定：</strong>雙擊 <code>Twilight.app/Contents/Resources/MCP/Connect-Agents.command</code>，效果一樣。</li>
+                <li><strong>搬咗 App：</strong>設定指向 App 所在位置，將 Twilight.app 搬去第二度之後要再連接一次。</li>
+              </ul>
+              <details class="tw-details">
+                <summary>手動設定（一鍵連接寫唔到設定檔先用）</summary>
+                <p class="tw-muted">假設 Twilight.app 放喺 <code>/Applications</code>；放第二度就改返路徑。</p>
+                <div data-render="mcp-tabs"></div>
+              </details>
+              <details class="tw-details">
+                <summary>Build 74 舊版設定（cts-local MCP 包）</summary>
+                <ol>
+                  <li>App → 設定 → Local API 啟用，按提示重開 App。</li>
+                  <li>喺<a class="tw-link" href="download.html#agent-mcp">下載頁</a>攞 MCP 包，解壓後喺 Terminal 執行 <code>zsh ./install-cts-mcp.sh</code>。會裝到 <code>~/.cts-mcp/</code>。</li>
+                  <li>揀你用緊嘅 agent，跟下面設定：</li>
+                </ol>
+                <div data-render="mcp-tabs-legacy"></div>
+                <p class="tw-muted">Build 74 MCP 包需要 macOS 內置 <code>/usr/bin/python3</code>，並要將「你的用戶名」換成你自己嘅。升級 0.9.0 之後，可以喺 agent 設定移除 <code>cts-local</code>，改用一鍵連接。</p>
+              </details>
               <h3>可以叫嘅工具</h3>
               <ul>
                 <li><code>cts_health</code>：檢查 App 同 Local API。</li>
@@ -209,11 +230,11 @@
               <h3>話 App「已損壞」</h3>
               <p>唔好繼續開，亦唔好關閉系統保護。重新由官方頁面下載並核對 SHA-256；仍然一樣就喺 GitHub Issues 報告。</p>
               <h3>話「本機處理器未安裝完成」</h3>
-              <p>Build 74 係更新包，需要已裝 Build 55 或之後嘅 runtime。全新 Mac 請等 0.9.0 可攜式版。</p>
+              <p>Build 74 係更新包，需要已裝 Build 55 或之後嘅 runtime。<span data-bake="release:fresh-mac">全新 Mac 請等 0.9.0 可攜式版。</span></p>
               <h3>轉錄好慢或者卡住</h3>
               <p>關閉其他食記憶體嘅 App（特別係其他本機 AI 模型），或者喺設定揀較細嘅模型。16GB Mac 建議用細模型。</p>
               <h3>MCP 連唔到</h3>
-              <p>確認 App 開住、Local API 已啟用並重開過 App；再用 <code>cts_health</code> 測試。</p>
+              <p>確認 App 開住、Local API 已啟用並重開過 App；再用 <code>cts_health</code> 測試。0.9.0 搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。</p>
               <h3>字幕時間有偏差</h3>
               <p>喺 timeline 手動拉返頭尾；如果成段都偏，喺 GitHub Issues 附上片段長度同格式（唔使附私人素材）。</p>
               <p><a class="tw-arrow-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">去 GitHub Issues 回報 <i data-icon="ArrowUpRight"></i></a></p>

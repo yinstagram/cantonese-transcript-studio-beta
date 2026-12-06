@@ -49,21 +49,20 @@
       <div class="tw-wrap tw-prose">
         <h2>留喺本機嘅嘢</h2>
         <ul>
-          <li>你匯入嘅錄音同影片（預設引用原檔位置，唔會複製一份去第二度，除非你揀打包）。</li>
+          <li>你匯入嘅錄音同影片。處理期間 App 可能會喺本機 App 資料夾（Application Support）整處理用嘅副本，例如拖入視窗嘅檔案會複製去 Import Staging。全部留喺你部 Mac，唔會上傳。</li>
           <li>轉錄結果、字幕 project、匯出檔案。</li>
           <li>個人詞庫同修正記憶。</li>
           <li>LazyCamman 講者聲音特徵：加密存喺本機，金鑰放喺 macOS Keychain，只用嚟比較同一個 project 入面嘅講者。</li>
-          <li>即時字幕嘅錄音、字幕同問答紀錄（可以揀只保存文字）。</li>
+          <li>即時字幕紀錄：字幕同 AI 提示嘅文字。目前版本唔會另外保存原始錄音。</li>
         </ul>
         <h2>幾時會連網</h2>
         <ul>
           <li><strong>下載模型：</strong>第一次設定或者你揀新模型時，由模型原本發佈嘅地方（例如 Hugging Face、GitHub Releases）下載。呢啲網站會見到一般網絡請求資料（例如 IP）。</li>
           <li><strong>公開網址匯入：</strong>你主動貼網址時，App 會向嗰個平台同佢嘅 CDN 發出一般請求。唔會用你嘅瀏覽器 cookies 或者登入資料。</li>
-          <li><strong>網上驗證（可選）：</strong>即時提示嘅網上驗證預設關閉，要你自己開先會用。</li>
-        </ul>
+                  </ul>
         <p>除咗以上情況，轉錄、字幕編輯、燒字幕同匯出都唔需要網絡。</p>
         <h2>本機 API 同 MCP</h2>
-        <p>Local API 預設關閉，要你喺設定開。開咗之後只聽 127.0.0.1（即係只有你部機入面嘅程式連到），需要本機 token。MCP 包只連呢個本機 API。</p>
+        <p>Local API 預設關閉，要你喺設定開。開咗之後只聽 127.0.0.1（即係只有你部機入面嘅程式連到），需要本機 token。MCP（Build 74 MCP 包，或者 0.9.0 嘅一鍵連接）只連呢個本機 API。</p>
         <h2>呢個網站</h2>
         <p>網站由 GitHub Pages 提供。我哋冇加任何分析追蹤或者廣告 script；GitHub 作為主機可能會記錄一般伺服器紀錄，詳情睇 GitHub 私隱聲明。深淺色設定只存喺你瀏覽器嘅 localStorage。</p>
         <h2>問題</h2>

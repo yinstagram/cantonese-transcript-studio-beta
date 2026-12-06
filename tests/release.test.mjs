@@ -1,11 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { release, releaseIsComplete, changelog, PLACEHOLDER, mcpClients, links, knownIssues, roadmap } from '../content.js';
-import { releasePanel, changelogList, mcpTabs, featureCard, badge, esc, categorySections, statusFilter } from '../render.js';
-import { catalog, core, statusOrder } from '../features.js';
+import { release, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, mcpClientsLegacy, links, knownIssues, roadmap } from '../content.js';
+import { releasePanel, changelogList, mcpTabs, featureCard, badge, esc, categorySections, statusFilter, bakeText } from '../render.js';
+import { catalog, core, statusOrder, statuses } from '../features.js';
 
-test('upcoming 0.9.0 build 75 keeps every unknown field as an explicit placeholder', () => {
+const base = `${links.releases}/download/v0.9.0-build75/`;
+// Synthetic "ready" release used to exercise the live state. Values are fake.
+const synthetic = {
+  ...release, ready: true, date: '2026-12-08', url: `${base}Twilight-0.9.0-arm64.zip`, fileName: 'Twilight-0.9.0-arm64.zip',
+  sizeLabel: '約 400MB', sha256: 'a'.repeat(64), shaUrl: `${base}Twilight-0.9.0-arm64.zip.sha256`,
+  notes: ['改名 Twilight（合成測試）', '可攜式安裝（合成測試）'],
+  mcp: { ...release.mcp, url: `${base}Twilight-0.9.0.mcpb`, sha256: 'b'.repeat(64) }
+};
+
+test('upcoming 0.9.0 build 75: fixed facts, and every unknown field is an explicit placeholder until live', () => {
   assert.equal(release.version, '0.9.0');
   assert.equal(release.build, 75);
   assert.equal(release.minMacOS, '15.5');
@@ -13,69 +22,120 @@ test('upcoming 0.9.0 build 75 keeps every unknown field as an explicit placehold
   assert.match(release.signing, /未經 Apple 公證/);
   assert.match(release.signing, /Open Anyway/);
   if (release.ready) {
-    assert.ok(releaseIsComplete(release), 'ready release must have real url, file, size, date and a 64-hex SHA-256');
+    assert.deepEqual(releaseProblems(release), [], 'ready: true needs a complete, consistent release');
   } else {
-    for (const key of ['url', 'sha256', 'fileName', 'sizeLabel', 'date', 'shaUrl']) {
-      assert.ok(release[key] === PLACEHOLDER || release[key].length > 0, key);
-    }
+    for (const key of ['url', 'sha256', 'fileName', 'sizeLabel', 'date', 'shaUrl']) assert.equal(release[key], PLACEHOLDER, key);
   }
 });
 
-test('a ready release refuses placeholders and malformed hashes (synthetic cases)', () => {
-  const filled = { ...release, ready: true, date: '2026-12-07', url: 'https://github.com/x/y/releases/download/v/Twilight.zip', fileName: 'Twilight.zip', sizeLabel: '約 200MB', sha256: 'a'.repeat(64), shaUrl: 'https://github.com/x/y/releases/download/v/Twilight.zip.sha256' };
-  assert.equal(releaseIsComplete(filled), true);
-  assert.equal(releaseIsComplete({ ...filled, sha256: PLACEHOLDER }), false);
-  assert.equal(releaseIsComplete({ ...filled, sha256: 'A'.repeat(64) }), false);
-  assert.equal(releaseIsComplete({ ...filled, sha256: 'a'.repeat(63) }), false);
-  assert.equal(releaseIsComplete({ ...filled, url: 'http://insecure.example/zip' }), false);
-  assert.equal(releaseIsComplete({ ...filled, date: PLACEHOLDER }), false);
-
-  const readyHtml = releasePanel(filled);
-  assert.match(readyHtml, /data-release-ready="true"/);
-  assert.ok(readyHtml.includes(`href="${filled.url}"`));
-  assert.ok(readyHtml.includes('a'.repeat(64)));
-  // ready:true with a placeholder still renders the closed state.
-  const halfHtml = releasePanel({ ...filled, sha256: PLACEHOLDER });
-  assert.match(halfHtml, /data-release-ready="false"/);
-  assert.doesNotMatch(halfHtml, /<a [^>]*data-release-download/);
+test('a ready release refuses placeholders, foreign hosts and inconsistent fields (synthetic cases)', () => {
+  assert.deepEqual(releaseProblems(synthetic), []);
+  assert.equal(releaseIsLive(synthetic), true);
+  assert.equal(releaseIsLive({ ...synthetic, ready: false }), false);
+  const bad = {
+    'placeholder sha': { sha256: PLACEHOLDER },
+    'uppercase sha': { sha256: 'A'.repeat(64) },
+    'short sha': { sha256: 'a'.repeat(63) },
+    'http url': { url: 'http://insecure.example/zip', shaUrl: 'http://insecure.example/zip.sha256' },
+    'foreign host': { url: 'https://example.com/Twilight-0.9.0-arm64.zip', shaUrl: 'https://example.com/Twilight-0.9.0-arm64.zip.sha256' },
+    'foreign sha url': { shaUrl: 'https://example.com/x.sha256' },
+    'file name mismatch': { fileName: 'Other.zip' },
+    'placeholder date': { date: PLACEHOLDER },
+    'free text date': { date: '十二月' },
+    'placeholder notes': { notes: [PLACEHOLDER] },
+    'one note': { notes: ['只有一點'] },
+    'mcp placeholder': { mcp: { ...synthetic.mcp, url: PLACEHOLDER } },
+    'mcp not mcpb': { mcp: { ...synthetic.mcp, url: `${base}Twilight.zip` } },
+    'mcp bad sha': { mcp: { ...synthetic.mcp, sha256: 'xyz' } }
+  };
+  for (const [name, patch] of Object.entries(bad)) {
+    assert.equal(releaseIsComplete({ ...synthetic, ...patch }), false, name);
+    assert.match(releasePanel({ ...synthetic, ...patch }), /data-release-ready="false"/, name);
+  }
+  assert.equal(releaseIsComplete({ ...synthetic, mcp: null }), true, 'mcp: null means no separate .mcpb');
 });
 
-test('the placeholder text never leaks onto the public page', () => {
+test('release panel: closed state hides placeholders; live state shows file, hash, .sha256 link and .mcpb', () => {
   const html = releasePanel(release);
   assert.ok(!html.includes(PLACEHOLDER));
-  assert.match(html, /發佈時公佈/);
   assert.match(html, /macOS 15\.5 或以上/);
-  assert.ok(!changelogList(changelog).includes(PLACEHOLDER));
+  if (releaseIsLive(release)) assert.ok(html.includes(release.sha256));
+  else { assert.match(html, /發佈時公佈/); assert.doesNotMatch(html, /<a [^>]*data-release-download/); }
+
+  const live = releasePanel(synthetic);
+  assert.match(live, /data-release-ready="true"/);
+  assert.ok(live.includes(`href="${synthetic.url}"`));
+  assert.ok(live.includes(`href="${synthetic.shaUrl}"`));
+  assert.ok(live.includes(`href="${synthetic.mcp.url}"`));
+  assert.ok(live.includes('a'.repeat(64)) && live.includes('b'.repeat(64)));
+  assert.doesNotMatch(live, /發佈時公佈/);
+  assert.doesNotMatch(releasePanel({ ...synthetic, mcp: null }), /data-release-mcp/);
 });
 
-test('changelog runs newest first: 0.9.0 (75) upcoming, then 74, 55, 44', () => {
+test('changelog: newest first, and the 0.9.0 entry follows the release switch', () => {
   assert.deepEqual(changelog.map(entry => entry.build), [75, 74, 55, 44]);
-  assert.equal(changelog[0].upcoming, true);
-  assert.ok(changelog.slice(1).every(entry => !entry.upcoming && /^2026-\d\d-\d\d$/.test(entry.date)));
-  const dates = changelog.slice(1).map(entry => entry.date);
+  assert.equal(changelog[0].upcoming, !releaseIsLive(release), 'release.ready and changelog[0].upcoming must agree');
+  const dated = changelog.filter(entry => !entry.upcoming);
+  assert.ok(dated.every(entry => /^20\d\d-\d\d-\d\d$/.test(entry.date)));
+  const dates = dated.map(entry => entry.date);
   assert.deepEqual([...dates].sort().reverse(), dates);
-  assert.equal(changelog[1].sha256, '15632430fb740c3fd36d29b5a3e4c317f9fc01c738a26e16e4c84d8ee8c2cf74');
-  assert.equal(changelog[2].sha256, '07617a96d219146f0f486b51f64febb35fe8f0041bb8bf4acada74ec5de544e5');
+  const byBuild = Object.fromEntries(changelog.map(entry => [entry.build, entry]));
+  assert.equal(byBuild[74].sha256, '15632430fb740c3fd36d29b5a3e4c317f9fc01c738a26e16e4c84d8ee8c2cf74');
+  assert.equal(byBuild[55].sha256, '07617a96d219146f0f486b51f64febb35fe8f0041bb8bf4acada74ec5de544e5');
   for (const entry of changelog) assert.ok(entry.items.length >= 2);
-  assert.match(changelog[0].items.join(''), /以發佈時功能頁狀態為準/);
+  assert.ok(!changelogList(changelog).includes(PLACEHOLDER));
+
+  const pending = upcomingEntry({ ...synthetic, ready: false });
+  assert.equal(pending.upcoming, true);
+  assert.match(pending.items.join(''), /以發佈時功能頁狀態為準/);
+  const shipped = upcomingEntry(synthetic);
+  assert.equal(shipped.upcoming, false);
+  assert.equal(shipped.date, '2026-12-08');
+  assert.deepEqual(shipped.items, synthetic.notes);
+  assert.equal(shipped.sha256, synthetic.sha256);
+  assert.doesNotMatch(changelogList([shipped]), /準備中/);
 });
 
-test('MCP setup covers Claude Code, Claude Desktop, Codex and Cursor with correct config shapes', () => {
-  assert.deepEqual(mcpClients.map(c => c.id), ['claude-code', 'claude-desktop', 'codex', 'cursor']);
-  for (const client of mcpClients) {
-    assert.match(client.snippet, /cts-mcp-stdio\.py/);
-    if (client.kind === 'json') {
-      const parsed = JSON.parse(client.snippet);
-      assert.ok(parsed.mcpServers['cts-local'].command);
-      assert.ok(Array.isArray(parsed.mcpServers['cts-local'].args));
+test('release-dependent visitor text flips with the release (synthetic live case)', () => {
+  assert.match(releaseText('fresh-mac', { ...synthetic, ready: false }), /請等 0\.9\.0/);
+  assert.match(releaseText('fresh-mac', synthetic), /直接下載 0\.9\.0/);
+  assert.doesNotMatch(releaseText('mcp-090-note', synthetic), /發佈之後先適用/);
+  assert.throws(() => releaseText('nope'));
+  for (const feature of catalog.features) assert.equal(bakeText(`status:${feature.id}`, catalog.features), statuses[feature.status].label);
+  const devFeature = { ...catalog.features[0], status: 'dev' };
+  assert.match(bakeText(`flow:${devFeature.id}`, [devFeature]), /設計流程/);
+  assert.doesNotMatch(bakeText(`flow:${devFeature.id}`, [{ ...devFeature, status: 'beta' }]), /設計流程/);
+  assert.throws(() => bakeText('status:no-such-feature', catalog.features));
+  const issue = knownIssues.find(item => /Build 74/.test(item.title));
+  assert.ok(issue.body.includes(releaseText('fresh-mac')));
+});
+
+test('MCP: 0.9.0 uses the bundled Python and a twilight server; Build 74 snippets are kept as legacy', () => {
+  for (const [clients, server] of [[mcpClients, 'twilight'], [mcpClientsLegacy, 'cts-local']]) {
+    assert.deepEqual(clients.map(c => c.name), ['Claude Code', 'Claude Desktop', 'Codex', 'Cursor']);
+    for (const client of clients) {
+      if (client.kind === 'json') {
+        const parsed = JSON.parse(client.snippet);
+        assert.ok(parsed.mcpServers[server].command);
+        assert.ok(Array.isArray(parsed.mcpServers[server].args));
+      }
     }
+    assert.match(clients.find(c => c.name === 'Codex').snippet, new RegExp(`^\\[mcp_servers\\.${server}\\]`));
+    assert.match(clients.find(c => c.name === 'Claude Code').snippet, new RegExp(`^claude mcp add --scope user ${server} -- `));
   }
-  assert.match(mcpClients.find(c => c.id === 'codex').snippet, /^\[mcp_servers\.cts-local\]/);
-  assert.match(mcpClients.find(c => c.id === 'claude-code').snippet, /^claude mcp add --scope user cts-local -- /);
-  const html = mcpTabs(mcpClients);
-  assert.equal((html.match(/role="tab"/g) || []).length, 4);
-  assert.equal((html.match(/role="tabpanel"/g) || []).length, 4);
-  assert.equal((html.match(/ hidden>/g) || []).length, 3);
+  for (const client of mcpClients) {
+    assert.doesNotMatch(client.snippet, /\/usr\/bin\/python3|你的用戶名|cts-mcp-stdio/, client.id);
+    assert.match(client.snippet, /Twilight\.app\/Contents\/Resources\/Runtime\/bin\/python3/);
+    assert.match(client.snippet, /Twilight\.app\/Contents\/Resources\/MCP\/twilight_mcp\.py/);
+  }
+  for (const clients of [mcpClients, mcpClientsLegacy]) {
+    const html = mcpTabs(clients);
+    assert.equal((html.match(/role="tab"/g) || []).length, 4);
+    assert.equal((html.match(/role="tabpanel"/g) || []).length, 4);
+    assert.equal((html.match(/ hidden>/g) || []).length, 3);
+  }
+  const ids = [...mcpClients, ...mcpClientsLegacy].map(c => c.id);
+  assert.equal(new Set(ids).size, ids.length, 'tab ids must be unique on the guides page');
 });
 
 test('renderers escape content and render one card per feature', () => {
