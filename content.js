@@ -209,7 +209,7 @@ export const changelog = [
 
 export const roadmap = [
   { phase: '本機創作者 Beta', state: 'now', body: '長素材壓力測試、清楚嘅錯誤提示、歷史搜尋同重試、記憶體保護。' },
-  { phase: '可攜式 Beta', state: 'now', body: '內置 runtime，免 Homebrew、免 Terminal；macOS 15.5 或以上；之後先處理 Developer ID 同公證。' },
+  { phase: '可攜式 Beta', state: 'now', body: '內置 runtime，免 Homebrew、免 Terminal；macOS 15.5 或以上。Developer ID 同公證未做，稍後處理。' },
   { phase: '交剪核心', state: 'next', body: 'Timeline Sync、AI First Cut、FCP7 XML；Resolve 實測通過先做 FCP／Premiere。' },
   { phase: '公開 Beta', state: 'later', body: '更多廣東話創作者試用；網站只寫已驗證嘅功能。' },
   { phase: 'iPad／iPhone', state: 'later', body: 'V2；先做好 Mac 本機核心。' }

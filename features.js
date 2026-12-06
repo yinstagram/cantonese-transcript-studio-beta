@@ -149,7 +149,7 @@ export const catalog = {
     intro: '網站唔會暗示以下功能已存在。',
     status: '未提供',
     items: [
-      { id: 'gimbal-control', title: '相機／gimbal 自動追蹤控制', note: '而家相機同 gimbal 仍由你控制；Lazy Camman 提供嘅係講者提示。' },
+      { id: 'gimbal-control', title: '相機／gimbal 自動追蹤控制', note: 'Twilight 唔會控制相機或 gimbal；LazyCamman 提供嘅係講者提示，OBS 自動轉鏡頭開發中。' },
       { id: 'mobile-background', title: '電話／iPad 背景運行', note: '而家係 Mac App；未提供手機背景偵測或遙控 B 機。' },
       { id: 'multicam-sync', title: '自動多機音訊同步與剪輯 XML', note: '已發佈版本未提供；正喺 Timeline Sync 開發中，未驗收前唔當已有。' }
     ]
