@@ -242,18 +242,18 @@ export function release091Notes(variant = release091.firstCutVariant) {
 }
 
 export const release091 = {
-  ready: false,
+  ready: true,
   since091: true,
   version: '0.9.1',
   build: 76,
   channel: 'Beta',
-  firstCutVariant: 'not-bundled',
-  date: PLACEHOLDER,
-  url: PLACEHOLDER,
-  fileName: PLACEHOLDER,
-  sizeLabel: PLACEHOLDER,
-  sha256: PLACEHOLDER,
-  shaUrl: PLACEHOLDER,
+  firstCutVariant: 'bundled',
+  date: '2026-12-07',
+  url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.1-build76-beta/Twilight-0.9.1-build76-arm64.zip',
+  fileName: 'Twilight-0.9.1-build76-arm64.zip',
+  sizeLabel: '約 176MB（184,989,086 bytes，解壓後約 503MB）',
+  sha256: '2fd1ab3bcb5a62a85cc61d17f5eee90e88ebb6e707e8e5f1a5d291a1be43abe8',
+  shaUrl: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.1-build76-beta/Twilight-0.9.1-build76-arm64.zip.sha256',
   entryTitle: 'Twilight 0.9.1：多機音頻處理同 AI 粗剪改良',
   entrySummary: '0.9.0 嘅更新版：Timeline Sync 音頻處理、AI 粗剪精度同模型評分、LazyCamman 選用嘅兩人同時講偵測。每項功能嘅狀態以功能頁為準。',
   get notes() { return release091Notes(this.firstCutVariant); },
@@ -263,8 +263,8 @@ export const release091 = {
   disk: '模型唔包喺 ZIP 入面，首次下載另需約 4 至 22GB 空間，視乎你揀嘅模型',
   signing: 'ad-hoc 簽署，未經 Apple 公證；第一次開要用「仍要打開（Open Anyway）」。',
   mcp: {
-    url: PLACEHOLDER,
-    sha256: PLACEHOLDER,
+    url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.1-build76-beta/Twilight-0.9.1.mcpb',
+    sha256: 'f5c8f036d9fa5210d2339cc161f9cd9be7afaf488fd80a440017378150c94cb5',
     note: 'Claude Desktop 可以直接裝呢個擴充；其他 agent 用 App 入面「一鍵連接 AI Agent」。'
   }
 };

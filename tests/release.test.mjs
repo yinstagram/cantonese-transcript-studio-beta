@@ -137,8 +137,9 @@ test('the 0.9.0 notes are real and each status word matches features.js', () => 
 
 test('the 0.9.1 notes: both First Cut variants are real, honest and match the 0.9.1 feature statuses', () => {
   assert.deepEqual(Object.keys(firstCutVariants), ['not-bundled', 'bundled']);
-  assert.equal(release091.firstCutVariant, 'not-bundled', 'default is the variant that is true without a bundled llama-server');
-  assert.deepEqual(release091.notes, release091Notes('not-bundled'));
+  // Build 76 ZIP really contains Contents/Resources/Tools/llama-server (checked with unzip -l at release time).
+  assert.equal(release091.firstCutVariant, 'bundled', 'Build 76 bundles llama-server, so the bundled wording is the live one');
+  assert.deepEqual(release091.notes, release091Notes('bundled'));
   for (const variant of Object.keys(firstCutVariants)) {
     const notes = release091Notes(variant);
     assert.deepEqual(releaseProblems({ ...synthetic, notes }), [], `${variant}: notes satisfy the release gate`);
