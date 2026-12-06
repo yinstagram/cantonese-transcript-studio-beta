@@ -11,6 +11,12 @@ Static GitHub Pages site for Twilight (formerly Cantonese Transcript Studio). No
 Run `python3 -m http.server 8766 --bind 127.0.0.1` in this directory, then open `http://127.0.0.1:8766/`.
 Run `npm test`: storyboard/demo checks, shared header/footer consistency, internal links and anchors, SEO/OG metadata, WCAG AA colour tokens (light and dark), a false-claim ban (notarization, App Store, gimbal control, live recognition, iPad, Intel, accuracy guarantees...), and the release placeholder gate.
 
+Optional browser QA (needs Python Playwright with Chromium; not a site dependency). Serve the site on port 8791 (`python3 -m http.server 8791 --bind 127.0.0.1`), then from this directory:
+
+- `python3 tools/qa/shoot.py <outdir>` full-page screenshots of every page at 1440 and 375 px, light and dark, plus console errors and horizontal overflow.
+- `python3 tools/qa/contrast.py` measures rendered text against its real background on every page in both themes and lists anything under WCAG AA.
+- `python3 tools/qa/interact.py` checks skip link focus, theme toggle cycle, `?status=` feature filter, MCP tab arrow keys and the mobile menu with Esc.
+
 ## Where to edit (single authorities)
 
 - `features.js`: every feature and its one honest `status` (`beta` 已可用 Beta / `experimental` 實驗性 / `dev` 開發中 / `roadmap` 路線圖) plus the three core features. When a build ships a feature, change its status here only; `tests/catalog.test.mjs` keeps unshipped features at dev/roadmap until the shipped list is updated deliberately.

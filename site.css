@@ -88,7 +88,7 @@ body.tw {
   font-synthesis: none;
 }
 :where(.tw) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; }
-.tw a { color: inherit; }
+:where(.tw) a { color: inherit; }
 .tw img { display: block; max-width: 100%; height: auto; }
 .tw :focus-visible { outline: 3px solid var(--tw-focus); outline-offset: 3px; border-radius: 4px; }
 .tw code, .tw pre, .tw kbd { font-family: var(--mono); }
@@ -270,6 +270,7 @@ body.tw {
 .tw-callout { padding: 16px 18px; border-radius: var(--radius-sm); background: var(--st-experimental-bg); color: var(--st-experimental-fg); font-size: 15px; display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
 .tw-callout svg.icon { margin-top: 4px; }
 .tw-callout-info { background: var(--st-dev-bg); color: var(--st-dev-fg); }
+.tw-callout .tw-link { color: inherit; }
 pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); border: 1px solid var(--tw-line); border-radius: var(--radius-sm); font-size: 13px; line-height: 1.65; overflow-x: auto; white-space: pre; color: var(--tw-ink); }
 .tw-copy-wrap { position: relative; }
 .tw-copy { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 12px; min-height: 32px; padding: 0 10px; border-radius: var(--radius-sm); border: 1px solid var(--tw-line); background: var(--tw-surface); color: var(--tw-ink); cursor: pointer; }
@@ -351,7 +352,7 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 .tw .lazy-section { background: var(--tw-surface-2); border-block: 1px solid var(--tw-line); }
 .tw .lazy-section h2, .tw .lazy-section h3, .tw .export-example h3 { color: var(--tw-ink); }
 .tw .lazy-section .eyebrow, .tw .export-example .eyebrow { color: var(--tw-muted); }
-:root[data-theme="dark"] .tw .lazy-section :is(.story-description p, .section-intro, .try-row p, .demo-boundary, .story-top, .time-note, .film-boundary),
+:root[data-theme="dark"] .tw .lazy-section :is(.story-description p, .section-intro, .try-row p, .demo-boundary, .story-top, .time-note),
 :root[data-theme="dark"] .tw .export-example :is(p, .muted) { color: var(--tw-muted); }
 :root[data-theme="dark"] .tw :is(.story, .stage, .try-row, .scenario-buttons button, .story-controls, .scene-nav button, .export-tool, .export-toolbar, .export-tool pre) { background: var(--tw-surface); color: var(--tw-ink); border-color: var(--tw-line); }
 :root[data-theme="dark"] .tw :is(.icon-button, [role="tab"]) { color: var(--tw-ink); }
@@ -359,7 +360,7 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 :root[data-theme="dark"] .tw .scenario-buttons button[aria-pressed="true"] { background: var(--tw-accent-soft); color: var(--tw-ink); }
 :root[data-theme="dark"] .tw .scene-nav button[aria-current] { color: var(--tw-accent); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tw .lazy-section :is(.story-description p, .section-intro, .try-row p, .demo-boundary, .story-top, .time-note, .film-boundary),
+  :root:not([data-theme="light"]) .tw .lazy-section :is(.story-description p, .section-intro, .try-row p, .demo-boundary, .story-top, .time-note),
   :root:not([data-theme="light"]) .tw .export-example :is(p, .muted) { color: var(--tw-muted); }
   :root:not([data-theme="light"]) .tw :is(.story, .stage, .try-row, .scenario-buttons button, .story-controls, .scene-nav button, .export-tool, .export-toolbar, .export-tool pre) { background: var(--tw-surface); color: var(--tw-ink); border-color: var(--tw-line); }
   :root:not([data-theme="light"]) .tw :is(.icon-button, [role="tab"]) { color: var(--tw-ink); }
@@ -447,3 +448,6 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
   :root:not([data-theme="light"]) .tw :is(.primary, .play-control) { color: var(--tw-accent-ink); }
   :root:not([data-theme="light"]) .tw :is(.primary, .play-control):hover { background: var(--tw-accent-hover); }
 }
+/* The tutorial caption sits on the light film frame in both themes. */
+.tw .film-boundary { color: #4d5652; }
+.tw .queue-priority { color: #0f6b55; }
