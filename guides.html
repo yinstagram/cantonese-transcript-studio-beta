@@ -99,9 +99,9 @@
                 <li>對唔到嘅來源會標「待處理」，同埋講明原因，仲會顯示引擎估計嘅候選位置（唔會自動套用）。佢哋唔會被靜靜雞丟走，亦唔會當成已同步。</li>
                 <li>同主時間線對唔到、但互相對到嘅來源（例如另一場嘅錄音）會自成一組，排喺主時間線後面；組同組之間嘅位置冇量度過。</li>
                 <li>每個待處理來源可以「排除呢個來源」、手動打秒數，或者用候選值。完整匯出前，所有待處理來源都要處理或者明確排除，唔會靜靜雞跳過。</li>
-                <li>匯出 FCP7 XML（DaVinci Resolve 用）同 OTIO。XML 入面有一條自動揀每秒最清楚收音嘅對白軌，每支咪嘅獨立音軌靜音保留。</li>
+                <li data-bake="release:sync-guide-export">匯出 FCP7 XML（DaVinci Resolve 用）同 OTIO。XML 入面有一條自動揀每秒最清楚收音嘅對白軌，每支咪嘅獨立音軌靜音保留。</li>
               </ol>
-              <p>合成測試（19 個來源、±50 ppm 漂移、一小時錄音）嘅頭、中、尾誤差遠細過 1 格。真實素材試過只對到一部份來源，其餘標「待處理」，冇標準答案核對；真實多機拍攝同 Resolve 匯入都未驗收，所以亦唔當已經做到。降噪未做，音量平衡喺真實素材試過偏大，未修。</p>
+              <p data-bake="release:sync-guide-note">合成測試（19 個來源、±50 ppm 漂移、一小時錄音）嘅頭、中、尾誤差遠細過 1 格。真實素材試過只對到一部份來源，其餘標「待處理」，冇標準答案核對；真實多機拍攝同 Resolve 匯入都未驗收，所以亦唔當已經做到。降噪未做，音量平衡喺真實素材試過偏大，未修。</p>
             </div>
           </article>
 
@@ -112,7 +112,7 @@
               <ol>
                 <li>先將影片同音訊轉錄完成，然後喺「AI 粗剪」頁揀呢啲 job，再揀目標長度。</li>
                 <li>揀次序：「保留原順序」或者「按主題重排」。</li>
-                <li>預設意思完整優先；要嚴格對準長度可以另外開，但逐字稿分段太粗（每段約 23 秒）嗰陣做唔到 ±2 秒，會顯示警告。預設節奏自然，想緊湊啲可以揀緊湊模式。</li>
+                <li data-bake="release:firstcut-guide-strict">預設意思完整優先；要嚴格對準長度可以另外開，但逐字稿分段太粗（每段約 23 秒）嗰陣做唔到 ±2 秒，會顯示警告。預設節奏自然，想緊湊啲可以揀緊湊模式。</li>
                 <li>可以先睇大綱，或者直接出可以播嘅粗剪。</li>
                 <li>每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。</li>
                 <li>匯出 FCP7 XML（DaVinci Resolve 用）、OTIO 同 SRT，XML 同 SRT 用同一條時間線。Premiere 同 FCP 未測。</li>
@@ -122,7 +122,7 @@
                 <li>「必留」同「排除」係選項。必留內容同嚴格長度有衝突時會提你，唔會靜靜雞刪走。</li>
                 <li>唔會自動揀 B-roll。</li>
                 <li>單一全景機位：你為每個講者設定裁切；多機：你自己揀用邊部機。</li>
-                <li>冇本機模型已載入嗰陣，用離線評分揀內容（睇字句同講者分佈，唔係按意思理解）。要用模型評分，先開好本機模型，或者剔「需要時載入 Gemma 4 E2B」；載入唔到會自動轉返離線評分。</li>
+                <li data-bake="release:firstcut-guide-llm">冇本機模型已載入嗰陣，用離線評分揀內容（睇字句同講者分佈，唔係按意思理解）。要用模型評分，先開好本機模型，或者剔「需要時載入 Gemma 4 E2B」；載入唔到會自動轉返離線評分。</li>
                 <li>喺真實訪談素材試過後端剪出嘅粗剪，XML 未喺 Resolve、Premiere 或 FCP 開過，介面亦未做實機點擊驗收，所以標「實驗性」。</li>
                 <li>加新素材時，預設只分析新素材，保留你改過嘅剪接、字幕同鎖定；亦可以「用新素材再剪一版」，舊版本可以重開比較。</li>
               </ul>
@@ -144,7 +144,7 @@
               <h3>OBS 自動轉鏡頭（<span data-bake="status:camman-obs-switch">實驗性</span>）</h3>
               <p data-bake="flow:camman-obs-switch">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</p>
               <ul>
-                <li>按講者切換 OBS 場景；未確定講者嗰陣，切去你指定嘅全景鏡頭。多人同時講暫時偵測唔到，除非後端標示為未確定。</li>
+                <li data-bake="release:camman-guide-overlap">按講者切換 OBS 場景；未確定講者嗰陣，切去你指定嘅全景鏡頭。多人同時講暫時偵測唔到，除非後端標示為未確定。</li>
                 <li>一定有浮動停止掣同全域快捷鍵（⌃⌥⌘Esc），一撳即停；停咗唔會自己再啟動。</li>
                 <li>預設穩定模式：最短鏡頭 3 秒、連續兩次確認先轉、避免 A→B→A 來回跳、10 秒冇人講切全景；可以手動鎖定某個鏡頭。</li>
                 <li>驅動 OBS 以外嘅 App，用按鍵精靈模式：預設關閉，要輔助使用權限，亦可以另設一個全景快捷鍵。</li>
@@ -191,12 +191,12 @@
               <h3>0.9.0 起：一鍵連接</h3>
               <p class="tw-muted" data-bake="release:mcp-090-note">0.9.0 已發佈：用 App 入面嘅一鍵連接就得。</p>
               <ol>
-                <li>App → 設定 → Local API 啟用，按提示重開 App。</li>
+                <li data-bake="release:mcp-step-localapi">App → 設定 → Local API 啟用，按提示重開 App。</li>
                 <li>同一頁撳「一鍵連接 AI Agent」。App 會搵你部機已裝嘅 Claude Desktop、Claude Code、Codex 同 Cursor，先備份每個設定檔，再加入一個叫 <code>twilight</code> 嘅 MCP server。用 App 內置嘅 Python，唔使 <code>/usr/bin/python3</code>，唔使自己改設定檔。</li>
                 <li>重開對應嘅 agent。用 <code>cts_health</code> 試一次。</li>
               </ol>
               <ul>
-                <li><strong>Claude Desktop 另一個方法：</strong>喺<a class="tw-link" href="download.html#latest">下載頁</a>攞 <code>Twilight-0.9.0.mcpb</code>，雙擊安裝。</li>
+                <li><strong>Claude Desktop 另一個方法：</strong>喺<a class="tw-link" href="download.html#latest">下載頁</a>攞 <code data-bake="release:mcpb-name">Twilight-0.9.0.mcpb</code>，雙擊安裝。</li>
                 <li><strong>唔想開 App 設定：</strong>雙擊 <code>Twilight.app/Contents/Resources/MCP/Connect-Agents.command</code>，效果一樣。</li>
                 <li><strong>搬咗 App：</strong>設定指向 App 所在位置，將 Twilight.app 搬去第二度之後要再連接一次。</li>
               </ul>
@@ -222,7 +222,11 @@
                 <li><code>cts_create_job</code>：提交本機媒體轉錄（只收 absolute path）。</li>
                 <li><code>cts_get_job</code>／<code>cts_cancel_job</code>：睇進度或者取消。</li>
                 <li><code>cts_export_transcript</code>：讀 TXT／SRT／VTT／JSON／CSV。</li>
+                <li><code>cts_color_cameras</code>、<code>cts_color_generate_lut</code>、<code>cts_color_grade</code>、<code>cts_color_still</code>：調色（實驗性）。</li>
+                <li><code>cts_sync_session</code>、<code>cts_get_sync</code>、<code>cts_export_sync</code>：Timeline Sync（實驗性）。</li>
+                <li><code>cts_firstcut_create</code>、<code>cts_firstcut_get</code>、<code>cts_firstcut_edit</code>、<code>cts_firstcut_export</code>：AI 粗剪（實驗性）。</li>
               </ul>
+              <p>Agent 叫工具嗰陣，Twilight 要開住：Local API 係由 App 提供，App 關咗或者 Local API 未開，工具會報錯，同提示點做。</p>
               <p>安全邊界：只連 127.0.0.1；token 讀自本機權限 0600 嘅檔案；只接受 Desktop、Downloads、Documents、Movies、Music 入面嘅檔案；唔接受網址；唔會跳過雙模型覆核。</p>
             </div>
           </article>
@@ -239,7 +243,7 @@
               <h3>轉錄好慢或者卡住</h3>
               <p>關閉其他食記憶體嘅 App（特別係其他本機 AI 模型），或者喺設定揀較細嘅模型。16GB Mac 建議用細模型。</p>
               <h3>MCP 連唔到</h3>
-              <p>確認 App 開住、Local API 已啟用並重開過 App；再用 <code>cts_health</code> 測試。0.9.0 搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。</p>
+              <p data-bake="release:mcp-trouble">確認 App 開住、Local API 已啟用並重開過 App；再用 cts_health 測試。0.9.0 搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。</p>
               <h3>字幕時間有偏差</h3>
               <p>喺 timeline 手動拉返頭尾；如果成段都偏，喺 GitHub Issues 附上片段長度同格式（唔使附私人素材）。</p>
               <p><a class="tw-arrow-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">去 GitHub Issues 回報 <i data-icon="ArrowUpRight"></i></a></p>

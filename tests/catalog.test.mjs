@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { catalog, featuresByCategory, statuses, statusOrder, core, featureById } from '../features.js';
+import { catalog, featuresByCategory, statuses, statusOrder, core, featureById, features090, applyRelease091 } from '../features.js';
+import { isNext, release091, firstCutVariants } from '../content.js';
 
 const requiredCategories = [
   'import', 'review', 'dictionary', 'editing', 'style',
@@ -34,7 +35,7 @@ const shippedFeatures = new Set(requiredFeatures.slice(0, 30).concat(['natural-s
 const candidateFeatures = new Set([
   'ai-first-cut', 'firstcut-locks', 'firstcut-versions',
   'timeline-sync', 'sync-pending', 'sync-audio-pick',
-  'camman-obs-switch', 'camman-key-macro',
+  'camman-obs-switch', 'camman-key-macro', 'camman-overlap',
   'color-log709', 'color-basic-grade', 'color-xml-lut',
   'model-picker', 'agent-connect', 'portable-runtime'
 ]);
@@ -51,11 +52,11 @@ test('catalog covers every required category without duplicates', () => {
   }
 });
 
-test('every feature uses the same four-field public format', () => {
-  const ids = catalog.features.map(feature => feature.id);
-  assert.deepEqual([...ids].sort(), [...requiredFeatures].sort());
-  assert.equal(new Set(ids).size, requiredFeatures.length);
-  for (const feature of catalog.features) {
+function checkFormat(features, expectedIds) {
+  const ids = features.map(feature => feature.id);
+  assert.deepEqual([...ids].sort(), [...expectedIds].sort());
+  assert.equal(new Set(ids).size, expectedIds.length);
+  for (const feature of features) {
     assert.ok(requiredCategories.includes(feature.category));
     for (const key of ['title', 'situation', 'input', 'output', 'conditions']) {
       assert.equal(typeof feature[key], 'string', `${feature.id}.${key}`);
@@ -77,11 +78,50 @@ test('every feature uses the same four-field public format', () => {
     }
     if (['none', 'candidate'].includes(feature.evidence)) assert.notEqual(feature.status, 'beta', `${feature.id}: beta needs published-build evidence`);
   }
-  const historical = catalog.features.filter(feature => feature.evidence === 'historical').map(feature => feature.id);
+  const historical = features.filter(feature => feature.evidence === 'historical').map(feature => feature.id);
   assert.deepEqual(historical, [
     'dictionary-memory', 'subtitle-translation', 'ass-export', 'burned-mp4',
     'natural-sentence-break', 'live-session-archive'
   ]);
+}
+
+test('every feature uses the same four-field public format (the catalog the site currently shows)', () => {
+  checkFormat(catalog.features, isNext ? [...requiredFeatures, 'camman-overlap'] : requiredFeatures);
+});
+
+test('the live 0.9.0 catalog is never patched; the prepared 0.9.1 catalog follows the same rules', () => {
+  checkFormat(features090, requiredFeatures);
+  for (const variant of Object.keys(firstCutVariants)) {
+    const next = applyRelease091(features090, { ...release091, firstCutVariant: variant });
+    checkFormat(next, [...requiredFeatures, 'camman-overlap']);
+    // Round-2 evidence: the audio features are built and tested, not promoted.
+    assert.equal(featureById('sync-audio-pick', next).status, 'experimental');
+    assert.equal(featureById('sync-audio-pick', next).evidence, 'candidate');
+    assert.equal(featureById('camman-overlap', next).status, 'experimental');
+    // Nothing the round-2 lanes touched is Beta unless it already shipped as Beta.
+    for (const id of ['ai-first-cut', 'timeline-sync', 'sync-audio-pick', 'camman-obs-switch', 'camman-overlap', 'agent-connect']) {
+      assert.notEqual(featureById(id, next).status, 'beta', id);
+    }
+    // Stale 0.9.0 limits are gone from 0.9.1 and the new limits are written down.
+    const firstCut = featureById('ai-first-cut', next).conditions;
+    assert.doesNotMatch(firstCut, /±2 秒|23 秒|未用真實本機模型評分驗證/);
+    assert.match(firstCut, /±1 秒/);
+    assert.match(firstCut, /未證明更好/);
+    assert.match(firstCut, variant === 'bundled' ? /內置 llama-server/ : /未內置 llama-server/);
+    const audio = featureById('sync-audio-pick', next).conditions;
+    assert.doesNotMatch(audio, /降噪未做|\+12 dB，未修/);
+    assert.match(audio, /未有人聽過成品/);
+    assert.match(audio, /未喺 Resolve 試過/);
+    const overlap = featureById('camman-overlap', next);
+    assert.match(overlap.conditions, /預設關閉/);
+    assert.match(overlap.conditions, /從未喺真正嘅現場/);
+    assert.doesNotMatch(featureById('camman-obs-switch', next).conditions, /現場偵測唔到/);
+    assert.doesNotMatch(featureById('camman-switch-unknown', next).conditions, /現場未有重疊講話偵測/);
+    assert.match(featureById('agent-connect', next).conditions, /開啟 Local API/);
+  }
+  // The patch never changes the live catalog's own records.
+  assert.equal(featureById('sync-audio-pick', features090).status, 'dev');
+  assert.match(featureById('ai-first-cut', features090).conditions, /±2 秒/);
 });
 
 test('status vocabulary is the four honest badges', () => {

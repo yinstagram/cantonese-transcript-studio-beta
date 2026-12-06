@@ -133,17 +133,14 @@ export const content = {
   }
 };
 
-// Upcoming portable build: THE ONLY BLOCK THE RELEASE COORDINATOR EDITS.
-// 1. Fill every PLACEHOLDER below (url, fileName, sizeLabel, sha256, shaUrl,
-//    date, notes, mcp.*) and set ready: true.
-// 2. Update feature statuses in features.js to what Build 75 really ships.
-// 3. Run `node tools/shell.mjs` (re-bakes status/release text into the static
-//    pages), then `npm test`. Tests refuse an incomplete or malformed release
-//    and re-run the whole suite against a synthetic ready release.
+// 0.9.0 (Build 75): the CURRENT live download. Its fields are final; do not
+// edit them when 0.9.1 ships. `release` (below) picks this object until
+// release091.ready is flipped.
 // Everything release-dependent on the site (download panel, changelog entry,
-// "fresh Mac" advice, MCP guide notes) is derived from this object.
-export const release = {
+// "fresh Mac" advice, MCP guide notes) is derived from the selected release.
+export const release090 = {
   ready: true,
+  since091: false,
   version: '0.9.0',
   build: 75,
   channel: 'Beta',
@@ -185,6 +182,93 @@ export const release = {
   }
 };
 
+// ---------------------------------------------------------------------------
+// 0.9.1 (Build 76): PREPARED, NOT LIVE. Nothing below is shown to visitors
+// while release091.ready is false: the site keeps offering 0.9.0.
+//
+// Release coordinator, "fields" step (the only edits needed):
+//  1. Pick the First Cut variant: set release091.firstCutVariant to
+//     'not-bundled' or 'bundled'. 'bundled' is allowed ONLY if the 0.9.1 ZIP
+//     really contains Tools/llama-server and `audit_distribution.sh` passed.
+//     When unsure, keep 'not-bundled'.
+//  2. Fill every PLACEHOLDER in release091 (date, url, fileName, sizeLabel,
+//     sha256, shaUrl, mcp.url, mcp.sha256) and set ready: true.
+//  3. `node tools/shell.mjs`, then `npm test`. Flipping ready makes release091
+//     the current release everywhere (download panel, changelog, "fresh Mac"
+//     text, SHA command, MCP guide, features.js 0.9.1 wording, known issues,
+//     roadmap). Tests run the whole suite against a synthetic live 0.9.1.
+// ---------------------------------------------------------------------------
+
+// The only text that depends on whether llama.cpp's llama-server is inside the
+// 0.9.1 ZIP (the packager lane may or may not bundle it). Both variants are
+// claim-checked by tests even though only one is ever shown.
+export const firstCutVariants = {
+  // DEFAULT. True when the ZIP has no Tools/llama-server (as of the round-2
+  // lane reports: llama-server is not bundled).
+  'not-bundled': {
+    note: 'AI 粗剪模型評分（實驗性）：喺開發 Mac 用 llama.cpp（llama-server）跑過一段真實訪談，Gemma 4 E2B 同 Gemma 3 4B 都評完分，效果同離線評分相若，未證明更好。呢個 ZIP 未內置 llama-server：要用模型評分，要自己先裝好 LM Studio、Ollama 或者 llama.cpp 並開咗模型；冇就用離線評分。',
+    feature: '本機模型評分：喺開發 Mac 用 llama.cpp（llama-server）喺一段真實訪談跑過（Gemma 4 E2B 同 Gemma 3 4B），效果同離線評分相若，未證明更好，亦只喺呢一段訪談調校過。呢個 ZIP 未內置 llama-server：要用模型評分，先自己裝好並開咗 LM Studio、Ollama 或者 llama.cpp；冇就用離線評分。',
+    guide: '要用模型評分，要先喺你部 Mac 裝好並開咗 LM Studio、Ollama 或者 llama.cpp（llama-server）；呢個 ZIP 未內置 llama-server。冇嘅話用離線評分（睇字句同講者分佈，唔係按意思理解）。模型評分只喺一段真實訪談試過，效果同離線評分相若，未證明更好。',
+    issue: { title: 'AI 粗剪要自己裝本機模型伺服器先會用模型評分', body: '呢個 ZIP 未內置 llama-server。要用模型評分，要自己先開好 LM Studio、Ollama 或者 llama.cpp；冇就用離線評分（只睇字句同講者分佈，唔係按意思理解）。模型評分喺一段真實訪談試過，效果同離線評分相若，未證明更好。匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 開過。' }
+  },
+  // ONLY if the packager put a pinned llama-server in Tools/ and the audit passed.
+  'bundled': {
+    note: 'AI 粗剪模型評分（實驗性）：呢個 ZIP 內置 llama-server（llama.cpp）。粗剪面板剔「需要時載入 Gemma 4 E2B」，就會用 App 自己嘅 llama-server 同已下載嘅 Gemma 模型評分，用完會關。喺開發 Mac 用一段真實訪談跑過，效果同離線評分相若，未證明更好；內置版本未喺第二部 Mac 驗證。記憶體唔夠就轉用細啲嘅模型或者離線評分。',
+    feature: '本機模型評分：用一段真實訪談喺開發 Mac 跑過（Gemma 4 E2B 同 Gemma 3 4B），效果同離線評分相若，未證明更好，亦只喺呢一段訪談調校過。呢個 ZIP 內置 llama-server：剔「需要時載入 Gemma 4 E2B」同已經下載 Gemma 模型，就會用 App 自己嘅 llama-server 評分，用完會關；內置版本未喺第二部 Mac 驗證。記憶體唔夠就轉用細啲嘅模型或者離線評分。',
+    guide: '要用模型評分，喺粗剪面板剔「需要時載入 Gemma 4 E2B」，並要已經下載 Gemma 模型；呢個 ZIP 內置 llama-server，用完會關。內置版本未喺第二部 Mac 驗證；記憶體唔夠就轉用細啲嘅模型或者離線評分。模型評分只喺一段真實訪談試過，效果同離線評分相若，未證明更好。',
+    issue: { title: 'AI 粗剪模型評分要剔選項同要已下載 Gemma 模型', body: '要用模型評分，粗剪面板要剔「需要時載入 Gemma 4 E2B」，並要已經下載 Gemma 模型；唔剔就用離線評分（只睇字句同講者分佈，唔係按意思理解）。內置 llama-server 未喺第二部 Mac 驗證，模型評分只喺一段真實訪談試過。匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 開過。' }
+  }
+};
+export function firstCutText(part, r = release091) {
+  const variant = firstCutVariants[r.firstCutVariant];
+  if (!variant) throw new Error(`unknown firstCutVariant: ${r.firstCutVariant}`);
+  if (!(part in variant)) throw new Error(`unknown first cut text: ${part}`);
+  return variant[part];
+}
+
+// 0.9.1 changelog bullets. Statuses match features.js 0.9.1 wording.
+export function release091Notes(variant = release091.firstCutVariant) {
+  return [
+    '0.9.1 係 0.9.0 嘅更新版。下面係今次改咗嘅嘢；其餘功能同限制同 0.9.0 一樣，見功能頁。實驗性功能只喺開發機用合成素材或有限嘅真實素材測過。',
+    'AI 粗剪（實驗性）：嚴格長度而家控制喺目標 ±1 秒內（之前 ±2 秒），句子仍然唔會切開，做唔到會顯示警告。用合成素材同 4 份分段正常嘅真實訪談試過；分段太粗嘅真實素材未重測。',
+    firstCutVariants[variant].note,
+    'AI 粗剪嘅逐字稿切句（實驗性）：分段太粗（每段約 20 秒或以上）嘅逐字稿，會按標點同對齊時間切開，同埋修補切喺詞中間嘅字幕邊界（例如「唔單｜止」）。喺真實訪談試過，切喺詞中間嘅位由 6 個減到 2 個，未去到零。',
+    'Timeline Sync 音頻處理（實驗性）：匯出嘅對白按每支咪（多聲道錄音機每個聲道都計）揀最清楚收音，加音量平衡（最多加 6 dB，唔會再推到 +12 dB）同輕度降噪，處理過嘅對白另存做 WAV，原始檔唔改；每支咪嘅獨立音軌靜音保留，可以逐段改揀邊支咪同開關降噪。合成素材同一個真實活動（6 個來源）試過，被揀收音之間嘅響度差由約 18 LU 減到約 9 LU。未有人聽過成品，未喺 Resolve 開過。',
+    'LazyCamman 兩人同時講偵測（實驗性）：預設關閉，想用要喺設定自己打開，並下載 PyAnnote 分段模型（約 7 MB）。偵測到就當未確定，切去全景。準確度有限：兩個合成混音測試入面單獨偵測到 3／12 同 4／8 個重疊片段，開咗之後誤切全景會增加。從未喺真正嘅 OBS 或現場試過。',
+    '一鍵連接 AI Agent（實驗性）：撳掣會同時開啟 Local API，唔使再去設定手動開、重開 App；agent 見到 Local API 未開，會收到廣東話步驟。未喺運行中嘅 App 撳過個掣。',
+    'SRT／VTT 匯出：1 至 2 個字、慢到唔合理嘅碎片字幕會合併，太短嘅字幕向後加長到最少約 0.5 秒。用一段真實 16 分鐘訪談重播，碎片字幕由 39 條減到 9 條；JSON、CSV、時間碼 TXT 同編輯器唔變，所以 SRT 同 JSON 嘅字幕邊界可能唔同。',
+    '細項：調色靜止畫面出錯會講明原因（例如影片讀唔到、時間超出片長）；字幕時間碼對齊嘅一個邊緣情況唔會再當機，極端情況會用清楚原因停低；agent 睇到嘅 MCP 伺服器名稱係 twilight（未喺打包後嘅 App 驗證）。'
+  ];
+}
+
+export const release091 = {
+  ready: false,
+  since091: true,
+  version: '0.9.1',
+  build: 76,
+  channel: 'Beta',
+  firstCutVariant: 'not-bundled',
+  date: PLACEHOLDER,
+  url: PLACEHOLDER,
+  fileName: PLACEHOLDER,
+  sizeLabel: PLACEHOLDER,
+  sha256: PLACEHOLDER,
+  shaUrl: PLACEHOLDER,
+  entryTitle: 'Twilight 0.9.1：多機音頻處理同 AI 粗剪改良',
+  entrySummary: '0.9.0 嘅更新版：Timeline Sync 音頻處理、AI 粗剪精度同模型評分、LazyCamman 選用嘅兩人同時講偵測。每項功能嘅狀態以功能頁為準。',
+  get notes() { return release091Notes(this.firstCutVariant); },
+  minMacOS: '15.5',
+  arch: 'Apple Silicon（M1 或之後）',
+  memory: '16GB 統一記憶體或以上（建議）',
+  disk: '模型唔包喺 ZIP 入面，首次下載另需約 4 至 22GB 空間，視乎你揀嘅模型',
+  signing: 'ad-hoc 簽署，未經 Apple 公證；第一次開要用「仍要打開（Open Anyway）」。',
+  mcp: {
+    url: PLACEHOLDER,
+    sha256: PLACEHOLDER,
+    note: 'Claude Desktop 可以直接裝呢個擴充；其他 agent 用 App 入面「一鍵連接 AI Agent」。'
+  }
+};
+
 const releaseAssetBase = `${links.releases}/download/`;
 const hex64 = /^[0-9a-f]{64}$/;
 const filled = value => typeof value === 'string' && value.trim().length > 0 && !value.includes(PLACEHOLDER);
@@ -218,11 +302,16 @@ export function releaseIsLive(r = release) {
   return r.ready === true && releaseIsComplete(r);
 }
 
+// The release the whole site keys on: 0.9.1 once it is complete and ready,
+// otherwise the live 0.9.0. `isNext` gates every 0.9.1-only wording.
+export const release = releaseIsLive(release091) ? release091 : release090;
+export const isNext = release === release091;
+
 // Visitor text that changes when 0.9.0 goes live. tools/shell.mjs bakes these
 // into the static pages; site.js re-renders them at runtime.
-export function releaseText(key, r = release) {
+export function releaseTexts(r = release) {
   const live = releaseIsLive(r);
-  const texts = {
+  return {
     'fresh-mac': live
       ? `全新 Mac 請直接下載 ${r.version} 可攜式版。`
       : `全新 Mac 請等 ${r.version} 可攜式版。`,
@@ -232,8 +321,36 @@ export function releaseText(key, r = release) {
     'sha-command': `shasum -a 256 ~/Downloads/${live ? r.fileName : '檔案名.zip'}`,
     'model-first-run': live
       ? '第一次用要下載轉錄模型，App 會按你部 Mac 嘅記憶體建議大小（需要網絡，之後轉錄喺本機做）。'
-      : '第一次用要先準備好轉錄模型（需要網絡，之後轉錄喺本機做）。'
+      : '第一次用要先準備好轉錄模型（需要網絡，之後轉錄喺本機做）。',
+    'requirements-line': `${live ? r.version : '0.9.0'} 可攜式版：macOS ${live ? r.minMacOS : '15.5'} 或以上。`,
+    'mcpb-name': `Twilight-${live ? r.version : '0.9.0'}.mcpb`,
+    // MCP guide, step 1. Build 75 needs the Local API switched on by hand; from
+    // 0.9.1 the one-click button turns it on.
+    'mcp-step-localapi': live && r.since091
+      ? '打開 Twilight，去 設定 → Local API。唔使自己先開 Local API：下一步撳掣會自動開，唔使重開 App。'
+      : 'App → 設定 → Local API 啟用，按提示重開 App。',
+    'mcp-trouble': live && r.since091
+      ? '確認 Twilight 開住。見到「CTS Local API 未啟用」，就打開 Twilight → 設定 → 本機 API，開啟「容許本機自動化」，或者撳「一鍵連接 AI Agent」，會自動開。再用 cts_health 測試。搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。'
+      : '確認 App 開住、Local API 已啟用並重開過 App；再用 cts_health 測試。0.9.0 搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。',
+    'sync-guide-export': live && r.since091
+      ? '匯出 FCP7 XML（DaVinci Resolve 用）同 OTIO。XML 入面有一條自動揀每段最清楚收音嘅對白軌（多聲道錄音機每個聲道都計）；音量平衡加輕度降噪嘅對白另存做 WAV，放喺 XML 旁邊，原始檔唔改。每支咪嘅獨立音軌靜音保留，匯出後可以逐段改揀邊支咪同開關降噪。'
+      : '匯出 FCP7 XML（DaVinci Resolve 用）同 OTIO。XML 入面有一條自動揀每秒最清楚收音嘅對白軌，每支咪嘅獨立音軌靜音保留。',
+    'sync-guide-note': live && r.since091
+      ? '合成測試（19 個來源、±50 ppm 漂移、一小時錄音）嘅頭、中、尾誤差遠細過 1 格。真實素材試過只對到一部份來源，其餘標「待處理」，冇標準答案核對；真實多機拍攝同 Resolve 匯入都未驗收，所以亦唔當已經做到。音頻處理喺合成素材同一個真實活動（6 個來源）試過：音量平衡令被揀收音之間嘅響度差由約 18 LU 減到約 9 LU，最安靜同最嘈嗰支主咪仍然偏低；未有人聽過成品，自然度未驗證。匯出係同步渲染（約 16 分鐘時間線要 20 秒），一小時以上嘅多機未試。'
+      : '合成測試（19 個來源、±50 ppm 漂移、一小時錄音）嘅頭、中、尾誤差遠細過 1 格。真實素材試過只對到一部份來源，其餘標「待處理」，冇標準答案核對；真實多機拍攝同 Resolve 匯入都未驗收，所以亦唔當已經做到。降噪未做，音量平衡喺真實素材試過偏大，未修。',
+    'firstcut-guide-strict': live && r.since091
+      ? '預設意思完整優先；要嚴格對準長度可以另外開，目標 ±1 秒內，句子唔會切開，做唔到會顯示警告。逐字稿分段太粗嗰陣，會先按標點同對齊時間切開。預設節奏自然，想緊湊啲可以揀緊湊模式。'
+      : '預設意思完整優先；要嚴格對準長度可以另外開，但逐字稿分段太粗（每段約 23 秒）嗰陣做唔到 ±2 秒，會顯示警告。預設節奏自然，想緊湊啲可以揀緊湊模式。',
+    'camman-guide-overlap': live && r.since091
+      ? '按講者切換 OBS 場景；未確定講者嗰陣，切去你指定嘅全景鏡頭。多人同時講：預設靠「未確定」；選用嘅兩人同時講偵測器（實驗性）預設關閉，要喺設定打開並下載 PyAnnote 分段模型（約 7 MB），準確度有限，開咗會多啲誤切全景，從未喺現場試過。'
+      : '按講者切換 OBS 場景；未確定講者嗰陣，切去你指定嘅全景鏡頭。多人同時講暫時偵測唔到，除非後端標示為未確定。',
+    'firstcut-guide-llm': live && r.since091
+      ? firstCutText('guide', r)
+      : '冇本機模型已載入嗰陣，用離線評分揀內容（睇字句同講者分佈，唔係按意思理解）。要用模型評分，先開好本機模型，或者剔「需要時載入 Gemma 4 E2B」；載入唔到會自動轉返離線評分。'
   };
+}
+export function releaseText(key, r = release) {
+  const texts = releaseTexts(r);
   if (!(key in texts)) throw new Error(`unknown release text: ${key}`);
   return texts[key];
 }
@@ -243,8 +360,8 @@ export function releaseText(key, r = release) {
 export function upcomingEntry(r = release) {
   return releaseIsLive(r)
   ? {
-    version: r.version, build: r.build, date: r.date, upcoming: false, title: `Twilight ${r.version}：改名同可攜式 Beta`,
-    summary: '改名 Twilight；免 Homebrew、免 Terminal 嘅可攜式 Beta。每項功能嘅狀態以功能頁為準。',
+    version: r.version, build: r.build, date: r.date, upcoming: false, title: r.entryTitle || `Twilight ${r.version}：改名同可攜式 Beta`,
+    summary: r.entrySummary || '改名 Twilight；免 Homebrew、免 Terminal 嘅可攜式 Beta。每項功能嘅狀態以功能頁為準。',
     items: r.notes, sha256: r.sha256
   }
   : {
@@ -254,8 +371,11 @@ export function upcomingEntry(r = release) {
   };
 }
 
+// Entries older than the current release never change. When 0.9.1 is live the
+// 0.9.0 entry stays below it as history (it is derived from release090).
 export const changelog = [
-  upcomingEntry(release),
+  ...(isNext ? [upcomingEntry(release091)] : []),
+  upcomingEntry(isNext ? release090 : release),
   {
     version: '0.8.36', build: 74, date: '2026-11-30', title: 'MCP v1 內部更新',
     summary: '本機 agent 可以直接叫 CTS 轉錄；App-only 更新包，需要已裝 Build 55 或之後嘅 runtime。',
@@ -289,28 +409,36 @@ export const changelog = [
   }
 ];
 
-export const roadmap = [
+export const roadmapFor = next => [
   { phase: '本機創作者 Beta', state: 'now', body: '長素材壓力測試、清楚嘅錯誤提示、歷史搜尋同重試、記憶體保護。' },
   { phase: '可攜式 Beta', state: 'now', body: '內置 runtime，免 Homebrew、免 Terminal；macOS 15.5 或以上。Developer ID 同公證未做，稍後處理。' },
   { phase: '交剪核心', state: 'now', body: 'AI 粗剪、Timeline Sync、FCP7 XML 已有實驗性第一版（合成素材同有限真實素材測過）；下一步係用真實多機拍攝驗收，同埋喺 Resolve 實測匯入。Resolve 通過先做 FCP／Premiere。' },
-  { phase: 'LazyCamman 現場驗收', state: 'next', body: 'OBS 自動轉鏡頭用真正嘅 OBS 同現場拍攝驗收；加多人同時講嘅現場偵測。' },
+  { phase: 'LazyCamman 現場驗收', state: 'next', body: next
+    ? 'OBS 自動轉鏡頭用真正嘅 OBS 同現場拍攝驗收；選用嘅兩人同時講偵測器用真人同時講嘢驗收同調校，再決定預設開唔開。'
+    : 'OBS 自動轉鏡頭用真正嘅 OBS 同現場拍攝驗收；加多人同時講嘅現場偵測。' },
   { phase: '公開 Beta', state: 'later', body: '更多廣東話創作者試用；網站只寫已驗證嘅功能。' },
   { phase: 'iPad／iPhone', state: 'later', body: 'V2；先做好 Mac 本機核心。' }
 ];
+export const roadmap = roadmapFor(isNext);
 
-export const knownIssues = [
+export const knownIssuesFor = (next, r = release091) => [
   { title: '未經 Apple 公證', body: '第一次開要喺「系統設定 → 私隱與保安」撳「仍要打開」。如果見到「已損壞」或「惡意軟件」，唔好繼續，喺 GitHub Issues 報告。' },
   { title: 'Build 74 唔係可攜式安裝', body: `Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；${releaseText('fresh-mac')}` },
   { title: '0.9.0 讀唔到舊開發版嘅加密講者 project', body: '0.9.0 起 App 身份改為 Twilight。舊版 Jobs、模型同設定會原位沿用，但舊開發版建立嘅加密 LazyCamman／即時講者 project，金鑰屬於舊 App，Twilight 讀唔到；仲要用就保留舊 App。' },
   { title: '移動 App 之後要重新連接 agent', body: '0.9.0 嘅 agent 設定指向 App 所在位置；將 Twilight.app 搬去第二度之後，再撳一次「一鍵連接 AI Agent」。' },
-  { title: 'AI 粗剪冇本機模型就用離線評分', body: '離線評分只睇字句同講者分佈，唔係按意思理解。要用模型評分，要先開好本機模型，或者喺粗剪面板剔「需要時載入 Gemma 4 E2B」。匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 開過。' },
+  next
+    ? firstCutVariants[r.firstCutVariant].issue
+    : { title: 'AI 粗剪冇本機模型就用離線評分', body: '離線評分只睇字句同講者分佈，唔係按意思理解。要用模型評分，要先開好本機模型，或者喺粗剪面板剔「需要時載入 Gemma 4 E2B」。匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 開過。' },
   { title: 'Timeline Sync 只喺合成素材同有限真實素材測過', body: '真實素材入面，有啲來源會標「待處理」；未有標準答案核對，亦未用真實多機拍攝驗收。匯出前請喺剪片軟件逐個機位睇返。' },
   { title: 'LazyCamman 未連過真正嘅 OBS', body: '轉鏡頭規則只用模擬 OBS 同錄音重播測過。第一次現場用，請預先彩排，並留意浮動停止掣同 ⌃⌥⌘Esc 快捷鍵。' },
-  { title: '多人同時講嘢', body: '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。' },
+  { title: '多人同時講嘢', body: next
+    ? '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。LazyCamman 選用嘅兩人同時講偵測器預設關閉，準確度有限，開咗會多啲誤切全景，亦從未喺現場試過。'
+    : '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。' },
   { title: '時間碼仍要覆核', body: '個別素材嘅字幕時間可能有偏差；交片前請睇一次。' },
   { title: '公開網址匯入', body: '受平台匿名政策、地區限制同頁面改動影響；需要登入或會員專屬嘅來源會跳過，唔會繞過。' },
   { title: 'Intel Mac 唔支援', body: '只支援 Apple Silicon。' }
 ];
+export const knownIssues = knownIssuesFor(isNext);
 
 // 0.9.0: manual fallback when the one-click connector cannot write a config.
 // Paths point inside Twilight.app (bundled Python), matching what

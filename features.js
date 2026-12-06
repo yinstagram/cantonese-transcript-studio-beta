@@ -6,6 +6,8 @@
 // limited = already in a published build; candidate = in the 0.9.0 (Build 75)
 // candidate, tested on this Mac with synthetic or limited real material, and
 // never promoted to Beta without a real field check; none = not built.
+import { isNext, firstCutText, release091 } from './content.js';
+
 export const statuses = {
   beta: { label: '已可用 Beta', note: '已喺已發佈 Beta 入面，可以用；仍要自己覆核結果。' },
   experimental: { label: '實驗性', note: '已經做咗而且測試過，但未用你嘅真實素材或硬件完整驗收；可能改動或唔穩定。' },
@@ -161,6 +163,82 @@ export const catalog = {
     ]
   }
 };
+
+// ---------------------------------------------------------------------------
+// 0.9.1 (Build 76) wording. The catalog above describes the live 0.9.0 download.
+// These patches are applied only when content.js says 0.9.1 is live (release091
+// complete and ready), so the site never describes features the current
+// download does not have. Source: round-2 lane reports 2026-12-07 (core2,
+// syncaudio, firstcut2, overlap) and the round-2 integrator result. Nothing is
+// promoted to Beta: every patched candidate feature stays experimental, with the
+// untested parts written in 條件／限制.
+// ---------------------------------------------------------------------------
+function replaceOnce(text, from, to, id) {
+  if (!text.includes(from)) throw new Error(`0.9.1 patch for ${id}: expected text not found: ${from.slice(0, 24)}`);
+  return text.replace(from, to);
+}
+
+export const patch091 = {
+  'ai-first-cut': (f, r) => ({
+    ...f,
+    conditions: `預設意思完整優先，嚴格長度係選項（目標 ±1 秒，句子唔會切開，做唔到會顯示警告）；可揀「按主題重排」或「保留原順序」；每段被刪內容都可以還原；唔會自動揀 B-roll。冇本機模型嗰陣用離線評分揀內容。${firstCutText('feature', r)} 逐字稿分段太粗（每段約 20 秒或以上）嗰陣，會先按標點同對齊時間切開，並修補切喺詞中間嘅邊界（喺真實訪談試過，切喺詞中間嘅位由 6 個減到 2 個，未去到零）。嚴格 ±1 秒用合成素材同 4 份分段正常嘅真實訪談試過；分段太粗嘅真實素材未重測。匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 入面開過；介面未做實機點擊驗收。`
+  }),
+  'sync-audio-pick': f => ({
+    ...f,
+    status: 'experimental',
+    title: '自動揀咪、音量平衡同降噪',
+    situation: '同一段有幾支咪，想要清楚、音量接近嘅對白',
+    input: '各支咪嘅獨立音軌（多聲道錄音機每個聲道都計）',
+    output: 'FCP7 XML／OTIO 有一條自動揀每段最清楚收音嘅對白軌，另有一個處理過（音量平衡加輕度降噪）嘅對白 WAV 放喺 XML 旁邊；每支咪嘅獨立音軌靜音保留，可以逐段改揀邊支咪同開關降噪',
+    conditions: '處理只喺匯出嘅對白 WAV，原始檔唔改：音量最多加 6 dB（唔會再推到 +12 dB），只降低過大聲嘅來源，太嘈嘅來源唔會硬推；輕度降噪喺合成素材令停頓嘅噪音減少約 5 dB。喺一個真實活動（6 個來源）試過：被揀收音之間嘅響度差由約 18 LU 減到約 9 LU，最安靜同最嘈嗰支主咪仍然偏低。未有人聽過成品，自然度未驗證；匯出嘅 XML 同每段音軌設定未喺 Resolve 試過，介面（開關同逐段揀咪）未喺螢幕上實測。匯出係同步渲染（約 16 分鐘時間線要 20 秒），一小時以上嘅多機未試；逐段音量開關暫時只可以經 API／MCP 用，介面未有。'
+  }),
+  'camman-switch-unknown': f => ({
+    ...f,
+    conditions: replaceOnce(f.conditions, '現場未有重疊講話偵測，後端冇把握嘅 1 秒窗口會標「未確定」', '現場重疊講話偵測係選用嘅實驗功能（預設關閉，見「兩人同時講偵測」）；後端冇把握嘅 1 秒窗口會標「未確定」', f.id)
+  }),
+  'camman-obs-switch': f => ({
+    ...f,
+    conditions: replaceOnce(f.conditions, '多人同時講嘅情況現場偵測唔到，除非後端標示為未確定。', '多人同時講：預設靠「未確定」切去全景；選用嘅兩人同時講偵測器預設關閉，準確度有限（見下面）。', f.id)
+  }),
+  'srt-vtt-exports': f => ({
+    ...f,
+    conditions: `${f.conditions} 0.9.1 起，SRT／VTT 會將 1 至 2 個字、慢到唔合理嘅碎片字幕合併，太短嘅字幕向後加長到最少約 0.5 秒（用一段真實 16 分鐘訪談重播，碎片字幕由 39 條減到 9 條）；JSON、CSV、時間碼 TXT 同編輯器唔變，所以 SRT 同 JSON 嘅字幕邊界可能唔同。`
+  }),
+  'agent-connect': f => ({
+    ...f,
+    input: '放咗喺 Applications 嘅 Twilight.app，同開住嘅 Twilight',
+    conditions: '設定入面嘅「一鍵連接 AI Agent」掣一直顯示，撳落去會先開啟 Local API（唔使重開 App），再連接。用暫存 HOME 喺真正嘅 App 包入面測過 Claude Desktop、Cursor、Codex 設定嘅寫入同移除；開啟 Local API 嗰部分有單元測試，並用真實本機伺服器試過一次驗證連線；未喺運行中嘅 App 撳過個掣，亦未有真實 agent 載入過。Agent 叫工具要 Twilight 開住；Local API 未開，agent 會收到廣東話步驟。搬咗 App 位置要再連接一次，喺 App Translocation 位置會拒絕。另有 AI 粗剪、Timeline Sync、調色嘅 MCP 工具，只用合成素材測過。'
+  })
+};
+
+// Features that only exist from 0.9.1. Placed right after the feature they extend.
+export const added091 = [
+  {
+    after: 'camman-obs-switch',
+    feature: {
+      id: 'camman-overlap', category: 'camman', status: 'experimental', title: '兩人同時講偵測（選用）',
+      situation: '兩個人搶住講，想切去全景', input: '已註冊講者同現場音訊；要自己喺 LazyCamman 設定打開，並下載 PyAnnote 分段模型（約 7 MB）',
+      output: '偵測到兩人同時講嘅窗口當作未確定，按穩定模式切去全景',
+      conditions: '預設關閉。準確度有限：喺兩個合成混音（真實錄音人聲疊埋）測試入面，偵測器單獨偵測到 3／12 同 4／8 個重疊片段，開咗之後誤切全景嘅次數亦會增加（每個乾淨分鐘多約 1 至 5 次），所以唔係淨贏，亦未必每次有用。從未喺真正嘅現場、OBS 或真人同時講嘢試過，延遲同現場負載未量度。偵測器連續出錯或者太慢會自動停用。',
+      evidence: 'candidate'
+    }
+  }
+];
+
+// The catalog exactly as the live 0.9.0 download needs it (never patched).
+export const features090 = catalog.features;
+
+// Pure: the catalog as the 0.9.1 site shows it. `r` picks the First Cut variant.
+export function applyRelease091(features, r = release091) {
+  const patched = features.map(f => (patch091[f.id] ? patch091[f.id](f, r) : f));
+  for (const { after, feature } of added091) {
+    const index = patched.findIndex(f => f.id === after);
+    if (index < 0) throw new Error(`0.9.1 added feature ${feature.id}: no feature ${after}`);
+    patched.splice(index + 1, 0, feature);
+  }
+  return patched;
+}
+if (isNext) catalog.features = applyRelease091(catalog.features);
 
 // The three features Yin insists on. Order matters: shown first everywhere.
 export const core = [

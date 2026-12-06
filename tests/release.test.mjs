@@ -1,31 +1,49 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { release, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, mcpClientsLegacy, links, knownIssues, roadmap } from '../content.js';
+import { release, release090, release091, release091Notes, firstCutVariants, firstCutText, isNext, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, mcpClientsLegacy, links, knownIssues, knownIssuesFor, roadmap, roadmapFor } from '../content.js';
 import { releasePanel, changelogList, mcpTabs, featureCard, badge, esc, categorySections, statusFilter, bakeText } from '../render.js';
-import { catalog, core, statusOrder, statuses, featureById } from '../features.js';
+import { catalog, core, statusOrder, statuses, featureById, features090, applyRelease091 } from '../features.js';
 
 const base = `${links.releases}/download/v0.9.0-build75/`;
 // Synthetic "ready" release used to exercise the live state. Values are fake.
 const synthetic = {
-  ...release, ready: true, date: '2026-12-08', url: `${base}Twilight-0.9.0-arm64.zip`, fileName: 'Twilight-0.9.0-arm64.zip',
+  ...release090, ready: true, date: '2026-12-08', url: `${base}Twilight-0.9.0-arm64.zip`, fileName: 'Twilight-0.9.0-arm64.zip',
   sizeLabel: '約 400MB', sha256: 'a'.repeat(64), shaUrl: `${base}Twilight-0.9.0-arm64.zip.sha256`,
   notes: ['改名 Twilight（合成測試）', '可攜式安裝（合成測試）'],
   mcp: { ...release.mcp, url: `${base}Twilight-0.9.0.mcpb`, sha256: 'b'.repeat(64) }
 };
 
-test('upcoming 0.9.0 build 75: fixed facts, and every unknown field is an explicit placeholder until live', () => {
-  assert.equal(release.version, '0.9.0');
-  assert.equal(release.build, 75);
-  assert.equal(release.minMacOS, '15.5');
-  assert.match(release.arch, /Apple Silicon/);
-  assert.match(release.signing, /未經 Apple 公證/);
-  assert.match(release.signing, /Open Anyway/);
-  if (release.ready) {
-    assert.deepEqual(releaseProblems(release), [], 'ready: true needs a complete, consistent release');
+test('0.9.0 build 75 is final and live; 0.9.1 build 76 is prepared with explicit placeholders until its fields are filled', () => {
+  assert.equal(release090.version, '0.9.0');
+  assert.equal(release090.build, 75);
+  assert.equal(release090.ready, true);
+  assert.deepEqual(releaseProblems(release090), [], '0.9.0 stays a complete live release');
+  assert.equal(release090.minMacOS, '15.5');
+  assert.match(release090.arch, /Apple Silicon/);
+  assert.match(release090.signing, /未經 Apple 公證/);
+  assert.match(release090.signing, /Open Anyway/);
+
+  assert.equal(release091.version, '0.9.1');
+  assert.equal(release091.build, 76);
+  assert.equal(release091.since091, true);
+  assert.equal(release091.minMacOS, '15.5');
+  assert.match(release091.arch, /Apple Silicon/);
+  assert.match(release091.signing, /未經 Apple 公證/);
+  assert.match(release091.signing, /Open Anyway/);
+  if (release091.ready) {
+    assert.deepEqual(releaseProblems(release091), [], 'ready: true needs a complete, consistent 0.9.1 release');
   } else {
-    for (const key of ['url', 'sha256', 'fileName', 'sizeLabel', 'date', 'shaUrl']) assert.equal(release[key], PLACEHOLDER, key);
+    // Prepared, not live: every unknown field is an explicit placeholder.
+    for (const key of ['url', 'sha256', 'fileName', 'sizeLabel', 'date', 'shaUrl']) assert.equal(release091[key], PLACEHOLDER, key);
+    assert.equal(release091.mcp.url, PLACEHOLDER);
+    assert.equal(release091.mcp.sha256, PLACEHOLDER);
+    assert.equal(isNext, false, 'an unfilled 0.9.1 must never become the current release');
+    assert.equal(release, release090);
   }
+  // The site keys on exactly one release.
+  assert.equal(release, releaseIsLive(release091) ? release091 : release090);
+  assert.equal(isNext, release === release091);
 });
 
 test('a ready release refuses placeholders, foreign hosts and inconsistent fields (synthetic cases)', () => {
@@ -73,8 +91,9 @@ test('release panel: closed state hides placeholders; live state shows file, has
 });
 
 test('changelog: newest first, and the 0.9.0 entry follows the release switch', () => {
-  assert.deepEqual(changelog.map(entry => entry.build), [75, 74, 55, 44]);
+  assert.deepEqual(changelog.map(entry => entry.build), releaseIsLive(release091) ? [76, 75, 74, 55, 44] : [75, 74, 55, 44]);
   assert.equal(changelog[0].upcoming, !releaseIsLive(release), 'release.ready and changelog[0].upcoming must agree');
+  assert.equal(changelog.find(entry => entry.build === 75).upcoming, false, '0.9.0 is released history');
   const dated = changelog.filter(entry => !entry.upcoming);
   assert.ok(dated.every(entry => /^20\d\d-\d\d-\d\d$/.test(entry.date)));
   const dates = dated.map(entry => entry.date);
@@ -97,20 +116,51 @@ test('changelog: newest first, and the 0.9.0 entry follows the release switch', 
   assert.doesNotMatch(changelogList([shipped]), /準備中/);
 });
 
-test('the 0.9.0 notes are real and each status word matches features.js', () => {
-  assert.deepEqual(releaseProblems({ ...synthetic, notes: release.notes }), [], 'notes alone must satisfy the release gate');
-  assert.ok(release.notes.length >= 8);
-  assert.ok(release.notes.every(note => !note.includes(PLACEHOLDER)));
-  // keyword in the bullet -> feature whose status the bullet must state
-  const linked = { 'AI 粗剪': 'ai-first-cut', 'Timeline Sync': 'timeline-sync', 'LazyCamman': 'camman-obs-switch', '調色': 'color-log709', '一鍵連接 AI Agent': 'agent-connect', '預設模型': 'model-picker' };
+// keyword in the bullet -> feature whose status the bullet must state
+function checkNotes(notes, features, linked) {
+  assert.ok(notes.every(note => !note.includes(PLACEHOLDER)));
   for (const [keyword, id] of Object.entries(linked)) {
-    const bullets = release.notes.filter(note => note.includes(keyword));
+    const bullets = notes.filter(note => note.includes(keyword));
     assert.ok(bullets.length > 0, `no note for ${keyword}`);
-    const label = statuses[featureById(id).status].label;
+    const label = statuses[featureById(id, features).status].label;
     assert.ok(bullets.some(note => note.includes(`（${label}）`)), `${keyword}: note must state 「${label}」 like features.js`);
   }
   // Nothing in the notes may claim a real-world validation that did not happen.
-  assert.doesNotMatch(release.notes.join('\n'), /已經驗證|已驗收|現場測試通過|Resolve 入面完美/);
+  assert.doesNotMatch(notes.join('\n'), /已經驗證|已驗收|現場測試通過|Resolve 入面完美/);
+}
+
+test('the 0.9.0 notes are real and each status word matches features.js', () => {
+  assert.deepEqual(releaseProblems({ ...synthetic, notes: release090.notes }), [], 'notes alone must satisfy the release gate');
+  assert.ok(release090.notes.length >= 8);
+  checkNotes(release090.notes, features090, { 'AI 粗剪': 'ai-first-cut', 'Timeline Sync': 'timeline-sync', 'LazyCamman': 'camman-obs-switch', '調色': 'color-log709', '一鍵連接 AI Agent': 'agent-connect', '預設模型': 'model-picker' });
+});
+
+test('the 0.9.1 notes: both First Cut variants are real, honest and match the 0.9.1 feature statuses', () => {
+  assert.deepEqual(Object.keys(firstCutVariants), ['not-bundled', 'bundled']);
+  assert.equal(release091.firstCutVariant, 'not-bundled', 'default is the variant that is true without a bundled llama-server');
+  assert.deepEqual(release091.notes, release091Notes('not-bundled'));
+  for (const variant of Object.keys(firstCutVariants)) {
+    const notes = release091Notes(variant);
+    assert.deepEqual(releaseProblems({ ...synthetic, notes }), [], `${variant}: notes satisfy the release gate`);
+    assert.ok(notes.length >= 8, variant);
+    assert.ok(notes.includes(firstCutVariants[variant].note), `${variant}: the variant note is in the notes`);
+    const features = applyRelease091(features090, { ...release091, firstCutVariant: variant });
+    checkNotes(notes, features, { 'AI 粗剪': 'ai-first-cut', 'Timeline Sync': 'sync-audio-pick', 'LazyCamman': 'camman-overlap', '一鍵連接 AI Agent': 'agent-connect' });
+    // Nothing is promoted to Beta without field validation.
+    for (const id of ['ai-first-cut', 'sync-audio-pick', 'camman-overlap', 'agent-connect']) assert.equal(featureById(id, features).status, 'experimental', `${variant}: ${id}`);
+  }
+  // The two variants must really differ on whether llama-server is in the ZIP.
+  assert.match(firstCutVariants['not-bundled'].note, /未內置 llama-server/);
+  assert.match(firstCutVariants['bundled'].note, /內置 llama-server/);
+  assert.doesNotMatch(firstCutVariants['bundled'].note, /未內置/);
+  assert.match(firstCutVariants['not-bundled'].note, /LM Studio、Ollama 或者 llama\.cpp/);
+  // The model-scoring claim is limited: one real interview, not shown better than the offline scorer.
+  for (const variant of Object.values(firstCutVariants)) assert.match(variant.note, /未證明更好/);
+  // The overlap detector is opt-in, off by default, never live-tested.
+  const overlap = release091Notes('not-bundled').find(note => note.startsWith('LazyCamman'));
+  assert.match(overlap, /預設關閉/);
+  assert.match(overlap, /從未喺真正嘅 OBS 或現場試過/);
+  assert.throws(() => firstCutText('note', { firstCutVariant: 'nope' }));
 });
 
 test('release-dependent visitor text flips with the release (synthetic live case)', () => {
@@ -125,6 +175,48 @@ test('release-dependent visitor text flips with the release (synthetic live case
   assert.throws(() => bakeText('status:no-such-feature', catalog.features));
   const issue = knownIssues.find(item => /Build 74/.test(item.title));
   assert.ok(issue.body.includes(releaseText('fresh-mac')));
+});
+
+test('0.9.1 only changes visitor text once it is live (synthetic live 0.9.1)', () => {
+  const live091 = { ...release091, ready: true, date: '2026-12-08', url: `${base}Twilight-0.9.1-build76-arm64.zip`, fileName: 'Twilight-0.9.1-build76-arm64.zip', sizeLabel: '約 400MB', sha256: 'a'.repeat(64), shaUrl: `${base}Twilight-0.9.1-build76-arm64.zip.sha256`, mcp: { ...release091.mcp, url: `${base}Twilight-0.9.1.mcpb`, sha256: 'b'.repeat(64) } };
+  assert.deepEqual(releaseProblems(live091), []);
+  assert.equal(releaseIsLive(live091), true);
+  assert.equal(releaseIsLive(release091), release091.ready === true && releaseIsComplete(release091));
+  // Not live: every 0.9.1-only text stays on the 0.9.0 wording.
+  for (const key of ['mcp-step-localapi', 'mcp-trouble', 'sync-guide-export', 'sync-guide-note', 'firstcut-guide-strict', 'camman-guide-overlap', 'firstcut-guide-llm', 'requirements-line', 'mcpb-name']) {
+    assert.notEqual(releaseText(key, live091), releaseText(key, release090), key);
+    assert.equal(releaseText(key, { ...live091, ready: false }), releaseText(key, release090), `${key} unchanged while 0.9.1 is not live`);
+  }
+  assert.match(releaseText('mcpb-name', live091), /^Twilight-0\.9\.1\.mcpb$/);
+  assert.match(releaseText('requirements-line', live091), /^0\.9\.1 可攜式版：macOS 15\.5/);
+  assert.match(releaseText('sha-command', live091), /Twilight-0\.9\.1-build76-arm64\.zip$/);
+  assert.match(releaseText('fresh-mac', live091), /直接下載 0\.9\.1/);
+  // The Local API step: 0.9.0 needs it switched on by hand, 0.9.1's button does it.
+  assert.match(releaseText('mcp-step-localapi', release090), /Local API 啟用，按提示重開 App/);
+  assert.match(releaseText('mcp-step-localapi', live091), /下一步撳掣會自動開，唔使重開 App/);
+  assert.match(releaseText('mcp-trouble', live091), /本機 API.*容許本機自動化/);
+  assert.match(releaseText('firstcut-guide-strict', live091), /±1 秒/);
+  assert.doesNotMatch(releaseText('firstcut-guide-strict', live091), /±2 秒|23 秒/);
+  assert.match(releaseText('sync-guide-note', live091), /約 18 LU 減到約 9 LU/);
+  assert.doesNotMatch(releaseText('sync-guide-note', live091), /降噪未做|未修/);
+  assert.match(releaseText('camman-guide-overlap', live091), /預設關閉/);
+  // First Cut guide text follows the chosen variant.
+  assert.match(releaseText('firstcut-guide-llm', { ...live091, firstCutVariant: 'not-bundled' }), /未內置 llama-server/);
+  assert.match(releaseText('firstcut-guide-llm', { ...live091, firstCutVariant: 'bundled' }), /內置 llama-server/);
+  // Entry, known issues and roadmap.
+  const entry = upcomingEntry(live091);
+  assert.equal(entry.upcoming, false);
+  assert.equal(entry.version, '0.9.1');
+  assert.match(entry.title, /0\.9\.1/);
+  assert.deepEqual(entry.items, release091.notes);
+  const issues090 = knownIssuesFor(false);
+  const issues091 = knownIssuesFor(true, live091);
+  assert.equal(issues090.length, issues091.length);
+  assert.ok(issues091.some(i => /兩人同時講偵測器預設關閉/.test(i.body)));
+  assert.ok(!issues090.some(i => /兩人同時講偵測器/.test(i.body)));
+  assert.ok(issues091.some(i => i.title === firstCutVariants[live091.firstCutVariant].issue.title));
+  assert.match(roadmapFor(true).find(item => item.phase === 'LazyCamman 現場驗收').body, /兩人同時講偵測器/);
+  assert.doesNotMatch(roadmapFor(false).find(item => item.phase === 'LazyCamman 現場驗收').body, /兩人同時講偵測器/);
 });
 
 test('MCP: 0.9.0 uses the bundled Python and a twilight server; Build 74 snippets are kept as legacy', () => {

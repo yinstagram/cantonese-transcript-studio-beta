@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pages } from '../nav.js';
 import * as contentModule from '../content.js';
-import { catalog, core } from '../features.js';
+import { catalog, core, features090, applyRelease091 } from '../features.js';
 import * as queueModule from '../queue.js';
 
 const NEG = '(?:未|唔|冇|無|不|非|沒有|無法|並非|\\bnot\\b|\\bno\\b|\\bnever\\b|without|isn\'t|aren\'t)';
@@ -125,6 +125,20 @@ async function corpus() {
     strings(catalog[key]).forEach(text => out.push({ where: `features.js:catalog.${key}`, text, unshippedOk: key === 'notProvided' }));
   }
   strings(core).forEach(text => out.push({ where: 'features.js:core', text }));
+  // The prepared 0.9.1 wording (not shown while 0.9.1 is not live) is held to the
+  // same rules, for both First Cut variants, and so are the release-dependent
+  // visitor texts in every state.
+  for (const variant of Object.keys(contentModule.firstCutVariants)) {
+    const r = { ...contentModule.release091, firstCutVariant: variant };
+    for (const feature of applyRelease091(features090, r)) {
+      strings(feature).forEach(text => out.push({ where: `features.js:0.9.1:${variant}:${feature.id}`, text, unshippedOk: ['dev', 'roadmap'].includes(feature.status) }));
+    }
+    const live = { ...r, ready: true, date: '2026-12-08', url: `${contentModule.links.releases}/download/v0.9.1/Twilight-0.9.1.zip`, fileName: 'Twilight-0.9.1.zip', sizeLabel: '約 400MB', sha256: 'a'.repeat(64), shaUrl: `${contentModule.links.releases}/download/v0.9.1/Twilight-0.9.1.zip.sha256`, mcp: { ...r.mcp, url: `${contentModule.links.releases}/download/v0.9.1/Twilight-0.9.1.mcpb`, sha256: 'b'.repeat(64) } };
+    for (const [key, text] of Object.entries(contentModule.releaseTexts(live))) out.push({ where: `content.js:releaseText:0.9.1:${variant}:${key}`, text });
+    contentModule.knownIssuesFor(true, live).forEach(issue => strings(issue).forEach(text => out.push({ where: `content.js:knownIssues:0.9.1:${variant}`, text })));
+    contentModule.roadmapFor(true).forEach(item => strings(item).forEach(text => out.push({ where: `content.js:roadmap:0.9.1:${item.phase}`, text, unshippedOk: item.state !== 'now' })));
+  }
+  for (const [key, text] of Object.entries(contentModule.releaseTexts(contentModule.release090))) out.push({ where: `content.js:releaseText:0.9.0:${key}`, text });
   return out;
 }
 
