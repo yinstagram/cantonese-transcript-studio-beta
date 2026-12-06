@@ -125,3 +125,10 @@ test('text colour tokens meet WCAG AA in light and dark themes', async () => {
     }
   }
 });
+
+test('sitemap.xml lists every page and robots.txt points to it', async () => {
+  const sitemap = await read('sitemap.xml');
+  for (const page of pages) assert.ok(sitemap.includes(`<loc>${links.site}${page.file === 'index.html' ? '' : page.file}</loc>`), `sitemap misses ${page.file}`);
+  assert.equal((sitemap.match(/<url>/g) || []).length, pages.length);
+  assert.match(await read('robots.txt'), new RegExp(`Sitemap: ${links.site.replace(/[.]/g, '\\.')}sitemap\\.xml`));
+});

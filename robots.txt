@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yinstagram.github.io/cantonese-transcript-studio-beta/sitemap.xml

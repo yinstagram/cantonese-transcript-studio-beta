@@ -234,7 +234,7 @@ body.tw {
 .tw-filter button[aria-pressed="true"] { background: var(--tw-ink); color: var(--tw-bg); border-color: var(--tw-ink); }
 .tw-filter button span { font-variant-numeric: tabular-nums; color: inherit; opacity: .8; }
 .tw-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; margin-top: var(--space-lg); font-size: 14px; color: var(--tw-muted); }
-.tw-legend div { display: grid; gap: 4px; justify-items: start; }
+.tw-legend div { display: grid; gap: 4px; justify-items: start; align-content: start; }
 .tw-cat { padding-block: var(--space-xl) 0; }
 .tw-cat-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: var(--space-md); }
 .tw-cat-head p { color: var(--tw-muted); font-size: 15px; flex-basis: 100%; }
