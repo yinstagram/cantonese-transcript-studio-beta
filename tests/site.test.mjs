@@ -96,6 +96,7 @@ test('stylesheet ships dark mode, reduced motion, focus and responsive rules', a
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /@media \(max-width: 960px\)/);
+  assert.match(css, /\.tw-tabpanel\[hidden\]/, 'hidden tab panels stay hidden despite display:grid');
   assert.doesNotMatch(css, /border-left:\s*[2-9]px/, 'no side-stripe accents');
   assert.doesNotMatch(css, /background-clip:\s*text/, 'no gradient text');
 });

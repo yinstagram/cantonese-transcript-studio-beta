@@ -114,10 +114,16 @@ export function knownIssuesList(issues) {
   return issues.map(item => `<div><strong>${esc(item.title)}</strong><p>${esc(item.body)}</p></div>`).join('');
 }
 
+function mcpInstruction(client) {
+  if (client.kind === 'command') return `喺 ${esc(client.where)} 執行：`;
+  if (client.kind === 'toml') return `加入 <code>${esc(client.where)}</code> 檔尾，然後重開 ${esc(client.name)}：`;
+  return `加入 <code>${esc(client.where)}</code>（已有其他 server 就放入同一個 mcpServers 入面），然後重開 ${esc(client.name)}：`;
+}
+
 export function mcpTabs(clients) {
   const tabs = clients.map((client, index) => `<button type="button" role="tab" id="mcp-tab-${client.id}" aria-controls="mcp-panel-${client.id}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${esc(client.name)}</button>`).join('');
   const panels = clients.map((client, index) => `<div class="tw-tabpanel" role="tabpanel" id="mcp-panel-${client.id}" aria-labelledby="mcp-tab-${client.id}"${index === 0 ? '' : ' hidden'}>
-  <p class="tw-muted">${client.kind === 'command' ? `喺 ${esc(client.where)} 執行：` : `加入 <code>${esc(client.where)}</code>（已有其他 server 就放入同一個 mcpServers 入面），然後重開 ${esc(client.name)}：`}</p>
+  <p class="tw-muted">${mcpInstruction(client)}</p>
   <div class="tw-copy-wrap"><pre class="tw-code"><code>${esc(client.snippet)}</code></pre><button type="button" class="tw-copy" data-copy>複製</button></div>
 </div>`).join('');
   return `<div class="tw-tabs" role="tablist" aria-label="MCP client">${tabs}</div>${panels}`;

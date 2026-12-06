@@ -394,3 +394,56 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 .tw .tw-stack > .tw-h2:not(:first-child) { margin-top: var(--space-xl); }
 .tw .tw-stack > .tw-h3:not(:first-child) { margin-top: var(--space-lg); }
 .tw-release > *, .tw-two > *, .tw-hero-grid > *, .tw-privacy > * { min-width: 0; }
+.tw-tabpanel[hidden], .tw-cat[hidden] { display: none; }
+
+/* Legacy blocks (styles.css) in dark mode: remap their variables and light surfaces. */
+:root[data-theme="dark"] {
+  --ink: #e5ece9; --muted: #a3b2ad; --line: #2b3a3d; --paper: #11181a; --white: #172124;
+  --green: #52c49d; --blue: #8fb4ff; --amber: #ecc67f;
+  --b-paper: #11181a; --b-panel: #172124; --b-ink: #c9d4d0; --b-muted: #a3b2ad; --b-line: #2b3a3d;
+}
+:root[data-theme="dark"] .tw :is(.beta-section, .mcp-section, .queue-section) { background: var(--tw-bg); color: var(--tw-ink); }
+:root[data-theme="dark"] .tw :is(.beta-section, .mcp-section, .queue-section) :is(h2, h3, h4, summary, strong) { color: var(--tw-ink); }
+:root[data-theme="dark"] .tw :is(.release-update) { background: var(--tw-surface); box-shadow: none; border-color: var(--tw-line); }
+:root[data-theme="dark"] .tw :is(.release-update li, .download-panel, .download-specs li, .download-meta, .ota-note, .mcp-download, .mcp-steps li, .mcp-tools, .mcp-tools li, .queue-panel, .queue-updated, .queue-item, .queue-evidence-card, .queue-baseline) { background: var(--tw-surface); color: var(--tw-ink); border-color: var(--tw-line); box-shadow: none; }
+:root[data-theme="dark"] .tw :is(.mcp-tools li, .queue-baseline) { background: var(--tw-code-bg); color: var(--tw-ink) !important; }
+:root[data-theme="dark"] .tw :is(.mcp-status, .queue-status[data-status=verified], .queue-candidate-download, .queue-priority) { background: var(--st-beta-bg); color: var(--st-beta-fg); border-color: transparent; }
+:root[data-theme="dark"] .tw .queue-status[data-status=completed] { background: var(--st-experimental-bg); color: var(--st-experimental-fg); border-color: transparent; }
+:root[data-theme="dark"] .tw :is(.queue-status[data-status=queued], .queue-review-points a) { background: var(--st-dev-bg); color: var(--st-dev-fg); border-color: transparent; }
+:root[data-theme="dark"] .tw :is(.install-warning, .download-note, .beta-status, .mcp-note) { color: var(--st-experimental-fg); }
+/* Light "screens": illustrations of the Mac app keep their light palette in dark mode. */
+:root[data-theme="dark"] .tw :is(.app-demo, .download-walkthrough) {
+  --ink: #202624; --muted: #606a66; --line: #dce2de; --paper: #f7f8f5; --white: #fff; --green: #147c64; --blue: #3166c5; --amber: #896012;
+  --b-paper: #f7f8f5; --b-panel: #fff; --b-ink: #282d2a; --b-muted: #68716c; --b-line: #d3dbd5;
+  color: #202624;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --ink: #e5ece9; --muted: #a3b2ad; --line: #2b3a3d; --paper: #11181a; --white: #172124;
+  --green: #52c49d; --blue: #8fb4ff; --amber: #ecc67f;
+  --b-paper: #11181a; --b-panel: #172124; --b-ink: #c9d4d0; --b-muted: #a3b2ad; --b-line: #2b3a3d;
+}
+  :root:not([data-theme="light"]) .tw :is(.beta-section, .mcp-section, .queue-section) { background: var(--tw-bg); color: var(--tw-ink); }
+  :root:not([data-theme="light"]) .tw :is(.beta-section, .mcp-section, .queue-section) :is(h2, h3, h4, summary, strong) { color: var(--tw-ink); }
+  :root:not([data-theme="light"]) .tw :is(.release-update) { background: var(--tw-surface); box-shadow: none; border-color: var(--tw-line); }
+  :root:not([data-theme="light"]) .tw :is(.release-update li, .download-panel, .download-specs li, .download-meta, .ota-note, .mcp-download, .mcp-steps li, .mcp-tools, .mcp-tools li, .queue-panel, .queue-updated, .queue-item, .queue-evidence-card, .queue-baseline) { background: var(--tw-surface); color: var(--tw-ink); border-color: var(--tw-line); box-shadow: none; }
+  :root:not([data-theme="light"]) .tw :is(.mcp-tools li, .queue-baseline) { background: var(--tw-code-bg); color: var(--tw-ink) !important; }
+  :root:not([data-theme="light"]) .tw :is(.mcp-status, .queue-status[data-status=verified], .queue-candidate-download, .queue-priority) { background: var(--st-beta-bg); color: var(--st-beta-fg); border-color: transparent; }
+  :root:not([data-theme="light"]) .tw .queue-status[data-status=completed] { background: var(--st-experimental-bg); color: var(--st-experimental-fg); border-color: transparent; }
+  :root:not([data-theme="light"]) .tw :is(.queue-status[data-status=queued], .queue-review-points a) { background: var(--st-dev-bg); color: var(--st-dev-fg); border-color: transparent; }
+  :root:not([data-theme="light"]) .tw :is(.install-warning, .download-note, .beta-status, .mcp-note) { color: var(--st-experimental-fg); }
+/* Light "screens": illustrations of the Mac app keep their light palette in dark mode. */
+  :root:not([data-theme="light"]) .tw :is(.app-demo, .download-walkthrough) {
+  --ink: #202624; --muted: #606a66; --line: #dce2de; --paper: #f7f8f5; --white: #fff; --green: #147c64; --blue: #3166c5; --amber: #896012;
+  --b-paper: #f7f8f5; --b-panel: #fff; --b-ink: #282d2a; --b-muted: #68716c; --b-line: #d3dbd5;
+  color: #202624;
+}
+}
+:root[data-theme="dark"] .tw :is(.install-warning, .damaged-warning) { background: var(--st-experimental-bg); border-color: transparent; color: var(--st-experimental-fg); }
+:root[data-theme="dark"] .tw :is(.primary, .play-control) { color: var(--tw-accent-ink); }
+:root[data-theme="dark"] .tw :is(.primary, .play-control):hover { background: var(--tw-accent-hover); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tw :is(.install-warning, .damaged-warning) { background: var(--st-experimental-bg); border-color: transparent; color: var(--st-experimental-fg); }
+  :root:not([data-theme="light"]) .tw :is(.primary, .play-control) { color: var(--tw-accent-ink); }
+  :root:not([data-theme="light"]) .tw :is(.primary, .play-control):hover { background: var(--tw-accent-hover); }
+}
