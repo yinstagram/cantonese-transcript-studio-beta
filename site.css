@@ -87,7 +87,7 @@ body.tw {
   -webkit-font-smoothing: antialiased;
   font-synthesis: none;
 }
-.tw :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; }
+:where(.tw) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin: 0; }
 .tw a { color: inherit; }
 .tw img { display: block; max-width: 100%; height: auto; }
 .tw :focus-visible { outline: 3px solid var(--tw-focus); outline-offset: 3px; border-radius: 4px; }
@@ -151,19 +151,19 @@ body.tw {
 .tw-kicker { font-size: 13px; font-weight: 600; color: var(--tw-accent); letter-spacing: .02em; }
 .tw-muted { color: var(--tw-muted); }
 .tw-prose { max-width: 68ch; }
-.tw-prose > * + * { margin-top: var(--space-md); }
-.tw-prose h2 { margin-top: var(--space-xl); font-size: 26px; line-height: 1.35; }
-.tw-prose h3 { margin-top: var(--space-lg); font-size: 19px; line-height: 1.45; }
+.tw .tw-prose > * + * { margin-top: var(--space-md); }
+.tw .tw-prose h2 { margin-top: var(--space-xl); font-size: 26px; line-height: 1.35; }
+.tw .tw-prose h3 { margin-top: var(--space-lg); font-size: 19px; line-height: 1.45; }
 .tw-prose ul, .tw-prose ol { padding-left: 1.3em; }
-.tw-prose li + li { margin-top: 6px; }
+.tw .tw-prose li + li { margin-top: 6px; }
 
 /* Sections */
 .tw-section { padding-block: clamp(56px, 8vw, 104px); }
 .tw-section + .tw-section { border-top: 1px solid var(--tw-line); }
 .tw-section-tint { background: var(--tw-surface-2); }
 .tw-page-head { padding-block: clamp(48px, 7vw, 88px) clamp(32px, 4vw, 48px); border-bottom: 1px solid var(--tw-line); }
-.tw-page-head .tw-lead { margin-top: var(--space-md); }
-.tw-stack > * + * { margin-top: var(--space-md); }
+.tw .tw-page-head .tw-lead { margin-top: var(--space-md); }
+.tw .tw-stack > * + * { margin-top: var(--space-md); }
 
 /* Status badge */
 .tw-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 650; line-height: 1.7; white-space: nowrap; }
@@ -284,7 +284,7 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 .tw-guide { padding-block: var(--space-xl); border-bottom: 1px solid var(--tw-line); }
 .tw-guide:first-child { padding-top: 0; }
 .tw-guide-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: var(--space-md); }
-.tw-guide video { width: 100%; border-radius: var(--radius); border: 1px solid var(--tw-line); background: #0d1314; }
+.tw-guide video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--radius); border: 1px solid var(--tw-line); background: #0d1314; }
 .tw-tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--tw-line); }
 .tw-tabs [role="tab"] { font: inherit; font-size: 14px; min-height: 42px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--tw-muted); cursor: pointer; margin-bottom: -1px; }
 .tw-tabs [role="tab"][aria-selected="true"] { color: var(--tw-ink); font-weight: 650; border-bottom-color: var(--tw-accent); }
@@ -327,16 +327,16 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 .tw-faq summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--tw-muted); }
 .tw-faq details[open] summary::after { content: "−"; }
 .tw-faq details > div { padding: 0 0 22px; color: var(--tw-muted); max-width: 68ch; }
-.tw-faq details > div > * + * { margin-top: 10px; }
+.tw .tw-faq details > div > * + * { margin-top: 10px; }
 
 /* Footer */
 .tw-footer { border-top: 1px solid var(--tw-line); padding-block: var(--space-xl); margin-top: 0; font-size: 14px; }
 .tw-footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: var(--space-lg); }
-.tw-footer h2 { font-size: 13px; font-weight: 650; color: var(--tw-muted); margin-bottom: 10px; }
+.tw .tw-footer h2 { font-size: 13px; font-weight: 650; color: var(--tw-muted); margin-bottom: 10px; }
 .tw-footer ul { list-style: none; padding: 0; display: grid; gap: 6px; }
 .tw-footer a { text-decoration: none; color: var(--tw-ink); }
 .tw-footer a:hover { color: var(--tw-accent); text-decoration: underline; text-underline-offset: 4px; }
-.tw-footer-about p { color: var(--tw-muted); max-width: 30em; margin-top: 10px; }
+.tw .tw-footer-about p { color: var(--tw-muted); max-width: 30em; margin-top: 10px; }
 @media (max-width: 760px) { .tw-footer-grid { grid-template-columns: 1fr 1fr; } .tw-footer-about { grid-column: 1 / -1; } }
 
 /* Dialog */
@@ -387,3 +387,10 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 @media (max-width: 760px) { .tw .wrap { width: min(1180px, 100% - 32px); } }
 /* The demo app window stays a light "screen", like a screenshot of the Mac app. */
 .tw .app-demo { color: #202624; }
+.tw-guides > * { min-width: 0; }
+.tw-tabpanel, .tw-copy-wrap { min-width: 0; max-width: 100%; }
+.tw pre.tw-code { min-height: 0; padding: 14px 72px 14px 16px; }
+.tw pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.tw .tw-stack > .tw-h2:not(:first-child) { margin-top: var(--space-xl); }
+.tw .tw-stack > .tw-h3:not(:first-child) { margin-top: var(--space-lg); }
+.tw-release > *, .tw-two > *, .tw-hero-grid > *, .tw-privacy > * { min-width: 0; }

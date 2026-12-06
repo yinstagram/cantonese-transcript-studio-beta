@@ -1,16 +1,24 @@
-# CTS official website
+# Twilight official website
 
-Static GitHub Pages site for Cantonese Transcript Studio. No build step or server-side processing.
+Static GitHub Pages site for Twilight (formerly Cantonese Transcript Studio). No build step or server-side processing.
+
+## Pages
+
+`index.html` (home + LazyCamman interactive tutorial), `features.html`, `download.html`, `guides.html`, `roadmap.html`, `changelog.html`, `privacy.html`, `licenses.html`, `faq.html`.
 
 ## Preview and checks
 
 Run `python3 -m http.server 8766 --bind 127.0.0.1` in this directory, then open `http://127.0.0.1:8766/`.
-Run `npm test` for timeline, enrollment, speaker-switch and export-format checks.
+Run `npm test`: storyboard/demo checks, shared header/footer consistency, internal links and anchors, SEO/OG metadata, WCAG AA colour tokens (light and dark), a false-claim ban (notarization, App Store, gimbal control, live recognition, iPad, Intel, accuracy guarantees...), and the release placeholder gate.
 
-## Content and assets
+## Where to edit (single authorities)
 
-- `content.js` is the single authority for demo labels, storyboard captions, speaker names, example exports, and beta status. Native labels were checked against CTS `Strings.swift` and the enrollment flow.
-- `index.html` contains the remaining static website copy. No duplicate caption plates are used.
+- `features.js`: every feature and its one honest `status` (`beta` 已可用 Beta / `experimental` 實驗性 / `dev` 開發中 / `roadmap` 路線圖) plus the three core features. When a build ships a feature, change its status here only; `tests/catalog.test.mjs` keeps unshipped features at dev/roadmap until the shipped list is updated deliberately.
+- `content.js`: `release` (upcoming 0.9.0 Build 75; fields marked `PLACEHOLDER` must be filled and `ready: true` set by the release coordinator; tests refuse a ready release without a real https URL and 64-hex SHA-256), `changelog`, `roadmap`, `knownIssues`, `mcpClients`, `links`, and the legacy Build 74 `beta`/`mcp` blocks.
+- `nav.js`: page titles, descriptions, header nav and footer. After editing it run `node tools/shell.mjs` to rewrite the shared header/footer in every page.
+- `render.js`: pure HTML renderers (unit tested); `site.js`: shared behaviour (icons, theme toggle, mobile menu, mounting); `app.js`: legacy interactive blocks (tutorial, export example, Build 74 install theater, evidence queue).
+- `site.css`: Twilight shell, tokens, dark mode. `styles.css`: legacy tutorial/install/queue components, loaded only on index, download and roadmap.
+- `assets/twilight-share.png`: 1200x630 social card rendered from the real editor screenshot.
 - `demo-state.js` derives the deterministic 15-second public storyboard. `app.js` renders both timeline and interactive scenarios.
 - `assets/cts-subtitle-editor.jpg` is an existing real CTS test-fixture screenshot, reviewed for private content. It is not a general accuracy benchmark.
 - `assets/interview-guests.webp` is an original image generated with the built-in imagegen tool. Prompt: four adult East Asian interview guests on four stools, left-to-right teal-clad woman, blue-clad man, rose-clad woman, ochre-clad man with glasses; white background, restrained editorial ink illustration, no text or logos. The illustration is not footage of a real product test.
