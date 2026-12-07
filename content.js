@@ -269,6 +269,66 @@ export const release091 = {
   }
 };
 
+// ---------------------------------------------------------------------------
+// 0.9.2: PREPARED, NOT LIVE. 0.9.1 (Build 76) stays the current download.
+// While release092.ready is false nothing below is shown to visitors.
+//
+// Release coordinator, "fields" step (the only edits needed):
+//  1. Set release092.build (integer) to the real Build number of the 0.9.2 ZIP.
+//  2. Pick release092.firstCutVariant. It is 'not-bundled' on purpose: nobody
+//     has checked the 0.9.2 ZIP yet. Use 'bundled' ONLY if the 0.9.2 ZIP
+//     really contains Tools/llama-server (unzip -l) and audit_distribution.sh
+//     passed.
+//  3. Fill every PLACEHOLDER in release092 (date, url, fileName, sizeLabel,
+//     sha256, shaUrl, mcp.url, mcp.sha256) and set ready: true.
+//  4. `node tools/shell.mjs`, then `npm test`. Flipping ready makes release092
+//     the current release everywhere (download panel, changelog, "fresh Mac"
+//     text, SHA command, MCP guide, features.js 0.9.2 wording, known issues).
+//     0.9.1 then stays below it as released history.
+// The notes below come from the round-3 lane reports (live-rec, sync-tracks,
+// firstcut-ui, hints incl. their review fixes). Every status word must match
+// features.js; nothing here may claim a field test that did not happen.
+// ---------------------------------------------------------------------------
+export function release092Notes() {
+  return [
+    '0.9.2 係 0.9.1 嘅更新版。下面係今次改咗嘅嘢；其餘功能同限制同 0.9.1 一樣，見功能頁。實驗性功能只喺開發機用合成素材或有限嘅真實素材測過；今次嘅改動未喺打包後嘅 App、真實麥克風或真實機位檔案上試過。',
+    '即時字幕保存錄音（實驗性）：普通即時字幕預設會將原始錄音（16 kHz 單聲道 WAV，約 115MB 一粒鐘）、字幕同問答一齊存喺本機。想淨係存文字，開始畫面剔「只存文字（唔存錄音）」；開始之前會寫明會儲存啲乜。撳取消會連錄音一齊刪走；場次出錯就保留錄音，並顯示錄音位置。LazyCamman 嘅即時模式唔會錄音。用合成聲音同模擬引擎測過，未用真實麥克風、真實 Whisper 模型或打包後嘅 App 試過。錄音冇自動清理，刪走歷史紀錄亦唔會刪錄音檔。',
+    'Timeline Sync 機位分組（實驗性）：預設仍然以資料夾做一組。檔案有機身序號嘅話，同一部機分散喺幾個資料夾，會合埋做一組；一個資料夾入面有兩種機（例如 Sony 同 DJI），會按機種拆開。經 Local API 或 MCP 可以自己指定每個來源嘅組名，介面暫時未有呢個設定。匯出報告同待處理清單會寫明點分組。只用合成素材同模擬嘅 ffprobe 資料測過，未用真實 Sony、Canon、Panasonic、DJI、GoPro、Zoom、Tascam 檔案試過；冇序號又冇指定組名嘅同款機，唔會合併。',
+    'AI 粗剪「打開舊粗剪」（實驗性）：粗剪頁可以列出之前存低嘅粗剪，撳「打開」就讀返已存結果（唔使重新計算），目標長度、模式、次序、節奏、必留、排除同講者畫面設定都照舊填返，之後「用目前設定重新生成」唔會用預設值蓋走。先睇大綱嗰個模式修好咗：確認大綱之後再改保留或者鎖定，唔會再彈返去大綱，要返大綱要自己撳「返回大綱」。只用合成資料測過狀態轉換，未喺螢幕上試過；大綱確認只記喺記憶體，重開 App 要再確認一次。',
+    '提示字眼改啱（細項）：錯誤提示同 MCP 提示改成指向真正有嘅掣同位置，例如「再試一次」（之前寫「重試」同「繼續」）、「設定」→「管理模型」同「設定」→「Local API／Apple Shortcuts」；「一鍵連接 AI Agent」嘅掣名同提示一致。只係查過原始碼，未喺 App 入面逐個睇，可能仲有漏網嘅提示。'
+  ];
+}
+
+export const release092 = {
+  ready: false,
+  since091: true,
+  since092: true,
+  version: '0.9.2',
+  build: PLACEHOLDER,
+  channel: 'Beta',
+  // 'not-bundled' until the 0.9.2 ZIP is checked (see the coordinator steps).
+  firstCutVariant: 'not-bundled',
+  date: PLACEHOLDER,
+  url: PLACEHOLDER,
+  fileName: PLACEHOLDER,
+  sizeLabel: PLACEHOLDER,
+  sha256: PLACEHOLDER,
+  shaUrl: PLACEHOLDER,
+  entryTitle: 'Twilight 0.9.2：即時字幕保存錄音、機位分組同舊粗剪',
+  entrySummary: '0.9.1 嘅更新版：即時字幕預設保存原始錄音、Timeline Sync 機位分組、AI 粗剪打開舊粗剪，同提示字眼修正。每項功能嘅狀態以功能頁為準。',
+  get notes() { return release092Notes(); },
+  minMacOS: '15.5',
+  arch: 'Apple Silicon（M1 或之後）',
+  memory: '16GB 統一記憶體或以上（建議）',
+  disk: '模型唔包喺 ZIP 入面，首次下載另需約 4 至 22GB 空間，視乎你揀嘅模型',
+  signing: 'ad-hoc 簽署，未經 Apple 公證；第一次開要用「仍要打開（Open Anyway）」。',
+  mcp: {
+    url: PLACEHOLDER,
+    sha256: PLACEHOLDER,
+    note: 'Claude Desktop 可以直接裝呢個擴充；其他 agent 用 App 入面「一鍵連接 AI Agent」。'
+  }
+};
+
 const releaseAssetBase = `${links.releases}/download/`;
 const hex64 = /^[0-9a-f]{64}$/;
 const filled = value => typeof value === 'string' && value.trim().length > 0 && !value.includes(PLACEHOLDER);
@@ -278,6 +338,7 @@ const filled = value => typeof value === 'string' && value.trim().length > 0 && 
 export function releaseProblems(r = release) {
   const problems = [];
   for (const key of ['date', 'url', 'fileName', 'sizeLabel', 'sha256', 'shaUrl']) if (!filled(r[key])) problems.push(`${key} not filled`);
+  if (!Number.isInteger(r.build)) problems.push('build not filled (integer)');
   if (filled(r.date) && !/^20\d\d-\d\d-\d\d$/.test(r.date)) problems.push('date must be YYYY-MM-DD');
   if (filled(r.url) && !r.url.startsWith(releaseAssetBase)) problems.push('url must be a GitHub Releases asset of this repo');
   if (filled(r.url) && filled(r.fileName) && !r.url.endsWith(`/${r.fileName}`)) problems.push('fileName must match url');
@@ -302,10 +363,12 @@ export function releaseIsLive(r = release) {
   return r.ready === true && releaseIsComplete(r);
 }
 
-// The release the whole site keys on: 0.9.1 once it is complete and ready,
-// otherwise the live 0.9.0. `isNext` gates every 0.9.1-only wording.
-export const release = releaseIsLive(release091) ? release091 : release090;
-export const isNext = release === release091;
+// The release the whole site keys on: the newest one that is complete and
+// ready (0.9.2, else 0.9.1, else the live 0.9.0). `isNext` gates every
+// 0.9.1-and-later wording; `isNext092` gates the 0.9.2-only wording.
+export const release = releaseIsLive(release092) ? release092 : releaseIsLive(release091) ? release091 : release090;
+export const isNext = release !== release090;
+export const isNext092 = release === release092;
 
 // Visitor text that changes when 0.9.0 goes live. tools/shell.mjs bakes these
 // into the static pages; site.js re-renders them at runtime.
@@ -326,10 +389,14 @@ export function releaseTexts(r = release) {
     'mcpb-name': `Twilight-${live ? r.version : '0.9.0'}.mcpb`,
     // MCP guide, step 1. Build 75 needs the Local API switched on by hand; from
     // 0.9.1 the one-click button turns it on.
-    'mcp-step-localapi': live && r.since091
+    'mcp-step-localapi': live && r.since092
+      ? '打開 Twilight，去 設定 →「Local API／Apple Shortcuts」區塊。唔使自己先開 Local API：下一步撳掣會自動開，唔使重開 App。'
+      : live && r.since091
       ? '打開 Twilight，去 設定 → Local API。唔使自己先開 Local API：下一步撳掣會自動開，唔使重開 App。'
       : 'App → 設定 → Local API 啟用，按提示重開 App。',
-    'mcp-trouble': live && r.since091
+    'mcp-trouble': live && r.since092
+      ? '確認 Twilight 開住。見到「CTS Local API 未啟用」，就打開 Twilight → 設定 →「Local API／Apple Shortcuts」區塊，開啟「容許本機自動化」，或者撳「一鍵連接 AI Agent」，會自動開。再用 cts_health 測試。搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。'
+      : live && r.since091
       ? '確認 Twilight 開住。見到「CTS Local API 未啟用」，就打開 Twilight → 設定 → 本機 API，開啟「容許本機自動化」，或者撳「一鍵連接 AI Agent」，會自動開。再用 cts_health 測試。搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。'
       : '確認 App 開住、Local API 已啟用並重開過 App；再用 cts_health 測試。0.9.0 搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。',
     'sync-guide-export': live && r.since091
@@ -346,7 +413,20 @@ export function releaseTexts(r = release) {
       : '按講者切換 OBS 場景；未確定講者嗰陣，切去你指定嘅全景鏡頭。多人同時講暫時偵測唔到，除非後端標示為未確定。',
     'firstcut-guide-llm': live && r.since091
       ? firstCutText('guide', r)
-      : '冇本機模型已載入嗰陣，用離線評分揀內容（睇字句同講者分佈，唔係按意思理解）。要用模型評分，先開好本機模型，或者剔「需要時載入 Gemma 4 E2B」；載入唔到會自動轉返離線評分。'
+      : '冇本機模型已載入嗰陣，用離線評分揀內容（睇字句同講者分佈，唔係按意思理解）。要用模型評分，先開好本機模型，或者剔「需要時載入 Gemma 4 E2B」；載入唔到會自動轉返離線評分。',
+    // 0.9.2-only guide wording (live recording, camera grouping, reopen).
+    'live-guide-save': live && r.since092
+      ? '開始之前，畫面會寫明會儲存啲乜。預設係原始錄音（約 115MB 一粒鐘）、字幕同問答一齊存喺本機；想淨係存文字，剔「只存文字（唔存錄音）」。字幕同 AI 提示嘅文字紀錄可以喺「已保存即時字幕記錄」重開。撳取消會連錄音一齊刪走；場次出錯就保留錄音。錄音冇自動清理，刪走紀錄唔會刪錄音檔；未用真實麥克風同打包後嘅 App 試過。'
+      : '開始之後，字幕同 AI 提示嘅文字紀錄會保存喺本機，可以喺「已保存即時字幕記錄」重開。目前版本唔會另外保存原始錄音。',
+    'privacy-live-record': live && r.since092
+      ? '即時字幕紀錄：字幕同 AI 提示嘅文字，加上預設保存嘅原始錄音（全部喺本機，唔會上傳）；開始畫面剔「只存文字（唔存錄音）」就唔存錄音。'
+      : '即時字幕紀錄：字幕同 AI 提示嘅文字。目前版本唔會另外保存原始錄音。',
+    'sync-guide-sources': live && r.since092
+      ? '喺「多機同步」頁將所有機位同錄音機檔案放入同一個 project，最多 64 個來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。揀一個做參考，佢只係時間線嘅起點。預設以資料夾做一組；檔案有機身序號，同一部機分咗喺幾個資料夾會合埋做一組；一個資料夾有兩種機會按機種拆開。想自己指定組名，要經 Local API 或 MCP，介面暫時未有。分組只用合成素材測過，未用真實機位檔案試過。'
+      : '喺「多機同步」頁將所有機位同錄音機檔案放入同一個 project，最多 64 個來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。揀一個做參考，佢只係時間線嘅起點。',
+    'firstcut-guide-reopen': live && r.since092
+      ? '每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。之前存低嘅粗剪，喺粗剪頁撳「打開舊粗剪」揀返，會讀返已存結果同當時嘅設定，唔會重新計算。先睇大綱嗰個模式，確認大綱後再改，唔會彈返去大綱，要返就撳「返回大綱」。呢部分未喺螢幕上試過。'
+      : '每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。'
   };
 }
 export function releaseText(key, r = release) {
@@ -371,9 +451,11 @@ export function upcomingEntry(r = release) {
   };
 }
 
-// Entries older than the current release never change. When 0.9.1 is live the
-// 0.9.0 entry stays below it as history (it is derived from release090).
+// Entries older than the current release never change. When 0.9.1 or 0.9.2 is
+// live the older entries stay below it as history (derived from their release
+// objects).
 export const changelog = [
+  ...(isNext092 ? [upcomingEntry(release092)] : []),
   ...(isNext ? [upcomingEntry(release091)] : []),
   upcomingEntry(isNext ? release090 : release),
   {
@@ -421,7 +503,7 @@ export const roadmapFor = next => [
 ];
 export const roadmap = roadmapFor(isNext);
 
-export const knownIssuesFor = (next, r = release091) => [
+export const knownIssuesFor = (next, r = release091, next092 = false) => [
   { title: '未經 Apple 公證', body: '第一次開要喺「系統設定 → 私隱與保安」撳「仍要打開」。如果見到「已損壞」或「惡意軟件」，唔好繼續，喺 GitHub Issues 報告。' },
   { title: 'Build 74 唔係可攜式安裝', body: `Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；${releaseText('fresh-mac')}` },
   { title: '0.9.0 讀唔到舊開發版嘅加密講者 project', body: '0.9.0 起 App 身份改為 Twilight。舊版 Jobs、模型同設定會原位沿用，但舊開發版建立嘅加密 LazyCamman／即時講者 project，金鑰屬於舊 App，Twilight 讀唔到；仲要用就保留舊 App。' },
@@ -431,6 +513,7 @@ export const knownIssuesFor = (next, r = release091) => [
     : { title: 'AI 粗剪冇本機模型就用離線評分', body: '離線評分只睇字句同講者分佈，唔係按意思理解。要用模型評分，要先開好本機模型，或者喺粗剪面板剔「需要時載入 Gemma 4 E2B」。匯出嘅 XML 未喺 Resolve、Premiere 或 FCP 開過。' },
   { title: 'Timeline Sync 只喺合成素材同有限真實素材測過', body: '真實素材入面，有啲來源會標「待處理」；未有標準答案核對，亦未用真實多機拍攝驗收。匯出前請喺剪片軟件逐個機位睇返。' },
   { title: 'LazyCamman 未連過真正嘅 OBS', body: '轉鏡頭規則只用模擬 OBS 同錄音重播測過。第一次現場用，請預先彩排，並留意浮動停止掣同 ⌃⌥⌘Esc 快捷鍵。' },
+  ...(next092 ? [{ title: '即時字幕預設保存錄音，冇自動清理', body: '普通即時字幕預設會將原始錄音存喺本機，約 115MB 一粒鐘；唔想存就喺開始畫面剔「只存文字（唔存錄音）」。錄音冇自動清理，刪走歷史紀錄唔會刪錄音檔，要自己喺 Finder 清。呢個功能未用真實麥克風同打包後嘅 App 試過。' }] : []),
   { title: '多人同時講嘢', body: next
     ? '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。LazyCamman 選用嘅兩人同時講偵測器預設關閉，準確度有限，開咗會多啲誤切全景，亦從未喺現場試過。'
     : '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。' },
@@ -438,7 +521,7 @@ export const knownIssuesFor = (next, r = release091) => [
   { title: '公開網址匯入', body: '受平台匿名政策、地區限制同頁面改動影響；需要登入或會員專屬嘅來源會跳過，唔會繞過。' },
   { title: 'Intel Mac 唔支援', body: '只支援 Apple Silicon。' }
 ];
-export const knownIssues = knownIssuesFor(isNext);
+export const knownIssues = knownIssuesFor(isNext, isNext ? release : release091, isNext092);
 
 // 0.9.0: manual fallback when the one-click connector cannot write a config.
 // Paths point inside Twilight.app (bundled Python), matching what

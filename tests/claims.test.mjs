@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pages } from '../nav.js';
 import * as contentModule from '../content.js';
-import { catalog, core, features090, applyRelease091 } from '../features.js';
+import { catalog, core, features090, applyRelease091, applyRelease092 } from '../features.js';
 import * as queueModule from '../queue.js';
 
 const NEG = '(?:未|唔|冇|無|不|非|沒有|無法|並非|\\bnot\\b|\\bno\\b|\\bnever\\b|without|isn\'t|aren\'t)';
@@ -137,6 +137,19 @@ async function corpus() {
     for (const [key, text] of Object.entries(contentModule.releaseTexts(live))) out.push({ where: `content.js:releaseText:0.9.1:${variant}:${key}`, text });
     contentModule.knownIssuesFor(true, live).forEach(issue => strings(issue).forEach(text => out.push({ where: `content.js:knownIssues:0.9.1:${variant}`, text })));
     contentModule.roadmapFor(true).forEach(item => strings(item).forEach(text => out.push({ where: `content.js:roadmap:0.9.1:${item.phase}`, text, unshippedOk: item.state !== 'now' })));
+  }
+  // The prepared 0.9.2 wording (not shown while 0.9.2 is not live), for both
+  // First Cut variants, held to the same rules.
+  for (const variant of Object.keys(contentModule.firstCutVariants)) {
+    const r = { ...contentModule.release092, firstCutVariant: variant };
+    const base091 = applyRelease091(features090, { ...contentModule.release091, firstCutVariant: variant });
+    for (const feature of applyRelease092(base091)) {
+      strings(feature).forEach(text => out.push({ where: `features.js:0.9.2:${variant}:${feature.id}`, text, unshippedOk: ['dev', 'roadmap'].includes(feature.status) }));
+    }
+    const live = { ...r, ready: true, build: 77, date: '2026-12-09', url: `${contentModule.links.releases}/download/v0.9.2/Twilight-0.9.2.zip`, fileName: 'Twilight-0.9.2.zip', sizeLabel: '約 400MB', sha256: 'a'.repeat(64), shaUrl: `${contentModule.links.releases}/download/v0.9.2/Twilight-0.9.2.zip.sha256`, mcp: { ...r.mcp, url: `${contentModule.links.releases}/download/v0.9.2/Twilight-0.9.2.mcpb`, sha256: 'b'.repeat(64) } };
+    for (const [key, text] of Object.entries(contentModule.releaseTexts(live))) out.push({ where: `content.js:releaseText:0.9.2:${variant}:${key}`, text });
+    contentModule.knownIssuesFor(true, live, true).forEach(issue => strings(issue).forEach(text => out.push({ where: `content.js:knownIssues:0.9.2:${variant}`, text })));
+    strings(contentModule.upcomingEntry(live)).forEach(text => out.push({ where: `content.js:entry:0.9.2:${variant}`, text }));
   }
   for (const [key, text] of Object.entries(contentModule.releaseTexts(contentModule.release090))) out.push({ where: `content.js:releaseText:0.9.0:${key}`, text });
   return out;

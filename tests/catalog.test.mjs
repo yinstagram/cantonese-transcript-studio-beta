@@ -1,14 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { catalog, featuresByCategory, statuses, statusOrder, core, featureById, features090, applyRelease091 } from '../features.js';
-import { isNext, release091, firstCutVariants } from '../content.js';
+import { catalog, featuresByCategory, statuses, statusOrder, core, featureById, features090, applyRelease091, applyRelease092 } from '../features.js';
+import { isNext, isNext092, release091, firstCutVariants } from '../content.js';
 
 const requiredCategories = [
   'import', 'review', 'dictionary', 'editing', 'style',
   'outputs', 'insights', 'live', 'camman', 'firstcut', 'sync', 'color', 'settings'
 ];
 
+const added091Ids = ['camman-overlap'];
+const added092Ids = ['live-recording', 'sync-camera-grouping', 'firstcut-reopen'];
 const requiredFeatures = [
   'media-import', 'public-url', 'queue-retry-history',
   'search-time-confidence', 'model-consensus', 'speaker-labels',
@@ -36,6 +38,7 @@ const candidateFeatures = new Set([
   'ai-first-cut', 'firstcut-locks', 'firstcut-versions',
   'timeline-sync', 'sync-pending', 'sync-audio-pick',
   'camman-obs-switch', 'camman-key-macro', 'camman-overlap',
+  'live-recording', 'sync-camera-grouping', 'firstcut-reopen',
   'color-log709', 'color-basic-grade', 'color-xml-lut',
   'model-picker', 'agent-connect', 'portable-runtime'
 ]);
@@ -86,7 +89,7 @@ function checkFormat(features, expectedIds) {
 }
 
 test('every feature uses the same four-field public format (the catalog the site currently shows)', () => {
-  checkFormat(catalog.features, isNext ? [...requiredFeatures, 'camman-overlap'] : requiredFeatures);
+  checkFormat(catalog.features, isNext092 ? [...requiredFeatures, ...added091Ids, ...added092Ids] : isNext ? [...requiredFeatures, ...added091Ids] : requiredFeatures);
 });
 
 test('the live 0.9.0 catalog is never patched; the prepared 0.9.1 catalog follows the same rules', () => {
@@ -118,6 +121,33 @@ test('the live 0.9.0 catalog is never patched; the prepared 0.9.1 catalog follow
     assert.doesNotMatch(featureById('camman-obs-switch', next).conditions, /現場偵測唔到/);
     assert.doesNotMatch(featureById('camman-switch-unknown', next).conditions, /現場未有重疊講話偵測/);
     assert.match(featureById('agent-connect', next).conditions, /開啟 Local API/);
+  }
+  // The prepared 0.9.2 catalog is the 0.9.1 catalog plus the round-3 records.
+  for (const variant of Object.keys(firstCutVariants)) {
+    const base091 = applyRelease091(features090, { ...release091, firstCutVariant: variant });
+    const next = applyRelease092(base091);
+    checkFormat(next, [...requiredFeatures, ...added091Ids, ...added092Ids]);
+    for (const id of added092Ids) {
+      assert.equal(featureById(id, next).status, 'experimental', id);
+      assert.equal(featureById(id, next).evidence, 'candidate', id);
+    }
+    // Nothing the round-3 lanes touched is Beta.
+    for (const id of ['live-captions', 'live-session-archive', 'firstcut-versions', 'ai-first-cut', 'timeline-sync', 'sync-pending']) {
+      assert.notEqual(featureById(id, next).status, 'beta', id);
+    }
+    // 0.9.1 statements about "no original recording" are gone from the 0.9.2 catalog only.
+    assert.match(featureById('live-session-archive', base091).conditions, /唔保存原始錄音/);
+    assert.doesNotMatch(featureById('live-session-archive', next).conditions, /只保存字幕同 AI 提示嘅文字，唔保存原始錄音/);
+    assert.match(featureById('live-captions', next).conditions, /只存文字/);
+    assert.doesNotMatch(featureById('live-captions', base091).conditions, /只存文字/);
+    // The live catalog's records and the 0.9.1 patches are kept.
+    assert.match(featureById('ai-first-cut', next).conditions, /±1 秒/);
+    assert.equal(featureById('sync-audio-pick', next).status, 'experimental');
+    // Order: new records sit right after the feature they extend.
+    const ids = next.map(f => f.id);
+    assert.equal(ids[ids.indexOf('live-captions') + 1], 'live-recording');
+    assert.equal(ids[ids.indexOf('sync-pending') + 1], 'sync-camera-grouping');
+    assert.equal(ids[ids.indexOf('firstcut-versions') + 1], 'firstcut-reopen');
   }
   // The patch never changes the live catalog's own records.
   assert.equal(featureById('sync-audio-pick', features090).status, 'dev');

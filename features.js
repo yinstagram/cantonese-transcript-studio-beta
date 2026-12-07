@@ -6,7 +6,7 @@
 // limited = already in a published build; candidate = in the 0.9.0 (Build 75)
 // candidate, tested on this Mac with synthetic or limited real material, and
 // never promoted to Beta without a real field check; none = not built.
-import { isNext, firstCutText, release091 } from './content.js';
+import { isNext, isNext092, firstCutText, release091 } from './content.js';
 
 export const statuses = {
   beta: { label: '已可用 Beta', note: '已喺已發佈 Beta 入面，可以用；仍要自己覆核結果。' },
@@ -239,6 +239,74 @@ export function applyRelease091(features, r = release091) {
   return patched;
 }
 if (isNext) catalog.features = applyRelease091(catalog.features);
+
+// ---------------------------------------------------------------------------
+// 0.9.2 wording. Applied on top of the 0.9.1 catalog, only when content.js says
+// 0.9.2 is live (release092 complete and ready). Source: round-3 lane reports
+// 2026-12-07 (live-rec, sync-tracks, firstcut-ui, hints, incl. review fixes).
+// Nothing is promoted to Beta; each new record says what was NOT tested.
+// ---------------------------------------------------------------------------
+export const patch092 = {
+  'live-captions': f => ({
+    ...f,
+    output: '現場字幕及可複製文字；預設連原始錄音一齊存喺本機（見「即時字幕預設保存原始錄音」）',
+    conditions: `${f.conditions} 0.9.2 起預設會保存原始錄音，開始畫面可以剔「只存文字（唔存錄音）」。`
+  }),
+  'live-session-archive': f => ({
+    ...f,
+    conditions: replaceOnce(f.conditions, '只保存字幕同 AI 提示嘅文字，唔保存原始錄音；可以喺「已保存即時字幕記錄」重開。', '字幕同 AI 提示嘅文字紀錄會保存，可以喺「已保存即時字幕記錄」重開。0.9.1 或之前唔保存原始錄音；0.9.2 起預設另外保存原始錄音（見「即時字幕預設保存原始錄音」），剔「只存文字」就唔存。', f.id)
+  }),
+  'firstcut-versions': f => ({
+    ...f,
+    conditions: `${f.conditions} 0.9.2 起可以用「打開舊粗剪」重開之前存低嘅粗剪（見下面）。`
+  })
+};
+
+// Features that only exist from 0.9.2. Placed right after the feature they extend.
+export const added092 = [
+  {
+    after: 'live-captions',
+    feature: {
+      id: 'live-recording', category: 'live', status: 'experimental', title: '即時字幕預設保存原始錄音',
+      situation: '現場收音，事後想重聽或者重做字幕', input: '麥克風音訊；開始畫面可以剔「只存文字（唔存錄音）」',
+      output: '本機原始錄音（16 kHz 單聲道 WAV，約 115MB 一粒鐘）、字幕同問答；開始之前畫面會寫明會儲存啲乜，錄音中同已儲存都會顯示位置',
+      conditions: '預設保存；剔「只存文字」就唔存錄音。取消場次會連錄音一齊刪走；場次出錯就保留錄音。LazyCamman 嘅即時模式唔錄音。錄音冇自動清理，刪走歷史紀錄唔會刪錄音檔；如果另外開咗選用嘅時間紀錄，會有兩份本機音訊。用合成聲音同模擬引擎測過，未用真實麥克風、真實 Whisper 模型或打包後嘅 App 試過，介面未喺螢幕上睇過。',
+      evidence: 'candidate'
+    }
+  },
+  {
+    after: 'sync-pending',
+    feature: {
+      id: 'sync-camera-grouping', category: 'sync', status: 'experimental', title: '按機位分組',
+      situation: '同一部機分散喺幾個資料夾，或者一個資料夾有兩種機', input: '來源檔案嘅資料夾、機身序號同機種資訊，或者你經 Local API／MCP 指定嘅組名',
+      output: '每個來源屬邊一組，同分組原因（匯出報告同待處理清單都會寫）；匯出嘅軌名跟組名',
+      conditions: '預設以資料夾做一組；有機身序號嘅同一部機，分散喺幾個資料夾會合埋做一組；一個資料夾有兩種機會按機種拆開。冇序號又冇指定組名嘅同款機，唔會合併。指定組名暫時只可以經 Local API／MCP，介面未有。只用合成素材同模擬嘅 ffprobe 資料測過，機種同檔名規則係按公開命名習慣寫，未用真實 Sony、Canon、Panasonic、DJI、GoPro、Zoom、Tascam 檔案試過；匯出嘅 XML 未喺 Resolve 試過，介面未喺螢幕上睇過。',
+      evidence: 'candidate'
+    }
+  },
+  {
+    after: 'firstcut-versions',
+    feature: {
+      id: 'firstcut-reopen', category: 'firstcut', status: 'experimental', title: '打開舊粗剪',
+      situation: '之前剪過嘅粗剪，想再開返嚟睇或者繼續改', input: '之前存低嘅粗剪 project',
+      output: '粗剪頁列出舊粗剪，撳「打開」就讀返已存結果同當時嘅設定（目標長度、模式、次序、節奏、必留、排除、講者畫面）；先睇大綱確認之後改保留或鎖定，唔會彈返去大綱，要返就撳「返回大綱」',
+      conditions: '打開係讀返已存結果，唔會重新計算；未完成嘅版本會出「繼續」掣，而家嘅後端只會寫完成狀態，所以呢條路只做咗防護，未真正行過，亦唔係接返之前做到嗰度，而係重新生成一個新版本。大綱確認只記喺記憶體，重開 App 要再確認一次。只用合成資料測過狀態轉換同設定還原，未喺螢幕上試過，亦未同真實後端完整行過一次。',
+      evidence: 'candidate'
+    }
+  }
+];
+
+// Pure: the catalog as the 0.9.2 site shows it (applied on the 0.9.1 catalog).
+export function applyRelease092(features) {
+  const patched = features.map(f => (patch092[f.id] ? patch092[f.id](f) : f));
+  for (const { after, feature } of added092) {
+    const index = patched.findIndex(f => f.id === after);
+    if (index < 0) throw new Error(`0.9.2 added feature ${feature.id}: no feature ${after}`);
+    patched.splice(index + 1, 0, feature);
+  }
+  return patched;
+}
+if (isNext092) catalog.features = applyRelease092(catalog.features);
 
 // The three features Yin insists on. Order matters: shown first everywhere.
 export const core = [

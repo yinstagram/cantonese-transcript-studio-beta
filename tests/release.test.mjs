@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { release, release090, release091, release091Notes, firstCutVariants, firstCutText, isNext, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, mcpClientsLegacy, links, knownIssues, knownIssuesFor, roadmap, roadmapFor } from '../content.js';
+import { release, release090, release091, release091Notes, release092, release092Notes, firstCutVariants, firstCutText, isNext, isNext092, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, mcpClientsLegacy, links, knownIssues, knownIssuesFor, roadmap, roadmapFor } from '../content.js';
 import { releasePanel, changelogList, mcpTabs, featureCard, badge, esc, categorySections, statusFilter, bakeText } from '../render.js';
-import { catalog, core, statusOrder, statuses, featureById, features090, applyRelease091 } from '../features.js';
+import { catalog, core, statusOrder, statuses, featureById, features090, applyRelease091, applyRelease092 } from '../features.js';
 
 const base = `${links.releases}/download/v0.9.0-build75/`;
 // Synthetic "ready" release used to exercise the live state. Values are fake.
@@ -41,9 +41,34 @@ test('0.9.0 build 75 is final and live; 0.9.1 build 76 is prepared with explicit
     assert.equal(isNext, false, 'an unfilled 0.9.1 must never become the current release');
     assert.equal(release, release090);
   }
-  // The site keys on exactly one release.
-  assert.equal(release, releaseIsLive(release091) ? release091 : release090);
-  assert.equal(isNext, release === release091);
+  // The site keys on exactly one release: the newest complete and ready one.
+  assert.equal(release, releaseIsLive(release092) ? release092 : releaseIsLive(release091) ? release091 : release090);
+  assert.equal(isNext, release !== release090);
+  assert.equal(isNext092, release === release092);
+});
+
+test('0.9.2 is prepared with explicit placeholders and never becomes current until its fields are filled', () => {
+  assert.equal(release092.version, '0.9.2');
+  assert.equal(release092.since091, true);
+  assert.equal(release092.since092, true);
+  assert.equal(release092.minMacOS, '15.5');
+  assert.match(release092.arch, /Apple Silicon/);
+  assert.match(release092.signing, /未經 Apple 公證/);
+  assert.match(release092.signing, /Open Anyway/);
+  assert.deepEqual(Object.keys(firstCutVariants).includes(release092.firstCutVariant), true);
+  if (release092.ready) {
+    assert.deepEqual(releaseProblems(release092), [], 'ready: true needs a complete, consistent 0.9.2 release');
+  } else {
+    for (const key of ['build', 'url', 'sha256', 'fileName', 'sizeLabel', 'date', 'shaUrl']) assert.equal(release092[key], PLACEHOLDER, key);
+    assert.equal(release092.mcp.url, PLACEHOLDER);
+    assert.equal(release092.mcp.sha256, PLACEHOLDER);
+    assert.equal(release092.firstCutVariant, 'not-bundled', 'nobody has checked the 0.9.2 ZIP for llama-server');
+    assert.equal(releaseIsLive(release092), false);
+    assert.equal(isNext092, false, 'an unfilled 0.9.2 must never become the current release');
+    assert.ok(releaseProblems(release092).includes('build not filled (integer)'));
+  }
+  // 0.9.1 stays the current download until 0.9.2 is flipped.
+  if (!releaseIsLive(release092)) assert.equal(release.version, release091.ready ? '0.9.1' : '0.9.0');
 });
 
 test('a ready release refuses placeholders, foreign hosts and inconsistent fields (synthetic cases)', () => {
@@ -91,7 +116,7 @@ test('release panel: closed state hides placeholders; live state shows file, has
 });
 
 test('changelog: newest first, and the 0.9.0 entry follows the release switch', () => {
-  assert.deepEqual(changelog.map(entry => entry.build), releaseIsLive(release091) ? [76, 75, 74, 55, 44] : [75, 74, 55, 44]);
+  assert.deepEqual(changelog.map(entry => entry.build), [...(releaseIsLive(release092) ? [release092.build] : []), ...(releaseIsLive(release091) ? [76] : []), 75, 74, 55, 44]);
   assert.equal(changelog[0].upcoming, !releaseIsLive(release), 'release.ready and changelog[0].upcoming must agree');
   assert.equal(changelog.find(entry => entry.build === 75).upcoming, false, '0.9.0 is released history');
   const dated = changelog.filter(entry => !entry.upcoming);
@@ -162,6 +187,80 @@ test('the 0.9.1 notes: both First Cut variants are real, honest and match the 0.
   assert.match(overlap, /預設關閉/);
   assert.match(overlap, /從未喺真正嘅 OBS 或現場試過/);
   assert.throws(() => firstCutText('note', { firstCutVariant: 'nope' }));
+});
+
+test('the 0.9.2 notes are real, honest and each status word matches the 0.9.2 features', () => {
+  const notes = release092Notes();
+  assert.deepEqual(release092.notes, notes);
+  assert.ok(notes.length >= 5);
+  assert.deepEqual(releaseProblems({ ...synthetic, notes }), [], 'notes satisfy the release gate');
+  for (const variant of Object.keys(firstCutVariants)) {
+    const features = applyRelease092(applyRelease091(features090, { ...release091, firstCutVariant: variant }));
+    checkNotes(notes, features, { '即時字幕保存錄音': 'live-recording', 'Timeline Sync 機位分組': 'sync-camera-grouping', '打開舊粗剪': 'firstcut-reopen' });
+    for (const id of ['live-recording', 'sync-camera-grouping', 'firstcut-reopen']) {
+      assert.equal(featureById(id, features).status, 'experimental', id);
+      assert.equal(featureById(id, features).evidence, 'candidate', id);
+      assert.match(featureById(id, features).conditions, /未/, `${id} says what was not tested`);
+    }
+    // The old "text only" statements are gone from the 0.9.2 catalog.
+    assert.doesNotMatch(featureById('live-session-archive', features).conditions, /只保存字幕同 AI 提示嘅文字，唔保存原始錄音/);
+    assert.match(featureById('live-session-archive', features).conditions, /0\.9\.1 或之前唔保存原始錄音/);
+    assert.match(featureById('live-recording', features).conditions, /取消場次會連錄音一齊刪走/);
+    assert.match(featureById('live-recording', features).conditions, /冇自動清理/);
+    assert.match(featureById('sync-camera-grouping', features).conditions, /介面未有/);
+  }
+  const text = notes.join('\n');
+  assert.match(text, /只存文字（唔存錄音）/);
+  assert.match(text, /撳取消會連錄音一齊刪走/);
+  assert.match(text, /場次出錯就保留錄音/);
+  assert.match(text, /未用真實麥克風/);
+  assert.match(text, /未用真實 Sony/);
+  assert.match(text, /未喺螢幕上試過/);
+  assert.match(text, /再試一次/);
+  assert.doesNotMatch(text, /Beta 版已經|已經喺真實|現場驗收通過/);
+});
+
+test('0.9.2 only changes visitor text once it is live (synthetic live 0.9.2); 0.9.1 text is unchanged', () => {
+  const live092 = { ...release092, ready: true, build: 77, date: '2026-12-09', url: `${base}Twilight-0.9.2-build77-arm64.zip`, fileName: 'Twilight-0.9.2-build77-arm64.zip', sizeLabel: '約 400MB', sha256: 'a'.repeat(64), shaUrl: `${base}Twilight-0.9.2-build77-arm64.zip.sha256`, mcp: { ...release092.mcp, url: `${base}Twilight-0.9.2.mcpb`, sha256: 'b'.repeat(64) } };
+  const live091 = { ...release091, ready: true, date: '2026-12-08', url: `${base}Twilight-0.9.1-build76-arm64.zip`, fileName: 'Twilight-0.9.1-build76-arm64.zip', sizeLabel: '約 400MB', sha256: 'a'.repeat(64), shaUrl: `${base}Twilight-0.9.1-build76-arm64.zip.sha256`, mcp: { ...release091.mcp, url: `${base}Twilight-0.9.1.mcpb`, sha256: 'b'.repeat(64) } };
+  assert.deepEqual(releaseProblems(live092), []);
+  assert.equal(releaseIsLive(live092), true);
+  assert.equal(releaseIsLive({ ...live092, build: PLACEHOLDER }), false, 'an unfilled build keeps 0.9.2 closed');
+  const newKeys = ['live-guide-save', 'sync-guide-sources', 'firstcut-guide-reopen', 'privacy-live-record'];
+  for (const key of ['mcp-step-localapi', 'mcp-trouble', ...newKeys]) {
+    assert.notEqual(releaseText(key, live092), releaseText(key, live091), `${key} differs in 0.9.2`);
+    assert.equal(releaseText(key, { ...live092, ready: false }), releaseText(key, release090), `${key} unchanged while 0.9.2 is not live`);
+  }
+  for (const key of newKeys) assert.equal(releaseText(key, live091), releaseText(key, release090), `${key}: 0.9.1 keeps the 0.9.0 wording`);
+  // 0.9.1 wording is kept inside 0.9.2.
+  for (const key of ['sync-guide-export', 'firstcut-guide-strict', 'camman-guide-overlap']) assert.equal(releaseText(key, live092), releaseText(key, live091), key);
+  assert.match(releaseText('mcpb-name', live092), /^Twilight-0\.9\.2\.mcpb$/);
+  assert.match(releaseText('sha-command', live092), /Twilight-0\.9\.2-build77-arm64\.zip$/);
+  assert.match(releaseText('fresh-mac', live092), /直接下載 0\.9\.2/);
+  // The hint fix: the real section name, not 「本機 API」.
+  assert.match(releaseText('mcp-trouble', live092), /Local API／Apple Shortcuts.*容許本機自動化/);
+  assert.doesNotMatch(releaseText('mcp-trouble', live092), /設定 → 本機 API/);
+  assert.match(releaseText('mcp-step-localapi', live092), /Local API／Apple Shortcuts/);
+  // Live recording wording.
+  assert.match(releaseText('live-guide-save', release090), /目前版本唔會另外保存原始錄音/);
+  assert.doesNotMatch(releaseText('live-guide-save', live092), /唔會另外保存原始錄音/);
+  assert.match(releaseText('live-guide-save', live092), /只存文字（唔存錄音）/);
+  assert.match(releaseText('live-guide-save', live092), /撳取消會連錄音一齊刪走/);
+  assert.match(releaseText('live-guide-save', live092), /未用真實麥克風/);
+  assert.doesNotMatch(releaseText('privacy-live-record', live092), /唔會另外保存原始錄音/);
+  assert.match(releaseText('sync-guide-sources', live092), /介面暫時未有/);
+  assert.match(releaseText('firstcut-guide-reopen', live092), /未喺螢幕上試過/);
+  // Entry, known issues.
+  const entry = upcomingEntry(live092);
+  assert.equal(entry.upcoming, false);
+  assert.equal(entry.version, '0.9.2');
+  assert.equal(entry.build, 77);
+  assert.deepEqual(entry.items, release092.notes);
+  const issues091 = knownIssuesFor(true, live091, false);
+  const issues092 = knownIssuesFor(true, live092, true);
+  assert.equal(issues092.length, issues091.length + 1);
+  assert.ok(issues092.some(i => /預設保存錄音/.test(i.title) && /冇自動清理/.test(i.body)));
+  assert.ok(!issues091.some(i => /預設保存錄音/.test(i.title)));
 });
 
 test('release-dependent visitor text flips with the release (synthetic live case)', () => {
