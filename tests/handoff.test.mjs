@@ -76,34 +76,19 @@ async function flipSimulation({ version, build, startMarker, endMarker }) {
   return { dir, live: await import(join(dir, 'content.js')) };
 }
 
-test('whole suite passes after the documented 0.9.1 release flip (synthetic ready release in a scratch copy)', { skip: process.env.TWILIGHT_HANDOFF_SIM === '1' }, async () => {
-  const { dir, live } = await flipSimulation({ version: '0.9.1', build: 76, startMarker: 'export const release091', endMarker: 'export function release092Notes' });
-  assert.equal(live.releaseIsLive(), true);
-  assert.equal(live.release.version, '0.9.1', '0.9.1 is the current release while 0.9.2 is still a placeholder');
-  assert.equal(live.isNext, true);
-  assert.equal(live.isNext092, false);
-  assert.deepEqual(live.changelog.map(entry => entry.build), [76, 75, 74, 55, 44]);
-  assert.equal(live.changelog[0].upcoming, false);
-  assert.equal(live.changelog[1].upcoming, false, '0.9.0 stays as released history');
-  for (const file of ['download.html', 'guides.html']) {
-    const html = await readFile(join(dir, file), 'utf8');
-    assert.doesNotMatch(html, /請等 0\.9\./, file);
-    assert.match(html, /直接下載 0\.9\.1/, file);
-  }
-  assert.match(await readFile(join(dir, 'download.html'), 'utf8'), /shasum -a 256 ~\/Downloads\/Twilight-0\.9\.1-arm64\.zip/);
-  assert.match(await readFile(join(dir, 'download.html'), 'utf8'), /0\.9\.1 可攜式版：macOS 15\.5/);
-  const guides = await readFile(join(dir, 'guides.html'), 'utf8');
-  assert.match(guides, /Twilight-0\.9\.1\.mcpb/);
-  assert.match(guides, /下一步撳掣會自動開，唔使重開 App/, 'MCP guide carries the 0.9.1 Local API step');
-  assert.match(guides, /目標 ±1 秒內/);
-  assert.doesNotMatch(guides, /降噪未做|23 秒|未用真實本機模型評分驗證/);
-  assert.match(guides, /目前版本唔會另外保存原始錄音/, '0.9.1 still does not save the live recording');
-  assert.doesNotMatch(guides, /只存文字/, '0.9.2-only wording stays hidden in 0.9.1');
-  const liveFeatures = await import(join(dir, 'features.js'));
-  assert.ok(liveFeatures.featureById('camman-overlap'));
-  assert.equal(liveFeatures.featureById('sync-audio-pick').status, 'experimental');
-  assert.equal(liveFeatures.featureById('live-recording'), undefined, '0.9.2 features are not in the 0.9.1 catalog');
-  assert.doesNotMatch(live.knownIssues.map(i => i.body).join(''), /請等 0\.9\./);
+test('0.9.2 (Build 77) is live: current download, 0.9.1 and 0.9.0 kept as history', async () => {
+  const live = await import('../content.js');
+  assert.equal(live.releaseIsLive(live.release092), true);
+  assert.equal(live.release.version, '0.9.2');
+  assert.equal(live.release.build, 77);
+  assert.equal(live.release.firstCutVariant, 'bundled');
+  assert.equal(live.isNext092, true);
+  assert.deepEqual(live.changelog.map(entry => entry.build), [77, 76, 75, 74, 55, 44]);
+  assert.ok(live.changelog.slice(0, 3).every(entry => entry.upcoming === false));
+  const download = await readFile('download.html', 'utf8');
+  assert.match(download, /Twilight-0\.9\.2-build77-arm64\.zip/);
+  assert.doesNotMatch(download, /請等 0\.9\./);
+  assert.equal(live.release.sha256, '7e5cc391167e73f0a4275c6ecf8ecca29e0ea6b3b21590eacce9d5a712f91354');
 });
 
 test('whole suite passes after the documented 0.9.2 release flip (synthetic ready release in a scratch copy)', { skip: process.env.TWILIGHT_HANDOFF_SIM === '1' }, async () => {

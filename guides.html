@@ -94,7 +94,7 @@
             <div class="tw-prose">
               <p>用聲波對齊多部機同外錄（類似 PluralEyes 嘅做法），然後匯出可以再剪嘅時間線。<span data-bake="flow:timeline-sync">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span></p>
               <ol>
-                <li data-bake="release:sync-guide-sources">喺「多機同步」頁將所有機位同錄音機檔案放入同一個 project，最多 64 個來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。揀一個做參考，佢只係時間線嘅起點。</li>
+                <li data-bake="release:sync-guide-sources">喺「多機同步」頁將所有機位同錄音機檔案放入同一個 project，最多 64 個來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。揀一個做參考，佢只係時間線嘅起點。預設以資料夾做一組；檔案有機身序號，同一部機分咗喺幾個資料夾會合埋做一組；一個資料夾有兩種機會按機種拆開。想自己指定組名，要經 Local API 或 MCP，介面暫時未有。分組只用合成素材測過，未用真實機位檔案試過。</li>
                 <li>開始對齊。對得實嘅來源會標「已確認」，連長錄音嘅時鐘漂移一齊修正；背景做，離開呢頁再返嚟，進度同結果都仲喺度。</li>
                 <li>對唔到嘅來源會標「待處理」，同埋講明原因，仲會顯示引擎估計嘅候選位置（唔會自動套用）。佢哋唔會被靜靜雞丟走，亦唔會當成已同步。</li>
                 <li>同主時間線對唔到、但互相對到嘅來源（例如另一場嘅錄音）會自成一組，排喺主時間線後面；組同組之間嘅位置冇量度過。</li>
@@ -114,7 +114,7 @@
                 <li>揀次序：「保留原順序」或者「按主題重排」。</li>
                 <li data-bake="release:firstcut-guide-strict">預設意思完整優先；要嚴格對準長度可以另外開，目標 ±1 秒內，句子唔會切開，做唔到會顯示警告。逐字稿分段太粗嗰陣，會先按標點同對齊時間切開。預設節奏自然，想緊湊啲可以揀緊湊模式。</li>
                 <li>可以先睇大綱，或者直接出可以播嘅粗剪。</li>
-                <li data-bake="release:firstcut-guide-reopen">每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。</li>
+                <li data-bake="release:firstcut-guide-reopen">每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。之前存低嘅粗剪，喺粗剪頁撳「打開舊粗剪」揀返，會讀返已存結果同當時嘅設定，唔會重新計算。先睇大綱嗰個模式，確認大綱後再改，唔會彈返去大綱，要返就撳「返回大綱」。呢部分未喺螢幕上試過。</li>
                 <li>匯出 FCP7 XML（DaVinci Resolve 用）、OTIO 同 SRT，XML 同 SRT 用同一條時間線。Premiere 同 FCP 未測。</li>
               </ol>
               <h3>幾樣要知</h3>
@@ -165,7 +165,7 @@
             <div class="tw-prose">
               <ol>
                 <li>第一次用要允許咪高峰權限，同下載即時字幕模型。</li>
-                <li data-bake="release:live-guide-save">開始之後，字幕同 AI 提示嘅文字紀錄會保存喺本機，可以喺「已保存即時字幕記錄」重開。目前版本唔會另外保存原始錄音。</li>
+                <li data-bake="release:live-guide-save">開始之前，畫面會寫明會儲存啲乜。預設係原始錄音（約 115MB 一粒鐘）、字幕同問答一齊存喺本機；想淨係存文字，剔「只存文字（唔存錄音）」。字幕同 AI 提示嘅文字紀錄可以喺「已保存即時字幕記錄」重開。撳取消會連錄音一齊刪走；場次出錯就保留錄音。錄音冇自動清理，刪走紀錄唔會刪錄音檔；未用真實麥克風同打包後嘅 App 試過。</li>
                 <li>AI 提示只會以文字顯示，唔會讀出嚟。</li>
               </ol>
               <p>延遲同準確度會受收音、口音同部機影響，未做完整實地驗收。</p>
@@ -189,14 +189,14 @@
             <div class="tw-prose">
               <p>俾 Claude Code、Claude Desktop、Codex 或 Cursor 等本機 agent 直接叫 Twilight 轉錄同讀結果，唔使模擬撳 App。</p>
               <h3>0.9.0 起：一鍵連接</h3>
-              <p class="tw-muted" data-bake="release:mcp-090-note">0.9.1 已發佈：用 App 入面嘅一鍵連接就得。</p>
+              <p class="tw-muted" data-bake="release:mcp-090-note">0.9.2 已發佈：用 App 入面嘅一鍵連接就得。</p>
               <ol>
-                <li data-bake="release:mcp-step-localapi">打開 Twilight，去 設定 → Local API。唔使自己先開 Local API：下一步撳掣會自動開，唔使重開 App。</li>
+                <li data-bake="release:mcp-step-localapi">打開 Twilight，去 設定 →「Local API／Apple Shortcuts」區塊。唔使自己先開 Local API：下一步撳掣會自動開，唔使重開 App。</li>
                 <li>同一頁撳「一鍵連接 AI Agent」。App 會搵你部機已裝嘅 Claude Desktop、Claude Code、Codex 同 Cursor，先備份每個設定檔，再加入一個叫 <code>twilight</code> 嘅 MCP server。用 App 內置嘅 Python，唔使 <code>/usr/bin/python3</code>，唔使自己改設定檔。</li>
                 <li>重開對應嘅 agent。用 <code>cts_health</code> 試一次。</li>
               </ol>
               <ul>
-                <li><strong>Claude Desktop 另一個方法：</strong>喺<a class="tw-link" href="download.html#latest">下載頁</a>攞 <code data-bake="release:mcpb-name">Twilight-0.9.1.mcpb</code>，雙擊安裝。</li>
+                <li><strong>Claude Desktop 另一個方法：</strong>喺<a class="tw-link" href="download.html#latest">下載頁</a>攞 <code data-bake="release:mcpb-name">Twilight-0.9.2.mcpb</code>，雙擊安裝。</li>
                 <li><strong>唔想開 App 設定：</strong>雙擊 <code>Twilight.app/Contents/Resources/MCP/Connect-Agents.command</code>，效果一樣。</li>
                 <li><strong>搬咗 App：</strong>設定指向 App 所在位置，將 Twilight.app 搬去第二度之後要再連接一次。</li>
               </ul>
@@ -239,11 +239,11 @@
               <h3>話 App「已損壞」</h3>
               <p>唔好繼續開，亦唔好關閉系統保護。重新由官方頁面下載並核對 SHA-256；仍然一樣就喺 GitHub Issues 報告。</p>
               <h3>話「本機處理器未安裝完成」</h3>
-              <p>Build 74 係更新包，需要已裝 Build 55 或之後嘅 runtime。<span data-bake="release:fresh-mac">全新 Mac 請直接下載 0.9.1 可攜式版。</span></p>
+              <p>Build 74 係更新包，需要已裝 Build 55 或之後嘅 runtime。<span data-bake="release:fresh-mac">全新 Mac 請直接下載 0.9.2 可攜式版。</span></p>
               <h3>轉錄好慢或者卡住</h3>
               <p>關閉其他食記憶體嘅 App（特別係其他本機 AI 模型），或者喺設定揀較細嘅模型。16GB Mac 建議用細模型。</p>
               <h3>MCP 連唔到</h3>
-              <p data-bake="release:mcp-trouble">確認 Twilight 開住。見到「CTS Local API 未啟用」，就打開 Twilight → 設定 → 本機 API，開啟「容許本機自動化」，或者撳「一鍵連接 AI Agent」，會自動開。再用 cts_health 測試。搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。</p>
+              <p data-bake="release:mcp-trouble">確認 Twilight 開住。見到「CTS Local API 未啟用」，就打開 Twilight → 設定 →「Local API／Apple Shortcuts」區塊，開啟「容許本機自動化」，或者撳「一鍵連接 AI Agent」，會自動開。再用 cts_health 測試。搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。</p>
               <h3>字幕時間有偏差</h3>
               <p>喺 timeline 手動拉返頭尾；如果成段都偏，喺 GitHub Issues 附上片段長度同格式（唔使附私人素材）。</p>
               <p><a class="tw-arrow-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">去 GitHub Issues 回報 <i data-icon="ArrowUpRight"></i></a></p>

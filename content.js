@@ -270,8 +270,7 @@ export const release091 = {
 };
 
 // ---------------------------------------------------------------------------
-// 0.9.2: PREPARED, NOT LIVE. 0.9.1 (Build 76) stays the current download.
-// While release092.ready is false nothing below is shown to visitors.
+// 0.9.2 (Build 77): LIVE, the current download. 0.9.1 (Build 76) is the previous one.
 //
 // Release coordinator, "fields" step (the only edits needed):
 //  1. Set release092.build (integer) to the real Build number of the 0.9.2 ZIP.
@@ -300,20 +299,20 @@ export function release092Notes() {
 }
 
 export const release092 = {
-  ready: false,
+  ready: true,
   since091: true,
   since092: true,
   version: '0.9.2',
-  build: PLACEHOLDER,
+  build: 77,
   channel: 'Beta',
-  // 'not-bundled' until the 0.9.2 ZIP is checked (see the coordinator steps).
-  firstCutVariant: 'not-bundled',
-  date: PLACEHOLDER,
-  url: PLACEHOLDER,
-  fileName: PLACEHOLDER,
-  sizeLabel: PLACEHOLDER,
-  sha256: PLACEHOLDER,
-  shaUrl: PLACEHOLDER,
+  // 'bundled': unzip -l shows Tools/llama-server in the 0.9.2 ZIP, audit_distribution passed, load smoke ok.
+  firstCutVariant: 'bundled',
+  date: '2026-12-07',
+  url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.2-build77-beta/Twilight-0.9.2-build77-arm64.zip',
+  fileName: 'Twilight-0.9.2-build77-arm64.zip',
+  sizeLabel: '約 176MB（185,040,783 bytes，解壓後約 503MB）',
+  sha256: '7e5cc391167e73f0a4275c6ecf8ecca29e0ea6b3b21590eacce9d5a712f91354',
+  shaUrl: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.2-build77-beta/Twilight-0.9.2-build77-arm64.zip.sha256',
   entryTitle: 'Twilight 0.9.2：即時字幕保存錄音、機位分組同舊粗剪',
   entrySummary: '0.9.1 嘅更新版：即時字幕預設保存原始錄音、Timeline Sync 機位分組、AI 粗剪打開舊粗剪，同提示字眼修正。每項功能嘅狀態以功能頁為準。',
   get notes() { return release092Notes(); },
@@ -323,8 +322,8 @@ export const release092 = {
   disk: '模型唔包喺 ZIP 入面，首次下載另需約 4 至 22GB 空間，視乎你揀嘅模型',
   signing: 'ad-hoc 簽署，未經 Apple 公證；第一次開要用「仍要打開（Open Anyway）」。',
   mcp: {
-    url: PLACEHOLDER,
-    sha256: PLACEHOLDER,
+    url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.9.2-build77-beta/Twilight-0.9.2.mcpb',
+    sha256: 'e73e9cac0397531e8a951f164c22c62aaede012df30b6b28d94c1c84d1abc225',
     note: 'Claude Desktop 可以直接裝呢個擴充；其他 agent 用 App 入面「一鍵連接 AI Agent」。'
   }
 };
