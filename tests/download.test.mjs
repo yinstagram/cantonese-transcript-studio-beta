@@ -4,7 +4,6 @@ import { readFile, stat } from 'node:fs/promises';
 import { content, releaseDownload } from '../content.js';
 
 const expectedUrl = 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/CantoneseTranscriptStudio-v0.8.36-build74-internal-update-arm64.zip';
-const expectedMcpUrl = 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/cts-local-mcp-v0.8.36-build74.zip';
 
 test('verified friend beta download is active and closed state stays actionless', () => {
   const state = releaseDownload(content.beta.download);
@@ -92,10 +91,6 @@ test('markup keeps download metadata in one file and noscript honest', async () 
   assert.ok(html.includes('id="install-current"'));
   assert.ok(html.includes('id="damaged-warning"'));
   assert.ok(html.includes('id="release-updates"'));
-  assert.ok(html.includes('id="agent-mcp"'));
-  assert.ok(html.includes('id="mcp-download"'));
-  assert.ok(html.includes('id="mcp-steps"'));
-  assert.ok(html.includes('id="mcp-tools"'));
   assert.ok(html.includes('未有 OTA 自動更新'));
   assert.ok(html.includes('assets/twilight-share.png'));
   assert.ok(!html.includes('cts-share-v0.8.22'));
@@ -126,33 +121,18 @@ test('markup keeps download metadata in one file and noscript honest', async () 
   assert.ok(!/data-download-cta[^>]*href=/.test(html));
   assert.ok(app.includes('button.disabled = !downloadState.ready'));
   assert.ok(app.includes('if (state.ready && state.href)'));
-  assert.ok(app.includes("$('mcp-download').href = mcp.url"));
-  assert.ok(app.includes("$('mcp-sha').href = mcp.shaUrl"));
   assert.doesNotMatch(
     [html, app].join('\n'),
     /window\.open\(|shell\.openExternal\(|curl\s/i
   );
 });
 
-test('Build 74 MCP download and agent setup are honest and actionable', () => {
-  const mcp = content.mcp;
-  assert.equal(mcp.url, expectedMcpUrl);
-  assert.match(mcp.status, /Build 74 已驗證/);
-  assert.match(mcp.body, /cts-mcp-stdio\.py/);
-  assert.match(mcp.body, /stdio/);
-  assert.deepEqual(mcp.steps.map(step => step.title), [
-    '開啟 App Local API', '下載 MCP 包', '執行 installer', '接上 agent'
-  ]);
-  assert.match(mcp.steps[0].detail, /Local API/);
-  assert.match(mcp.steps[2].detail, /install-cts-mcp\.sh/);
-  assert.match(mcp.steps[3].detail, /Claude Code|Codex|Cursor/);
-  assert.match(mcp.boundary, /127\.0\.0\.1/);
-  assert.match(mcp.boundary, /0600/);
-  assert.match(mcp.boundary, /唔接受 URL/);
-  assert.deepEqual(mcp.tools.map(tool => tool.split(' ')[0]), [
-    'cts_health', 'cts_capabilities', 'cts_create_job',
-    'cts_get_job', 'cts_cancel_job', 'cts_export_transcript'
-  ]);
+test('the Build 74 MCP pack is not handed out any more', async () => {
+  assert.equal(content.mcp, undefined);
+  const html = await Promise.all(['download.html', 'guides.html', 'faq.html'].map(p => readFile(p, 'utf8')));
+  assert.ok(html.every(page => !page.includes('install-cts-mcp') && !page.includes('#agent-mcp')));
+  assert.match(html[1], /cts-local<\/code>）？<\/strong>佢唔再提供/);
+  await assert.rejects(stat('mcp/cts-mcp-stdio.py'));
   assert.doesNotMatch(
     [JSON.stringify(content)].join('\n'),
     /開啟任何來源|Open Anywhere|sudo\s|spctl\s|--master-disable|xattr\s+-|csrutil\s/i

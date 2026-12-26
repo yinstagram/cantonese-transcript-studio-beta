@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
 import { testQueue } from '../queue.js';
 
 test('queue keeps the Pomato smoke result honest', () => {
@@ -65,10 +64,7 @@ test('O8 automatic gate is separated from human playback acceptance', async () =
   assert.match(review.task, /斷句自然唔自然/);
   assert.match(review.output, /17 個樣本嘅人手 verdict/);
   assert.equal(review.reviewPoints.length, 17);
-  assert.equal(review.candidateSrt.path, 'assets/o8-candidate-20261002.srt');
-  const candidateSrt = await readFile(review.candidateSrt.path);
-  assert.equal(createHash('sha256').update(candidateSrt).digest('hex'), review.candidateSrt.sha256);
-  assert.equal(candidateSrt.toString('utf8').match(/^\d+$/gm).length, 1443);
+  assert.equal(review.candidateSrt, undefined, 'the words of somebody else\'s film are not handed out here');
   assert.deepEqual(review.reviewPoints.map(point => point.label), [
     '0:00', '0:21', '0:25', '0:44', '1:38', '4:40', '8:00', '10:48',
     '13:56', '17:21', '20:09', '23:02', '23:28', '26:56', '28:33',
@@ -89,7 +85,7 @@ test('queue section is navigable, rendered from one authority, and styled', asyn
   assert.ok(app.includes("from './queue.js'"));
   assert.ok(app.includes('testQueue.evidence.forEach'));
   assert.ok(app.includes('testQueue.items.forEach'));
-  assert.ok(app.includes('queue-candidate-download'));
+  assert.ok(!app.includes('.srt'));
   assert.ok(app.includes('queue-review-points'));
   assert.ok(styles.includes('.queue-section'));
   assert.ok(!html.includes('小雪'));

@@ -2,6 +2,7 @@
 <html lang="zh-HK">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5qtaUzN7yI72d4h1Q2vxpyXIe785L2PYjtmalYOhY0E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下載 · Twilight</title>
   <meta name="description" content="下載 Twilight Beta：系統要求、SHA-256、安裝同「仍要打開」步驟、更新、解除安裝同 MCP 包。">
@@ -90,7 +91,7 @@
           <h2 class="tw-h2" id="uninstall-title">解除安裝</h2>
           <ol class="tw-steps">
             <li><div><strong>App 拖去 Trash</strong><p>Applications 入面嘅 Twilight／Cantonese Transcript Studio。</p></div></li>
-            <li><div><strong>（可選）刪資料同模型</strong><p>Finder → 前往 → 前往檔案夾，輸入 <code>~/Library/Application Support/Cantonese Transcript Studio/</code>。入面有模型（可以好大）、工作紀錄同講者 project；刪之前確認唔再需要。</p></div></li>
+            <li><div><strong>（可選）刪資料同模型</strong><p>Finder → 前往 → 前往檔案夾，輸入 <code>~/Library/Application Support/Cantonese Transcript Studio/</code>。入面有模型（可以好大）、錄音副本、逐字稿同講者 project；刪之前確認唔再需要，刪完清埋垃圾桶先真係冇晒。</p></div></li>
             <li><div><strong>（可選）移除 agent 設定</strong><p>0.9.0：喺 agent 設定移除 <code>twilight</code>（一鍵連接改設定前有備份，檔名有 <code>twilight-backup</code>）。Build 74：刪 <code>~/.cts-mcp/</code>，再移除 <code>cts-local</code>。</p></div></li>
           </ol>
         </div>
@@ -171,31 +172,6 @@
 
     <noscript><div class="tw-wrap"><p class="tw-empty">下載掣同安裝示意需要 JavaScript；開啟 JavaScript 後可以下載 Beta，或者直接去 <a class="tw-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/releases">GitHub Releases</a>。</p></div></noscript>
 
-    <section id="agent-mcp" class="mcp-section tw-section" aria-labelledby="mcp-title">
-      <div class="wrap">
-        <div class="mcp-header">
-          <p class="eyebrow" id="mcp-eyebrow"></p>
-          <h2 id="mcp-title"></h2>
-          <p id="mcp-body"></p>
-          <span class="mcp-status"><i data-icon="Check"></i><span id="mcp-status"></span></span>
-        </div>
-        <div class="mcp-grid">
-          <div class="mcp-download">
-            <a class="button primary" id="mcp-download" download rel="noopener noreferrer"><i data-icon="Download"></i> <span id="mcp-download-label"></span></a>
-            <span class="mcp-note" id="mcp-note"></span>
-            <a class="text-link" id="mcp-sha" target="_blank" rel="noopener noreferrer">ZIP SHA-256 <i data-icon="ArrowUpRight"></i></a>
-            <p class="mcp-boundary" id="mcp-boundary"></p>
-          </div>
-          <ol class="mcp-steps" id="mcp-steps"></ol>
-          <div class="mcp-tools">
-            <h3>Agent 可以調用</h3>
-            <ul id="mcp-tools"></ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="wrap"><p class="tw-muted" style="margin-top:24px">各個 agent（Claude Code、Claude Desktop、Codex、Cursor）點樣接駁，睇 <a class="tw-link" href="guides.html#mcp">MCP 指南</a>。</p></div>
-    </section>
   </main>
   <!-- shell:footer -->
   <footer class="tw-footer">

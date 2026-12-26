@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "cts-local": {
-      "command": "/usr/bin/python3",
-      "args": ["/Users/YOUR_USERNAME/.cts-mcp/cts-mcp-stdio.py"]
-    }
-  }
-}

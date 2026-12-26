@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { pages, nav, navCta, footerGroups } from '../nav.js';
 import { header, footer } from '../tools/shell.mjs';
@@ -44,6 +45,30 @@ test('every page has complete, page-specific SEO and social metadata', async () 
   }
   const share = await stat('assets/twilight-share.png');
   assert.ok(share.size > 20000);
+});
+
+test('a page runs only the scripts of this site, and sends nothing anywhere', async () => {
+  const policies = new Set();
+  for (const page of pages) {
+    const html = await read(page.file);
+    const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/);
+    assert.ok(policy, `${page.file} has no policy`);
+    assert.ok(policy.index < html.indexOf('<script'), `${page.file}: the policy stands before the first script`);
+    policies.add(policy[1]);
+    const rules = new Map(policy[1].split('; ').map(rule => [rule.split(' ')[0], rule.split(' ').slice(1)]));
+    assert.deepEqual(rules.get('default-src'), ["'none'"]);
+    for (const name of ['base-uri', 'form-action']) assert.deepEqual(rules.get(name), ["'none'"]);
+    for (const [name, allowed] of rules) for (const source of allowed) assert.doesNotMatch(source, /^https?:|\*/, `${page.file} ${name} ${source}`);
+    assert.ok(!rules.get('script-src').some(source => /unsafe/.test(source)), `${page.file} script-src`);
+    // The one short script inside the page (it sets light or dark before anything is drawn) is named by what it says.
+    for (const [, attributes, code] of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (attributes.includes('application/ld+json')) continue;
+      const hash = `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
+      assert.ok(rules.get('script-src').includes(hash), `${page.file}: a script in the page the policy would stop`);
+    }
+    assert.doesNotMatch(html, /\son[a-z]+="|javascript:/i, `${page.file}: written-in handlers do not run under the policy`);
+  }
+  assert.equal(policies.size, 1, 'one policy for every page');
 });
 
 test('internal links and anchors resolve; external links are safe', async () => {
@@ -123,6 +148,12 @@ test('text colour tokens meet WCAG AA in light and dark themes', async () => {
       const r = ratio(t[fg], t[bg]);
       assert.ok(r >= 4.5, `${name}: ${fg} on ${bg} = ${r.toFixed(2)} (needs 4.5)`);
     }
+  }
+});
+
+test('every page that speaks of AI assistants says where the words go', async () => {
+  for (const file of ['privacy.html', 'faq.html', 'guides.html']) {
+    assert.match(await read(file), /讀過嘅字[^。]*會傳去佢嗰間公司/, file);
   }
 });
 

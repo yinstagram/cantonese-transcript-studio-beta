@@ -2,6 +2,7 @@
 <html lang="zh-HK">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5qtaUzN7yI72d4h1Q2vxpyXIe785L2PYjtmalYOhY0E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>使用指南 · Twilight</title>
   <meta name="description" content="Twilight 使用指南：第一次轉錄、字幕同匯出、Timeline Sync、AI First Cut、LazyCamman、調色、即時字幕、下載器、MCP 同疑難排解。">
@@ -205,16 +206,7 @@
                 <p class="tw-muted">假設 Twilight.app 放喺 <code>/Applications</code>；放第二度就改返路徑。</p>
                 <div data-render="mcp-tabs"></div>
               </details>
-              <details class="tw-details">
-                <summary>Build 74 舊版設定（cts-local MCP 包）</summary>
-                <ol>
-                  <li>App → 設定 → Local API 啟用，按提示重開 App。</li>
-                  <li>喺<a class="tw-link" href="download.html#agent-mcp">下載頁</a>攞 MCP 包，解壓後喺 Terminal 執行 <code>zsh ./install-cts-mcp.sh</code>。會裝到 <code>~/.cts-mcp/</code>。</li>
-                  <li>揀你用緊嘅 agent，跟下面設定：</li>
-                </ol>
-                <div data-render="mcp-tabs-legacy"></div>
-                <p class="tw-muted">Build 74 MCP 包需要 macOS 內置 <code>/usr/bin/python3</code>，並要將「你的用戶名」換成你自己嘅。升級 0.9.0 之後，可以喺 agent 設定移除 <code>cts-local</code>，改用一鍵連接。</p>
-              </details>
+              <p><strong>仲用緊 Build 74 嗰個 MCP 包（<code>cts-local</code>）？</strong>佢唔再提供，亦唔會再更新。更新 Twilight，撳一次「一鍵連接 AI Agent」，再喺 agent 設定移除 <code>cts-local</code>，刪走 <code>~/.cts-mcp/</code>。</p>
               <h3>可以叫嘅工具</h3>
               <ul>
                 <li><code>cts_health</code>：檢查 App 同 Local API。</li>
@@ -227,6 +219,7 @@
                 <li><code>cts_firstcut_create</code>、<code>cts_firstcut_get</code>、<code>cts_firstcut_edit</code>、<code>cts_firstcut_export</code>：AI 粗剪（實驗性）。</li>
               </ul>
               <p>Agent 叫工具嗰陣，Twilight 要開住：Local API 係由 App 提供，App 關咗或者 Local API 未開，工具會報錯，同提示點做。</p>
+              <p><strong>接之前要知：</strong>AI 助手讀過嘅字（逐字稿、字幕、檔名）會傳去佢嗰間公司；片同錄音唔會。</p>
               <p>安全邊界：只連 127.0.0.1；token 讀自本機權限 0600 嘅檔案；只接受 Desktop、Downloads、Documents、Movies、Music 入面嘅檔案；唔接受網址；唔會跳過雙模型覆核。</p>
             </div>
           </article>

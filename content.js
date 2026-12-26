@@ -104,32 +104,6 @@ export const content = {
       ['Lazy Camman', '實驗功能，講者提示未做準確度認證；未提供相機、gimbal 自動追蹤或手機背景控制。'],
       ['AI 即時提示', '實驗功能，需要另行設定本機 runtime；唔保證延遲或答案準確度。']
     ]
-  },
-
-  mcp: {
-  title: 'Build 74 MCP 包',
-  eyebrow: '舊版 · Build 74',
-  body: '畀 Build 74 用：下載 MCP 包後執行一次 installer，就會裝到 ~/.cts-mcp/cts-mcp-stdio.py 並產生 MCP client config。Agent 用 stdio 連接本機 CTS，唔需要模擬 App UI。0.9.0 起改用 App 入面嘅「一鍵連接 AI Agent」，唔使呢個包。',
-  status: 'Build 74 已驗證',
-  url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/cts-local-mcp-v0.8.36-build74.zip',
-  shaUrl: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.8.36-build74-internal-beta/cts-local-mcp-v0.8.36-build74.zip.sha256',
-  downloadLabel: '下載 MCP v1 包',
-  note: 'cts-local-mcp · Build 74 · ZIP 約 9.1KB',
-  steps: [
-    { title: '開啟 App Local API', detail: 'App → 設定 → Local API 啟用，按提示重開 App。' },
-    { title: '下載 MCP 包', detail: '解壓 cts-local-mcp-v0.8.36-build74。' },
-    { title: '執行 installer', detail: 'zsh ./install-cts-mcp.sh 安裝到 ~/.cts-mcp。' },
-    { title: '接上 agent', detail: '用 Claude Code command，或將 generated MCP config merge 入 Codex／Cursor。' }
-  ],
-  tools: [
-    'cts_health · 檢查 App 同 Local API',
-    'cts_capabilities · 查 workflow、模型狀態同限制',
-    'cts_create_job · 提交本機媒體轉錄',
-    'cts_get_job · 讀進度、模型、segments 同 exports',
-    'cts_cancel_job · 取消進行中工作',
-    'cts_export_transcript · 讀 TXT / SRT / VTT / JSON / CSV'
-  ],
-  boundary: '只連 127.0.0.1；token 讀自本機 0600 status file；v1 唔接受 URL，唔會跳過雙模型覆核。'
   }
 };
 
@@ -534,15 +508,6 @@ export const mcpClients = [
   { id: 'codex', name: 'Codex', kind: 'toml', where: '~/.codex/config.toml', snippet: `[mcp_servers.twilight]\ncommand = "${twPy}"\nargs = ["-I", "${twBridge}"]` },
   { id: 'cursor', name: 'Cursor', kind: 'json', where: '~/.cursor/mcp.json', snippet: twJson }
 ];
-
-// Build 74 MCP pack (legacy, needs macOS /usr/bin/python3 and a manual merge).
-export const mcpClientsLegacy = [
-  { id: 'legacy-claude-code', name: 'Claude Code', kind: 'command', where: 'Terminal', snippet: 'claude mcp add --scope user cts-local -- /usr/bin/python3 "$HOME/.cts-mcp/cts-mcp-stdio.py"' },
-  { id: 'legacy-claude-desktop', name: 'Claude Desktop', kind: 'json', where: '~/Library/Application Support/Claude/claude_desktop_config.json', snippet: '{\n  "mcpServers": {\n    "cts-local": {\n      "command": "/usr/bin/python3",\n      "args": ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]\n    }\n  }\n}' },
-  { id: 'legacy-codex', name: 'Codex', kind: 'toml', where: '~/.codex/config.toml', snippet: '[mcp_servers.cts-local]\ncommand = "/usr/bin/python3"\nargs = ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]' },
-  { id: 'legacy-cursor', name: 'Cursor', kind: 'json', where: '~/.cursor/mcp.json', snippet: '{\n  "mcpServers": {\n    "cts-local": {\n      "command": "/usr/bin/python3",\n      "args": ["/Users/你的用戶名/.cts-mcp/cts-mcp-stdio.py"]\n    }\n  }\n}' }
-];
-
 
 export function releaseDownload(download = content.beta.download) {
   return {

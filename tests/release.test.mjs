@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { release, release090, release091, release091Notes, release092, release092Notes, firstCutVariants, firstCutText, isNext, isNext092, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, mcpClientsLegacy, links, knownIssues, knownIssuesFor, roadmap, roadmapFor } from '../content.js';
+import { release, release090, release091, release091Notes, release092, release092Notes, firstCutVariants, firstCutText, isNext, isNext092, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, links, knownIssues, knownIssuesFor, roadmap, roadmapFor } from '../content.js';
 import { releasePanel, changelogList, mcpTabs, featureCard, badge, esc, categorySections, statusFilter, bakeText } from '../render.js';
 import { catalog, core, statusOrder, statuses, featureById, features090, applyRelease091, applyRelease092 } from '../features.js';
 
@@ -319,8 +319,8 @@ test('0.9.1 only changes visitor text once it is live (synthetic live 0.9.1)', (
   assert.doesNotMatch(roadmapFor(false).find(item => item.phase === 'LazyCamman 現場驗收').body, /兩人同時講偵測器/);
 });
 
-test('MCP: 0.9.0 uses the bundled Python and a twilight server; Build 74 snippets are kept as legacy', () => {
-  for (const [clients, server] of [[mcpClients, 'twilight'], [mcpClientsLegacy, 'cts-local']]) {
+test('MCP: 0.9.0 uses the bundled Python and a twilight server; each client has its own snippet', () => {
+  for (const [clients, server] of [[mcpClients, 'twilight']]) {
     assert.deepEqual(clients.map(c => c.name), ['Claude Code', 'Claude Desktop', 'Codex', 'Cursor']);
     for (const client of clients) {
       if (client.kind === 'json') {
@@ -337,13 +337,13 @@ test('MCP: 0.9.0 uses the bundled Python and a twilight server; Build 74 snippet
     assert.match(client.snippet, /Twilight\.app\/Contents\/Resources\/Runtime\/bin\/python3/);
     assert.match(client.snippet, /Twilight\.app\/Contents\/Resources\/MCP\/twilight_mcp\.py/);
   }
-  for (const clients of [mcpClients, mcpClientsLegacy]) {
+  for (const clients of [mcpClients]) {
     const html = mcpTabs(clients);
     assert.equal((html.match(/role="tab"/g) || []).length, 4);
     assert.equal((html.match(/role="tabpanel"/g) || []).length, 4);
     assert.equal((html.match(/ hidden>/g) || []).length, 3);
   }
-  const ids = [...mcpClients, ...mcpClientsLegacy].map(c => c.id);
+  const ids = mcpClients.map(c => c.id);
   assert.equal(new Set(ids).size, ids.length, 'tab ids must be unique on the guides page');
 });
 

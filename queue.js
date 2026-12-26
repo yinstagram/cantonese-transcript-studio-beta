@@ -58,10 +58,6 @@ export const testQueue = {
       title: 'O8 17 個播放位人手覆核',
       task: '按已選時間位逐段聽返：0:00、0:21、0:25、0:44、1:38、4:40、8:00、10:48、13:56、17:21、20:09、23:02、23:28、26:56、28:33、30:13、31:48。每段答文字啱唔啱、開始有冇遲過半秒、結尾有冇截聲、斷句自然唔自然。',
       output: '17 個樣本嘅人手 verdict、問題時間碼同修正清單；任何一個 No 就先修再重跑 gate。',
-      candidateSrt: {
-        path: 'assets/o8-candidate-20261002.srt',
-        sha256: '70e73f267a5130baba3eadef0f1f80a3e570789749940aac8273d64e60ca1a96'
-      },
       reviewPoints: [
         { label: '0:00', seconds: 0 },
         { label: '0:21', seconds: 21 },

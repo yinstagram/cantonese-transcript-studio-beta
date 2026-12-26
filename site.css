@@ -356,6 +356,7 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
 
 /* Home: legacy Lazy Camman and export blocks inside the new shell */
 .tw .lazy-section, .tw .features { scroll-margin-top: 80px; }
+.tw h2[id] { scroll-margin-top: 90px; }
 .tw .lazy-section { background: var(--tw-surface-2); border-block: 1px solid var(--tw-line); }
 .tw .lazy-section h2, .tw .lazy-section h3, .tw .export-example h3 { color: var(--tw-ink); }
 .tw .lazy-section .eyebrow, .tw .export-example .eyebrow { color: var(--tw-muted); }
@@ -412,15 +413,15 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
   --green: #52c49d; --blue: #8fb4ff; --amber: #ecc67f;
   --b-paper: #11181a; --b-panel: #172124; --b-ink: #c9d4d0; --b-muted: #a3b2ad; --b-line: #2b3a3d;
 }
-:root[data-theme="dark"] .tw :is(.beta-section, .mcp-section, .queue-section) { background: var(--tw-bg); color: var(--tw-ink); }
-:root[data-theme="dark"] .tw :is(.beta-section, .mcp-section, .queue-section) :is(h2, h3, h4, summary, strong) { color: var(--tw-ink); }
+:root[data-theme="dark"] .tw :is(.beta-section, .queue-section) { background: var(--tw-bg); color: var(--tw-ink); }
+:root[data-theme="dark"] .tw :is(.beta-section, .queue-section) :is(h2, h3, h4, summary, strong) { color: var(--tw-ink); }
 :root[data-theme="dark"] .tw :is(.release-update) { background: var(--tw-surface); box-shadow: none; border-color: var(--tw-line); }
-:root[data-theme="dark"] .tw :is(.release-update li, .download-panel, .download-specs li, .download-meta, .ota-note, .mcp-download, .mcp-steps li, .mcp-tools, .mcp-tools li, .queue-panel, .queue-updated, .queue-item, .queue-evidence-card, .queue-baseline) { background: var(--tw-surface); color: var(--tw-ink); border-color: var(--tw-line); box-shadow: none; }
-:root[data-theme="dark"] .tw :is(.mcp-tools li, .queue-baseline) { background: var(--tw-code-bg); color: var(--tw-ink) !important; }
-:root[data-theme="dark"] .tw :is(.mcp-status, .queue-status[data-status=verified], .queue-candidate-download, .queue-priority) { background: var(--st-beta-bg); color: var(--st-beta-fg); border-color: transparent; }
+:root[data-theme="dark"] .tw :is(.release-update li, .download-panel, .download-specs li, .download-meta, .ota-note, .queue-panel, .queue-updated, .queue-item, .queue-evidence-card, .queue-baseline) { background: var(--tw-surface); color: var(--tw-ink); border-color: var(--tw-line); box-shadow: none; }
+:root[data-theme="dark"] .tw :is(.queue-baseline) { background: var(--tw-code-bg); color: var(--tw-ink) !important; }
+:root[data-theme="dark"] .tw :is(.queue-status[data-status=verified], .queue-priority) { background: var(--st-beta-bg); color: var(--st-beta-fg); border-color: transparent; }
 :root[data-theme="dark"] .tw .queue-status[data-status=completed] { background: var(--st-experimental-bg); color: var(--st-experimental-fg); border-color: transparent; }
 :root[data-theme="dark"] .tw :is(.queue-status[data-status=queued], .queue-review-points a) { background: var(--st-dev-bg); color: var(--st-dev-fg); border-color: transparent; }
-:root[data-theme="dark"] .tw :is(.install-warning, .download-note, .beta-status, .mcp-note) { color: var(--st-experimental-fg); }
+:root[data-theme="dark"] .tw :is(.install-warning, .download-note, .beta-status) { color: var(--st-experimental-fg); }
 /* Light "screens": illustrations of the Mac app keep their light palette in dark mode. */
 :root[data-theme="dark"] .tw :is(.app-demo, .download-walkthrough) {
   --ink: #202624; --muted: #606a66; --line: #dce2de; --paper: #f7f8f5; --white: #fff; --green: #147c64; --blue: #3166c5; --amber: #896012;
@@ -433,15 +434,15 @@ pre.tw-code { margin: 0; padding: 14px 16px; background: var(--tw-code-bg); bord
   --green: #52c49d; --blue: #8fb4ff; --amber: #ecc67f;
   --b-paper: #11181a; --b-panel: #172124; --b-ink: #c9d4d0; --b-muted: #a3b2ad; --b-line: #2b3a3d;
 }
-  :root:not([data-theme="light"]) .tw :is(.beta-section, .mcp-section, .queue-section) { background: var(--tw-bg); color: var(--tw-ink); }
-  :root:not([data-theme="light"]) .tw :is(.beta-section, .mcp-section, .queue-section) :is(h2, h3, h4, summary, strong) { color: var(--tw-ink); }
+  :root:not([data-theme="light"]) .tw :is(.beta-section, .queue-section) { background: var(--tw-bg); color: var(--tw-ink); }
+  :root:not([data-theme="light"]) .tw :is(.beta-section, .queue-section) :is(h2, h3, h4, summary, strong) { color: var(--tw-ink); }
   :root:not([data-theme="light"]) .tw :is(.release-update) { background: var(--tw-surface); box-shadow: none; border-color: var(--tw-line); }
-  :root:not([data-theme="light"]) .tw :is(.release-update li, .download-panel, .download-specs li, .download-meta, .ota-note, .mcp-download, .mcp-steps li, .mcp-tools, .mcp-tools li, .queue-panel, .queue-updated, .queue-item, .queue-evidence-card, .queue-baseline) { background: var(--tw-surface); color: var(--tw-ink); border-color: var(--tw-line); box-shadow: none; }
-  :root:not([data-theme="light"]) .tw :is(.mcp-tools li, .queue-baseline) { background: var(--tw-code-bg); color: var(--tw-ink) !important; }
-  :root:not([data-theme="light"]) .tw :is(.mcp-status, .queue-status[data-status=verified], .queue-candidate-download, .queue-priority) { background: var(--st-beta-bg); color: var(--st-beta-fg); border-color: transparent; }
+  :root:not([data-theme="light"]) .tw :is(.release-update li, .download-panel, .download-specs li, .download-meta, .ota-note, .queue-panel, .queue-updated, .queue-item, .queue-evidence-card, .queue-baseline) { background: var(--tw-surface); color: var(--tw-ink); border-color: var(--tw-line); box-shadow: none; }
+  :root:not([data-theme="light"]) .tw :is(.queue-baseline) { background: var(--tw-code-bg); color: var(--tw-ink) !important; }
+  :root:not([data-theme="light"]) .tw :is(.queue-status[data-status=verified], .queue-priority) { background: var(--st-beta-bg); color: var(--st-beta-fg); border-color: transparent; }
   :root:not([data-theme="light"]) .tw .queue-status[data-status=completed] { background: var(--st-experimental-bg); color: var(--st-experimental-fg); border-color: transparent; }
   :root:not([data-theme="light"]) .tw :is(.queue-status[data-status=queued], .queue-review-points a) { background: var(--st-dev-bg); color: var(--st-dev-fg); border-color: transparent; }
-  :root:not([data-theme="light"]) .tw :is(.install-warning, .download-note, .beta-status, .mcp-note) { color: var(--st-experimental-fg); }
+  :root:not([data-theme="light"]) .tw :is(.install-warning, .download-note, .beta-status) { color: var(--st-experimental-fg); }
 /* Light "screens": illustrations of the Mac app keep their light palette in dark mode. */
   :root:not([data-theme="light"]) .tw :is(.app-demo, .download-walkthrough) {
   --ink: #202624; --muted: #606a66; --line: #dce2de; --paper: #f7f8f5; --white: #fff; --green: #147c64; --blue: #3166c5; --amber: #896012;

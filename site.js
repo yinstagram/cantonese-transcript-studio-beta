@@ -2,7 +2,7 @@
 // and mounting the data-driven blocks (features, release, changelog, ...).
 import { icons } from './assets/vendor/icons.js';
 import { catalog, core, featureById } from './features.js';
-import { release, changelog, roadmap, knownIssues, mcpClients, mcpClientsLegacy } from './content.js';
+import { release, changelog, roadmap, knownIssues, mcpClients } from './content.js';
 import { bakeText, badge, statusFilter, statusLegend, categorySections, notProvided, coreCards, releasePanel, changelogList, roadmapList, knownIssuesList, mcpTabs } from './render.js';
 
 const root = document.documentElement;
@@ -78,7 +78,6 @@ mount('changelog', changelogList(changelog));
 mount('roadmap', roadmapList(roadmap));
 mount('known-issues', knownIssuesList(knownIssues));
 mount('mcp-tabs', mcpTabs(mcpClients, 'MCP client（0.9.0）'));
-mount('mcp-tabs-legacy', mcpTabs(mcpClientsLegacy, 'MCP client（Build 74）'));
 // Status / release text is baked into the HTML by tools/shell.mjs; re-render
 // at runtime so a forgotten bake can never show stale text to a visitor.
 document.querySelectorAll('[data-bake]').forEach(el => {

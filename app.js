@@ -81,14 +81,6 @@ testQueue.items.forEach(item => {
   output.className = 'queue-output';
   output.textContent = `輸出：${item.output}`;
   card.append(header, task, output);
-  if (item.candidateSrt) {
-    const candidate = document.createElement('a');
-    candidate.className = 'queue-candidate-download';
-    candidate.href = item.candidateSrt.path;
-    candidate.download = 'CTS-O8-candidate-20261002.srt';
-    candidate.textContent = '下載候選 SRT';
-    card.append(candidate);
-  }
   if (item.reviewPoints) {
     const reviewPoints = document.createElement('div');
     reviewPoints.className = 'queue-review-points';
@@ -118,23 +110,6 @@ content.beta.updates.forEach(update => {
 });
 const download = content.beta.download;
 const downloadState = releaseDownload(download);
-const mcp = content.mcp;
-text('mcp-eyebrow', mcp.eyebrow); text('mcp-title', mcp.title); text('mcp-body', mcp.body);
-text('mcp-status', mcp.status); text('mcp-download-label', mcp.downloadLabel);
-text('mcp-note', mcp.note); text('mcp-boundary', mcp.boundary);
-$('mcp-download').href = mcp.url;
-$('mcp-sha').href = mcp.shaUrl;
-mcp.steps.forEach(step => {
-  const item = document.createElement('li');
-  const heading = document.createElement('strong'); heading.textContent = step.title;
-  const detail = document.createElement('p'); detail.textContent = step.detail;
-  item.append(heading, detail); $('mcp-steps').append(item);
-});
-mcp.tools.forEach(tool => {
-  const item = document.createElement('li');
-  item.textContent = tool;
-  $('mcp-tools').append(item);
-});
 document.querySelectorAll('[data-download-cta]').forEach(button => {
   button.querySelector('[data-download-label]').textContent = downloadState.label;
   button.disabled = !downloadState.ready;

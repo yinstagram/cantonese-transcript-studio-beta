@@ -195,8 +195,6 @@ test('features page renders the catalog from the single feature authority', asyn
   }
   assert.ok(site.includes("from './features.js'"));
   assert.ok(site.includes("mount('categories', categorySections(catalog, core))"));
-  const download = await readFile('download.html', 'utf8');
-  assert.ok(download.includes('id="agent-mcp"'));
 });
 
 test('every category has a concise animated demonstration', () => {

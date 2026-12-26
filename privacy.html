@@ -2,6 +2,7 @@
 <html lang="zh-HK">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5qtaUzN7yI72d4h1Q2vxpyXIe785L2PYjtmalYOhY0E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>私隱 · Twilight</title>
   <meta name="description" content="Twilight 點樣處理你嘅素材：本機處理，邊啲情況會連網。">
@@ -42,7 +43,7 @@
     <section class="tw-page-head">
       <div class="tw-wrap">
         <h1 class="tw-h1-page">私隱</h1>
-        <p class="tw-lead">Twilight 係本機 App。你嘅素材喺你部 Mac 處理，唔會上傳去我哋或者雲端 AI 服務。</p>
+        <p class="tw-lead">Twilight 係本機 App。你嘅素材喺你部 Mac 處理，唔會上傳去我哋或者雲端 AI 服務。除非你自己接咗 Claude、Codex 呢類 AI 助手，睇<a class="tw-link" href="#agents">接 AI 助手</a>。</p>
       </div>
     </section>
     <section class="tw-section">
@@ -59,14 +60,18 @@
         <ul>
           <li><strong>下載模型：</strong>第一次設定或者你揀新模型時，由模型原本發佈嘅地方（例如 Hugging Face、GitHub Releases）下載。呢啲網站會見到一般網絡請求資料（例如 IP）。</li>
           <li><strong>公開網址匯入：</strong>你主動貼網址時，App 會向嗰個平台同佢嘅 CDN 發出一般請求。唔會用你嘅瀏覽器 cookies 或者登入資料。</li>
-                  </ul>
+          <li><strong>AI 助手：</strong>你自己接咗先有，睇下面。</li>
+        </ul>
         <p>除咗以上情況，轉錄、字幕編輯、燒字幕同匯出都唔需要網絡。</p>
-        <h2>本機 API 同 MCP</h2>
-        <p>Local API 預設關閉，要你喺設定開。開咗之後只聽 127.0.0.1（即係只有你部機入面嘅程式連到），需要本機 token。MCP（Build 74 MCP 包，或者 0.9.0 嘅一鍵連接）只連呢個本機 API。</p>
+        <h2 id="agents">接 AI 助手（Local API 同 MCP）</h2>
+        <p>預設關閉，要你喺設定開。開咗之後只聽 127.0.0.1（即係只有你部機入面嘅程式連到），需要本機 token。一鍵連接 AI Agent 亦係經呢度。</p>
+        <p><strong>接咗之後，AI 助手經 Twilight 讀過嘅字（逐字稿、字幕、檔名）會傳去佢嗰間公司；片同錄音唔會。</strong>客戶唔想畀雲端 AI 睇嘅嘢，就唔好接，或者喺設定熄返 Local API。</p>
+        <h2>點樣清走</h2>
+        <p>資料全部喺你部機，刪走就冇。做法睇<a class="tw-link" href="download.html#uninstall-title">解除安裝</a>；記得清埋垃圾桶。</p>
         <h2>呢個網站</h2>
         <p>網站由 GitHub Pages 提供。我哋冇加任何分析追蹤或者廣告 script；GitHub 作為主機可能會記錄一般伺服器紀錄，詳情睇 GitHub 私隱聲明。深淺色設定只存喺你瀏覽器嘅 localStorage。</p>
         <h2>問題</h2>
-        <p>對私隱有疑問，喺 <a class="tw-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 提出。請唔好喺 Issues 貼私人素材或者 token。</p>
+        <p>對私隱有疑問，喺 <a class="tw-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 提出。Issues 係公開嘅：唔好貼私人素材或者 token，截圖同記錄入面嘅檔名、客戶名同人名都要先遮住。</p>
       </div>
     </section>
   </main>
