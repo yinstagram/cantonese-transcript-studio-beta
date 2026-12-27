@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5qtaUzN7yI72d4h1Q2vxpyXIe785L2PYjtmalYOhY0E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>喺 Mac 安裝 Twilight · 動畫教學</title>
+  <meta name="description" content="由下載 ZIP、核對檔案、拖入「應用程式」，到喺「私隱與保安」只批准 Twilight 同下載語音模型，逐步跟住動畫做。">
+  <link rel="canonical" href="https://yinstagram.github.io/cantonese-transcript-studio-beta/install.html">
+  <meta name="theme-color" content="#f6f8f6">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Twilight">
+  <meta property="og:title" content="喺 Mac 安裝 Twilight · 動畫教學">
+  <meta property="og:description" content="由下載 ZIP、核對檔案、拖入「應用程式」，到喺「私隱與保安」只批准 Twilight 同下載語音模型，逐步跟住動畫做。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/install.html">
+  <meta property="og:image" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/assets/twilight-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/assets/twilight-share.png">
+  <script>try{var t=localStorage.getItem('tw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="site.js"></script>
+  <link rel="stylesheet" href="install.css">
+  <script type="module" src="install.js"></script>
+</head>
+<body class="tw">
+  <!-- shell:header -->
+  <a class="tw-skip" href="#main">跳到內容</a>
+  <header class="tw-header">
+    <div class="tw-wrap tw-header-inner">
+      <a class="tw-brand" href="index.html"><span style="color:var(--tw-accent)"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".08"/><path d="M15 27v10M23 20v24M31 28v8M39 17v30M47 24v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></span>Twilight<small>前稱 CTS</small></a>
+      <button type="button" class="tw-icon-btn tw-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單"><i data-icon="Menu"></i></button>
+      <nav class="tw-nav" id="site-nav" aria-label="主要導覽">
+        <ul><li><a href="features.html">功能</a></li><li><a href="guides.html">指南</a></li><li><a href="roadmap.html">路線圖</a></li><li><a href="changelog.html">更新紀錄</a></li><li><a href="faq.html">FAQ</a></li></ul>
+        <a class="tw-nav-cta" href="download.html"><i data-icon="Download"></i>下載</a>
+        <button type="button" class="tw-icon-btn tw-theme" data-theme-toggle aria-label="切換深淺色（而家跟系統）" title="切換深淺色"><i data-icon="SunMoon"></i></button>
+      </nav>
+    </div>
+  </header>
+  <!-- /shell:header -->
+  <main id="main">
+    <section class="tw-wrap setup" aria-labelledby="setup-heading">
+      <div class="setup-head">
+        <div>
+          <p class="tw-kicker" data-bake="release:install-spec">Apple Silicon Mac（M1 或之後） · macOS 15.5 或以上</p>
+          <h1 id="setup-heading" class="tw-h1-page">喺 Mac 安裝 Twilight。</h1>
+        </div>
+        <div class="setup-file">
+          <i data-icon="Download"></i>
+          <div><strong data-bake="release:install-file">Twilight-0.9.2-build77-arm64.zip</strong>
+            <p><span id="download-note">未有安裝檔？</span> <a id="zip" class="tw-link" href="download.html#latest">去下載</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="setup-body">
+        <div class="demo" hidden>
+          <div class="screen" aria-hidden="true">
+            <div class="demo-tag"><i data-icon="MonitorPlay"></i>動畫示範</div>
+            <div class="scene" data-view="zip" hidden>
+              <div class="mac-window">
+                <div class="mac-top"><b></b>下載項目</div>
+                <div class="mac-row">
+                  <div class="zip-art">ZIP</div>
+                  <div><strong data-bake="release:install-file">Twilight-0.9.2-build77-arm64.zip</strong>
+                    <div class="download-meter"></div>
+                    <span>官網經 GitHub Releases 提供</span></div>
+                </div>
+              </div>
+              <div class="checksum"><i data-icon="ShieldCheck"></i>返呢頁核對 ZIP</div>
+            </div>
+            <div class="scene" data-view="move" hidden>
+              <div class="mac-window">
+                <div class="mac-top"><b></b>Finder　／　下載項目</div>
+                <div class="drag">
+                  <div class="drag-from"><div class="zip-art">ZIP</div><div class="app-art"><i data-icon="AudioLines"></i></div>Twilight</div>
+                  <div class="drag-path">←</div>
+                  <div class="drag-to"><span>常用項目</span><div><i data-icon="Download"></i>下載項目</div><div class="applications"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M2 6q0-2 2-2h6l3 3h7q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z"/></svg>應用程式</div></div>
+                  <div class="copy-app app-art"><i data-icon="AudioLines"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="scene" data-view="open" hidden>
+              <div class="launch"><div class="app-art"><i data-icon="AudioLines"></i></div>Twilight</div>
+              <div class="mac-box">
+                <div class="app-art"><i data-icon="AudioLines"></i></div>
+                <strong>無法開啟「Twilight」</strong>
+                <p>Apple 無法檢查此 App<br>是否含有惡意軟件。</p>
+                <div class="mac-options"><span>移至垃圾桶</span><b>完成</b></div>
+              </div>
+            </div>
+            <div class="scene" data-view="security" hidden>
+              <div class="apple-menu"><strong>蘋果選單</strong><span>關於這部 Mac</span><b><i data-icon="Settings"></i>系統設定…</b></div>
+              <div class="mac-window privacy">
+                <div class="settings-side">
+                  <div class="mac-top"><b></b></div>
+                  <div><i data-icon="Settings"></i>一般</div>
+                  <div><i data-icon="Sun"></i>外觀</div>
+                  <div class="chosen"><i data-icon="Lock"></i>私隱與保安</div>
+                  <div><i data-icon="Keyboard"></i>鍵盤</div>
+                </div>
+                <div class="settings-main">
+                  <strong>私隱與保安</strong>
+                  <div class="scroll-clip"><div class="scroll-demo">
+                    <p>咪高峰</p><p>相機</p><p>檔案與資料夾</p>
+                    <strong>保安</strong>
+                    <div class="exception">
+                      <div class="app-art"><i data-icon="AudioLines"></i></div><span>已阻止開啟「Twilight」</span>
+                      <b>強制開啟</b>
+                    </div>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+            <div class="scene" data-view="confirm" hidden>
+              <div class="mac-box">
+                <div class="app-art"><i data-icon="AudioLines"></i></div><strong>確定要開啟「Twilight」？</strong>
+                <p>請確認 App 名稱同來源。</p>
+                <div class="mac-options"><span>取消</span><b>開啟</b></div>
+              </div>
+            </div>
+            <div class="scene" data-view="models" hidden>
+              <div class="mac-window">
+                <div class="mac-top"><b></b>Twilight</div>
+                <div class="model-view">
+                  <div class="app-art"><i data-icon="AudioLines"></i></div><strong>下載離線語音模型</strong>
+                  <div class="model-line"><i data-icon="AudioLines"></i>廣東話轉錄模型<i data-icon="Check"></i></div>
+                  <div class="mac-options"><span>稍後</span><b>確認並下載</b></div>
+                </div>
+              </div>
+            </div>
+            <svg class="pointer" viewBox="0 0 28 36"><path d="M2 2L25 20L15.6 21.5L21.2 31.8L15.4 34.2L10.1 23.8L2 30Z" stroke="white" stroke-width="2.5" stroke-linejoin="round" fill="#151e1d"/></svg>
+          </div>
+          <div class="seek" aria-hidden="true"><div></div></div>
+          <div class="controls">
+            <button type="button" id="play"><i data-icon="Play"></i>播放</button>
+            <button type="button" id="replay" aria-label="重播呢一步" title="重播呢一步"><i data-icon="RotateCcw"></i></button>
+            <span class="step-count"></span>
+            <button type="button" id="prev" aria-label="上一步"><i data-icon="ChevronLeft"></i></button>
+            <button type="button" id="next">下一步<i data-icon="ChevronRight"></i></button>
+          </div>
+        </div>
+        <ol class="directions" aria-label="六步安裝教學">
+          <li id="zip-file">
+            <h2>喺「下載項目」搵返 ZIP</h2>
+            <p>等瀏覽器下載完，再去 Finder 嘅「下載項目」。只用官網或 GitHub Releases 嘅檔案。返嚟呢頁<a class="tw-link" href="#verify">核對 ZIP</a>，確認同發佈版本一樣先繼續。</p>
+          </li>
+          <li id="move">
+            <h2>解壓，拖入「應用程式」</h2>
+            <p>連撳兩下 ZIP，將解壓出嚟嘅 <strong>Twilight.app</strong> 拖去 Finder 左邊嘅「應用程式」（Applications）。搵唔到就喺 Finder 撳 ⇧⌘A 開呢個資料夾。</p>
+          </li>
+          <li id="open">
+            <h2>先試開一次 Twilight</h2>
+            <p>喺「應用程式」連撳兩下 Twilight。呢版未經 Apple 公證。如果只係話「無法驗證」或「無法檢查」，撳「完成」。如果話已偵測到威脅，就唔好繼續。開到就直接去<a href="#models" class="tw-link">第 6 步</a>。</p>
+          </li>
+          <li id="security">
+            <h2>去「私隱與保安」批准</h2>
+            <p>確認來源可信、<a class="tw-link" href="#verify">核對 ZIP</a> 相符，再撳左上角蘋果選單 →「系統設定」（System Settings）→「私隱與保安」（Privacy &amp; Security）。向下捲到「保安」，核對係 <strong>Twilight</strong> 先撳「強制開啟」或「仍要打開」（Open Anyway）。</p>
+          </li>
+          <li id="confirm">
+            <h2>只確認開啟 Twilight</h2>
+            <p>核對名稱係 Twilight，按 Mac 提示撳「開啟」或「強制開啟」。如果需要認證，只喺系統視窗用 Touch ID 或 Mac 登入密碼。網站唔會問你攞密碼。</p>
+          </li>
+          <li id="models">
+            <h2>下載語音模型，開始轉錄</h2>
+            <p>見到「下載離線語音模型」就連網撳「確認並下載」。新手指引可能同時出現，跟住撳「下一步」到「開始用 CTS」（Twilight 舊名）。等模型下載完，喺 App 嘅「開始」拖入一段錄音，撳「開始轉錄」。<a class="tw-link" href="guides.html#first-transcription">睇轉錄指南</a></p>
+          </li>
+        </ol>
+      </div>
+      <aside class="setup-alert">
+        <i data-icon="CircleAlert"></i>
+        <p>「無法檢查」係指 Apple 未能驗證。<strong>如果 Mac 明確話「已損壞」、「會損害電腦」或已偵測到惡意軟件，就停低。</strong>唔好批准，亦唔好關閉 Mac 嘅保護。<a class="tw-link" href="https://support.apple.com/zh-hk/102445" target="_blank" rel="noopener noreferrer">對照 Apple 嘅提示</a></p>
+      </aside>
+    </section>
+    <section class="tw-wrap setup-help" aria-label="核對檔案同常見問題">
+      <h2 class="tw-h2">卡住喺邊一步？</h2>
+      <details id="requirements"><summary>點睇部 Mac 裝唔裝到？</summary>
+        <div class="tw-stack"><p>喺左上角蘋果選單揀「關於這部 Mac」，睇「晶片」同 macOS 版本。<span data-bake="release:install-spec">Apple Silicon Mac（M1 或之後） · macOS 15.5 或以上</span>。Intel Mac 唔支援。</p></div>
+      </details>
+      <details id="verify">
+        <summary>點樣確認 ZIP 同官網發佈嘅一樣？</summary>
+        <div class="tw-stack">
+          <p>揀返下載好嘅原裝 ZIP。呢頁會用你部 Mac 計 SHA-256，同官網嘅核對碼比較，檔案唔會上載。核對碼只可以證明檔案吻合。呢個版本未經 Apple 公證。</p>
+          <div class="checker" hidden>
+            <label class="tw-btn tw-btn-ghost"><i data-icon="ShieldCheck"></i>揀 ZIP 核對<input type="file" accept=".zip" id="local-zip"></label>
+            <output id="verdict" aria-live="polite"></output>
+          </div>
+          <p>官網核對碼</p>
+          <p class="tw-hash" data-bake="release:install-digest">7e5cc391167e73f0a4275c6ecf8ecca29e0ea6b3b21590eacce9d5a712f91354</p>
+          <p>亦可以喺「終端機」執行以下指令。檔案要喺「下載項目」，檔名要一樣。結果有一個字唔同都唔好開。</p>
+          <div class="tw-copy-wrap"><pre class="tw-code"><code data-bake="release:sha-command">shasum -a 256 ~/Downloads/Twilight-0.9.2-build77-arm64.zip</code></pre><button type="button" class="tw-copy" data-copy>複製</button></div>
+          <p>如果 Safari 自動解壓，喺 Safari「設定」→「一般」暫時取消下載後開啟安全檔案，再下載 ZIP 核對。核對完可以還原。</p>
+        </div>
+      </details>
+      <details id="missing"><summary>搵唔到「強制開啟」或「仍要打開」？</summary>
+        <div class="tw-stack"><p>要先試開 Twilight，個掣先會出現，通常只留約一個鐘。再去「應用程式」開一次，然後返去「私隱與保安」搵 Twilight。公司或學校管理嘅 Mac 可能要搵管理員。</p>
+          <p><a class="tw-link" href="#security">再睇第 4 步</a>　<a class="tw-link" href="https://support.apple.com/zh-hk/guide/mac-help/mh40616/mac" target="_blank" rel="noopener noreferrer">Apple 官方教學</a></p></div>
+      </details>
+      <details id="model-help"><summary>已經撳咗「稍後」，去邊度下載模型？</summary>
+        <div class="tw-stack"><p>去 Twilight 嘅「開始」，撳「完成模型設定」，保持連網直到下載完。<span data-bake="release:install-disk">模型唔包喺 ZIP 入面，首次下載另需約 4 至 22GB 空間，視乎你揀嘅模型</span>。</p></div>
+      </details>
+    </section>
+  </main>
+  <!-- shell:footer -->
+  <footer class="tw-footer">
+    <div class="tw-wrap tw-footer-grid">
+      <div class="tw-footer-about"><a class="tw-brand" href="index.html"><span style="color:var(--tw-accent)"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".08"/><path d="M15 27v10M23 20v24M31 28v8M39 17v30M47 24v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/></svg></span>Twilight</a><p>前稱 Cantonese Transcript Studio。為廣東話創作而做，喺你部 Mac 本機處理。</p></div>
+      <div><h2>產品</h2><ul><li><a href="features.html">功能</a></li><li><a href="download.html">下載</a></li><li><a href="changelog.html">更新紀錄</a></li><li><a href="roadmap.html">路線圖同已知問題</a></li></ul></div><div><h2>支援</h2><ul><li><a href="guides.html">使用指南</a></li><li><a href="faq.html">常見問題</a></li><li><a href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">回報問題（GitHub Issues）</a></li></ul></div><div><h2>關於</h2><ul><li><a href="privacy.html">私隱</a></li><li><a href="licenses.html">模型授權同鳴謝</a></li><li><a href="https://github.com/yinstagram/cantonese-transcript-studio-beta" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></div>
+    </div>
+  </footer>
+  <!-- /shell:footer -->
+</body>
+</html>

@@ -82,7 +82,7 @@ export function releasePanel(release) {
   return `<div class="tw-panel tw-panel-accent" data-release-ready="${ready}">
   <div class="tw-stack"><p class="tw-kicker">${ready ? '最新版本' : '下一個版本'}</p><h2 class="tw-h2">${title}</h2>
   <p class="tw-muted">${ready ? '可攜式 Beta：解壓後拖入 Applications。' : '可攜式 Beta 準備緊。檔案、大小同 SHA-256 會喺發佈時公佈；之前請唔好用來歷不明嘅檔案。'}</p></div>
-  <div>${action}</div>
+  <div class="tw-stack">${action}${ready ? `<p class="tw-muted">撳下載後會自動去安裝教學。</p><a class="tw-arrow-link" href="install.html"><i data-icon="Play"></i>先睇安裝動畫</a>` : ''}</div>
   <dl class="tw-spec">
     <dt>系統</dt><dd>macOS ${esc(release.minMacOS)} 或以上</dd>
     <dt>晶片</dt><dd>${esc(release.arch)}</dd>

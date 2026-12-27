@@ -2,7 +2,8 @@
 // and mounting the data-driven blocks (features, release, changelog, ...).
 import { icons } from './assets/vendor/icons.js';
 import { catalog, core, featureById } from './features.js';
-import { release, changelog, roadmap, knownIssues, mcpClients } from './content.js';
+import { wireDownloads } from './download-flow.js';
+import { release, releaseIsLive, changelog, roadmap, knownIssues, mcpClients } from './content.js';
 import { bakeText, badge, statusFilter, statusLegend, categorySections, notProvided, coreCards, releasePanel, changelogList, roadmapList, knownIssuesList, mcpTabs } from './render.js';
 
 const root = document.documentElement;
@@ -74,6 +75,7 @@ mount('status-legend', statusLegend());
 mount('categories', categorySections(catalog, core));
 mount('not-provided', notProvided(catalog));
 mount('release', releasePanel(release));
+if (releaseIsLive(release)) wireDownloads(release);
 mount('changelog', changelogList(changelog));
 mount('roadmap', roadmapList(roadmap));
 mount('known-issues', knownIssuesList(knownIssues));

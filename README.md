@@ -4,7 +4,7 @@ Static GitHub Pages site for Twilight (formerly Cantonese Transcript Studio). No
 
 ## Pages
 
-`index.html` (home + LazyCamman interactive tutorial), `features.html`, `download.html`, `guides.html`, `roadmap.html`, `changelog.html`, `privacy.html`, `licenses.html`, `faq.html`.
+`index.html` (home + LazyCamman interactive tutorial), `features.html`, `download.html`, `install.html` (Mac installation walkthrough), `guides.html`, `roadmap.html`, `changelog.html`, `privacy.html`, `licenses.html`, `faq.html`.
 
 ## Preview and checks
 
@@ -19,18 +19,14 @@ Optional browser QA (needs Python Playwright with Chromium; not a site dependenc
 
 ## Releasing a new build (coordinator)
 
-Current state: 0.9.1 Build 76 (`release091`) is live; 0.9.0 Build 75 (`release090`) is kept as history. 0.9.2 (`release092`) is **prepared, not live**: its fields (including `build`) are `PLACEHOLDER` and `ready: false`, so the site still offers 0.9.1. Nothing about 0.9.2 (download, changelog entry, features.js wording, guides, privacy line, known issue) is shown until `release092` is complete and `ready: true`. The steps below were written for 0.9.1; for 0.9.2 do the same on `release092`, and also set `release092.build` (integer) and check `release092.firstCutVariant` (kept `'not-bundled'` until someone has run `unzip -l` on the 0.9.2 ZIP). The 0.9.2 release notes and wording come from the round-3 lane reports and stay `實驗性` / not field-tested.
+The active release is selected by `release` and `releaseIsLive` in `content.js`. For the next build, extend the release selection, keep older entries as history and check the actual archive contents before describing bundled tools. Fill in the GitHub Releases URLs, filenames, SHA-256 values, version, build, date, requirements and model details before setting `ready: true`. Run `node tools/shell.mjs` and `npm test` after any release change. The release simulation in `tests/handoff.test.mjs` also needs to cover the new version.
 
-1. `content.js` → `release091.firstCutVariant`: `'not-bundled'` (default, true while the ZIP has no `Tools/llama-server`) or `'bundled'` (only if the packager really put llama-server in the ZIP and `audit_distribution.sh` passed). This changes only the model-scoring sentences (release note, feature conditions, guide, known issue); both variants are claim-checked.
-2. `content.js` → `release091`: fill every `PLACEHOLDER` (url, fileName, sizeLabel, sha256, shaUrl = url + `.sha256`, date `YYYY-MM-DD`, `mcp.url`/`mcp.sha256` for the `.mcpb`, or `mcp: null`) and set `ready: true`. Assets must be GitHub Releases assets of this repo. The notes (`release091Notes`) were written from the round-2 lane reports; re-read them against the final build before flipping.
-3. `node tools/shell.mjs` (re-bakes every `data-bake` status/release text into the static pages), then `npm test`.
-
-Flipping `ready` makes `release091` the current release everywhere: download panel (file, size, SHA-256, `.sha256` link, `.mcpb`), changelog (0.9.1 on top, 0.9.0 stays as history), "fresh Mac" advice, SHA command, system-requirements line, MCP guide (Local API step, `.mcpb` name, troubleshooting), features.js 0.9.1 wording (`patch091`, `added091`), known issues and roadmap. `tests/handoff.test.mjs` copies the site to a temp folder, performs this flip with synthetic values and runs the whole suite there, so a broken handoff fails `npm test` before release. For 0.9.2 the same flip applies to `release092` (`patch092`/`added092` in features.js, `since092` texts in content.js); `tests/handoff.test.mjs` simulates both flips. For the next build after 0.9.2, add a `release093`-style block the same way, keep the old objects as final history, and extend `release`'s selection.
+The home button, navigation and release panel share `download-flow.js`. A normal click opens `install.html`. A single-use session record tied to the release digest starts the ZIP once, after page load. Direct links, reload and browser history must never start a download. To test, try all three entries, reload, go back, and open `install.html#security` directly on a phone. Confirm the player is visible, pause and replay it, then check both the official ZIP and a mismatched file locally. The verifier compares bytes only. It does not verify an Apple signature.
 
 ## Where to edit (single authorities)
 
 - `features.js`: every feature and its one honest `status` (the live 0.9.0 catalog; 0.9.1-only wording lives in `patch091`/`added091` and applies when 0.9.1 is live) (`beta` 已可用 Beta / `experimental` 實驗性 / `dev` 開發中 / `roadmap` 路線圖) plus the three core features. When a build ships a feature, change its status here only; `tests/catalog.test.mjs` keeps unshipped features at dev/roadmap until the shipped list is updated deliberately.
-- `content.js`: `release090` (live), `release091` (prepared; fields marked `PLACEHOLDER` must be filled and `ready: true` set by the release coordinator; tests refuse a ready release without a real https URL and 64-hex SHA-256), `release` (whichever is current), `firstCutVariants`, `changelog`, `roadmap`, `knownIssues`, `mcpClients`, `links`, and the legacy Build 74 `beta`/`mcp` blocks.
+- `content.js`: `release090`, `release091`, `release092`, `release` (whichever is current), `firstCutVariants`, `changelog`, `roadmap`, `knownIssues`, `mcpClients`, `links`, and the legacy Build 74 `beta`/`mcp` blocks.
 - `nav.js`: page titles, descriptions, header nav and footer. After editing it run `node tools/shell.mjs` to rewrite the shared header/footer in every page.
 - `render.js`: pure HTML renderers (unit tested); `site.js`: shared behaviour (icons, theme toggle, mobile menu, mounting); `app.js`: legacy interactive blocks (tutorial, export example, Build 74 install theater, evidence queue).
 - `site.css`: Twilight shell, tokens, dark mode. `styles.css`: legacy tutorial/install/queue components, loaded only on index, download and roadmap.

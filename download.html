@@ -51,7 +51,10 @@
 
     <section class="tw-section" id="latest" aria-label="最新版本">
       <div class="tw-wrap tw-release">
-        <div data-render="release"></div>
+        <div>
+          <div data-render="release"></div>
+          <noscript><p>去 <a class="tw-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/releases">GitHub Releases</a> 下載 Mac 版 ZIP，再跟住<a class="tw-link" href="install.html">安裝教學</a>做。</p></noscript>
+        </div>
         <div class="tw-stack">
           <h2 class="tw-h3">下載之後，先核對檔案</h2>
           <p class="tw-muted">喺 Terminal 計 SHA-256，同呢頁或者 GitHub Release 寫嘅數值一模一樣先好開。</p>
@@ -71,14 +74,15 @@
       <div class="tw-wrap tw-two">
         <div class="tw-stack">
           <h2 class="tw-h2" id="install-title">安裝</h2>
+          <a class="tw-arrow-link" href="install.html#security"><i data-icon="Play"></i>睇點樣喺「私隱與保安」批准 Twilight</a>
           <ol class="tw-steps">
             <li><div><strong>解壓 ZIP</strong><p>喺 Downloads 雙擊 ZIP，得到 Twilight App。</p></div></li>
-            <li><div><strong>拖入 Applications</strong><p>如果已經有舊版，先將舊版拖去 Trash，再放新版入去。</p></div></li>
-            <li><div><strong>雙擊開一次</strong><p>macOS 會話未能確認開發者，按「完成」，唔好揀「移到垃圾桶」。</p></div></li>
-            <li><div><strong>系統設定 → 私隱與保安 → 仍要打開</strong><p>拉到最底撳「仍要打開（Open Anyway）」，再確認一次。之後就可以正常開。</p></div></li>
+            <li><div><strong>拖入 Applications</strong><p>將 Twilight 拖去「應用程式」。如果有舊版，先退出同備份舊版。</p></div></li>
+            <li><div><strong>雙擊開一次</strong><p>喺「應用程式」開 Twilight。如果只係話無法驗證開發者或無法檢查惡意軟件，撳「完成」。</p></div></li>
+            <li><div><strong>系統設定 → 私隱與保安 → 仍要打開</strong><p>只喺檔案來源同核對碼都啱嘅情況下，搵返 Twilight，撳「強制開啟」或「仍要打開」（Open Anyway）。跟 Mac 提示確認，唔使改其他 App 嘅設定。</p></div></li>
           </ol>
           <a class="tw-arrow-link" href="https://support.apple.com/zh-hk/102445" target="_blank" rel="noopener noreferrer">Apple 官方「仍要打開」說明 <i data-icon="ArrowUpRight"></i></a>
-          <div class="tw-callout"><i data-icon="CircleAlert"></i><p>如果系統話 App「已損壞」或者「含惡意軟件」，唔好繼續，亦唔好關閉系統保護。喺 GitHub Issues 報告。</p></div>
+          <div class="tw-callout"><i data-icon="CircleAlert"></i><p>如果系統確認 App 已損壞或已偵測到惡意軟件，唔好繼續，亦唔好關閉系統保護。喺 GitHub Issues 報告。</p></div>
         </div>
         <div class="tw-stack">
           <h2 class="tw-h2" id="update-title">更新</h2>

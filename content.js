@@ -95,7 +95,7 @@ export const content = {
         }
       ],
       warning: '內部更新包，未經 Apple 公證；需要已有 beta runtime。',
-      damagedWarning: '如果系統提示「已損壞」或「惡意軟件」，唔好繼續開啟，喺 GitHub Issues 報告。',
+      damagedWarning: '如果系統確認 App 已損壞或已偵測到惡意軟件，唔好繼續開啟，喺 GitHub Issues 報告。',
       supportUrl: 'https://support.apple.com/zh-hk/102445'
     },
     details: [
@@ -354,6 +354,10 @@ export function releaseTexts(r = release) {
     'mcp-090-note': live
       ? `${r.version} 已發佈：用 App 入面嘅一鍵連接就得。`
       : `${r.version} 發佈之後先適用；而家用緊 Build 74 嘅話，睇下面「Build 74 舊版設定」。`,
+    'install-file': live ? r.fileName : '等待發佈',
+    'install-digest': live ? r.sha256 : '等待發佈',
+    'install-spec': `Apple Silicon Mac（M1 或之後） · macOS ${r.minMacOS} 或以上`,
+    'install-disk': r.disk,
     'sha-command': `shasum -a 256 ~/Downloads/${live ? r.fileName : '檔案名.zip'}`,
     'model-first-run': live
       ? '第一次用要下載轉錄模型，App 會按你部 Mac 嘅記憶體建議大小（需要網絡，之後轉錄喺本機做）。'
@@ -477,7 +481,7 @@ export const roadmapFor = next => [
 export const roadmap = roadmapFor(isNext);
 
 export const knownIssuesFor = (next, r = release091, next092 = false) => [
-  { title: '未經 Apple 公證', body: '第一次開要喺「系統設定 → 私隱與保安」撳「仍要打開」。如果見到「已損壞」或「惡意軟件」，唔好繼續，喺 GitHub Issues 報告。' },
+  { title: '未經 Apple 公證', body: '第一次開要喺「系統設定 → 私隱與保安」撳「仍要打開」。如果系統確認 App 已損壞或已偵測到惡意軟件，唔好繼續，喺 GitHub Issues 報告。' },
   { title: 'Build 74 唔係可攜式安裝', body: `Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；${releaseText('fresh-mac')}` },
   { title: '0.9.0 讀唔到舊開發版嘅加密講者 project', body: '0.9.0 起 App 身份改為 Twilight。舊版 Jobs、模型同設定會原位沿用，但舊開發版建立嘅加密 LazyCamman／即時講者 project，金鑰屬於舊 App，Twilight 讀唔到；仲要用就保留舊 App。' },
   { title: '移動 App 之後要重新連接 agent', body: '0.9.0 嘅 agent 設定指向 App 所在位置；將 Twilight.app 搬去第二度之後，再撳一次「一鍵連接 AI Agent」。' },
