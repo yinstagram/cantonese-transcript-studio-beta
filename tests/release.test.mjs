@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { release, release090, release091, release091Notes, release092, release092Notes, firstCutVariants, firstCutText, isNext, isNext092, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, links, knownIssues, knownIssuesFor, roadmap, roadmapFor } from '../content.js';
+import { release, release090, release091, release091Notes, release092, release092Notes, release0100, release0100Notes, firstCutVariants, firstCutText, isNext, isNext092, isNext0100, releaseIsComplete, releaseIsLive, releaseProblems, releaseText, upcomingEntry, changelog, PLACEHOLDER, mcpClients, links, knownIssues, knownIssuesFor, roadmap, roadmapFor } from '../content.js';
 import { releasePanel, changelogList, mcpTabs, featureCard, badge, esc, categorySections, statusFilter, bakeText } from '../render.js';
-import { catalog, core, statusOrder, statuses, featureById, features090, applyRelease091, applyRelease092 } from '../features.js';
+import { catalog, core, statusOrder, statuses, featureById, features090, applyRelease091, applyRelease092, applyRelease0100 } from '../features.js';
 
 const base = `${links.releases}/download/v0.9.0-build75/`;
 // Synthetic "ready" release used to exercise the live state. Values are fake.
@@ -42,9 +42,10 @@ test('0.9.0 build 75 is final and live; 0.9.1 build 76 is prepared with explicit
     assert.equal(release, release090);
   }
   // The site keys on exactly one release: the newest complete and ready one.
-  assert.equal(release, releaseIsLive(release092) ? release092 : releaseIsLive(release091) ? release091 : release090);
+  assert.equal(release, releaseIsLive(release0100) ? release0100 : releaseIsLive(release092) ? release092 : releaseIsLive(release091) ? release091 : release090);
   assert.equal(isNext, release !== release090);
-  assert.equal(isNext092, release === release092);
+  assert.equal(isNext0100, release === release0100);
+  assert.equal(isNext092, release === release092 || release === release0100);
 });
 
 test('0.9.2 is prepared with explicit placeholders and never becomes current until its fields are filled', () => {
@@ -116,7 +117,7 @@ test('release panel: closed state hides placeholders; live state shows file, has
 });
 
 test('changelog: newest first, and the 0.9.0 entry follows the release switch', () => {
-  assert.deepEqual(changelog.map(entry => entry.build), [...(releaseIsLive(release092) ? [release092.build] : []), ...(releaseIsLive(release091) ? [76] : []), 75, 74, 55, 44]);
+  assert.deepEqual(changelog.map(entry => entry.build), [...(releaseIsLive(release0100) ? [104] : []), ...(releaseIsLive(release092) ? [release092.build] : []), ...(releaseIsLive(release091) ? [76] : []), 75, 74, 55, 44]);
   assert.equal(changelog[0].upcoming, !releaseIsLive(release), 'release.ready and changelog[0].upcoming must agree');
   assert.equal(changelog.find(entry => entry.build === 75).upcoming, false, '0.9.0 is released history');
   const dated = changelog.filter(entry => !entry.upcoming);
@@ -261,6 +262,37 @@ test('0.9.2 only changes visitor text once it is live (synthetic live 0.9.2); 0.
   assert.equal(issues092.length, issues091.length + 1);
   assert.ok(issues092.some(i => /預設保存錄音/.test(i.title) && /冇自動清理/.test(i.body)));
   assert.ok(!issues091.some(i => /預設保存錄音/.test(i.title)));
+});
+
+test('0.10.0 (Build 104) is a complete release whose notes and texts say what was not tried', () => {
+  assert.equal(release0100.version, '0.10.0');
+  assert.equal(release0100.build, 104);
+  assert.equal(release0100.minMacOS, '15.5');
+  assert.match(release0100.arch, /Apple Silicon/);
+  assert.match(release0100.signing, /未經 Apple 公證/);
+  assert.match(release0100.signing, /Open Anyway/);
+  if (release0100.ready) assert.deepEqual(releaseProblems(release0100), []);
+  const notes = release0100Notes();
+  assert.deepEqual(release0100.notes, notes);
+  assert.deepEqual(releaseProblems({ ...synthetic, notes }), [], 'notes satisfy the release gate');
+  const next = applyRelease0100(applyRelease092(applyRelease091(features090, { ...release091, firstCutVariant: 'bundled' })));
+  checkNotes(notes, next, {
+    '我有歌詞／稿': 'script-align', '一鍵剪片（': 'auto-cut', '多機同步（': 'timeline-sync', '搵建議位置': 'sync-bridge',
+    '照我剪法': 'ai-first-cut', '搵精華（': 'ai-insights', '剪埋一齊': 'highlight-reel', '我嘅寫法': 'my-style',
+    'WhatsApp 語音': 'whatsapp-voice', '即時字幕（': 'live-captions', '一撳接駁 AI 助手（': 'agent-connect'
+  });
+  const all = notes.join('\n');
+  for (const limit of [/未做現場驗收/, /Premiere 同 Final Cut 未試/, /真機拍嘅冇聲片未試/, /未喺現場用真咪高峰驗收/, /更新前請先抄一份/, /唔會自己更新/]) assert.match(all, limit);
+  // Text: the 0.10.0 wording is used only while that release is live.
+  assert.equal(releaseText('live-guide-save', { ...release0100, ready: false }), releaseText('live-guide-save', release090));
+  assert.match(releaseText('live-guide-save', release0100), /一齊搬去垃圾桶/);
+  assert.match(releaseText('mcp-trouble', release0100), /容許其他 app 喺呢部 Mac 用 Twilight/);
+  assert.match(releaseText('sync-guide-note', release0100), /Premiere 同 Final Cut 未試/);
+  assert.match(releaseText('sync-guide-note', release0100), /真實多機拍攝未做完整驗收/);
+  assert.match(releaseText('mcpb-name', release0100), /^Twilight-0\.10\.0\.mcpb$/);
+  // Known issues a visitor has to see before relying on it.
+  const issues = knownIssuesFor(true, release0100, true, true).map(issue => issue.title + issue.body).join('\n');
+  for (const issue of [/未經 Apple 公證/, /第二部乾淨 Mac/, /退返 0\.9\.2/, /Premiere 同 Final Cut 未試/, /真機拍嘅冇聲片/, /真咪高峰/, /真正嘅 OBS/, /唔會自己更新/, /匯出掣會灰/]) assert.match(issues, issue);
 });
 
 test('release-dependent visitor text flips with the release (synthetic live case)', () => {

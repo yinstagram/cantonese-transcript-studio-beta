@@ -42,10 +42,12 @@ test('the six illustrated steps match the plain text fallback and cover the safe
   const steps = [...html.matchAll(/<li id="([^"]+)">\s*<h2>/g)].map(m => m[1]);
   assert.deepEqual(scenes, ['zip', 'move', 'open', 'security', 'confirm', 'models']);
   assert.deepEqual(steps, ['zip-file', ...scenes.slice(1)]);
-  for (const text of ['未經 Apple 公證', '私隱與保安', 'Open Anyway', '會損害電腦', '唔好關閉', '網站唔會問你攞密碼', '完成模型設定']) {
+  for (const text of ['未經 Apple 公證', '私隱與保安', 'Open Anyway', '會損害電腦', '唔好關閉', '網站唔會問你攞密碼', '而家下載？', '先下載聽寫所需檔案']) {
     assert.ok(html.includes(text), text);
   }
   assert.doesNotMatch(html, /type="password"|spctl|xattr|sudo/);
+  // Buttons the app no longer has.
+  assert.doesNotMatch(html, /完成模型設定|確認並下載|開始用 CTS|開始轉錄/);
   assert.match(html, /id="zip" class="tw-link" href="download.html#latest"/);
   assert.doesNotMatch(await readFile('install.js','utf8'), /\b(fetch|sendBeacon|WebSocket|XMLHttpRequest)\b/);
 });

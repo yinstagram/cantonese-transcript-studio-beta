@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5qtaUzN7yI72d4h1Q2vxpyXIe785L2PYjtmalYOhY0E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Twilight · Mac 上嘅廣東話影音工作室</title>
-  <meta name="description" content="Twilight（前稱 Cantonese Transcript Studio）：喺你部 Apple Silicon Mac 本機轉錄廣東話、編輯字幕、LazyCamman 講者提示，同 AI First Cut、Timeline Sync 等交剪功能。每項功能都標明狀態。">
+  <meta name="description" content="Twilight（前稱 Cantonese Transcript Studio）：喺你部 Apple Silicon Mac 本機將廣東話轉做字幕，亦可以多機同步、轉 Cam 同剪短。每項功能都標明狀態。">
   <link rel="canonical" href="https://yinstagram.github.io/cantonese-transcript-studio-beta/">
   <meta name="theme-color" content="#f6f8f6">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:site_name" content="Twilight">
   <meta property="og:title" content="Twilight · Mac 上嘅廣東話影音工作室">
-  <meta property="og:description" content="Twilight（前稱 Cantonese Transcript Studio）：喺你部 Apple Silicon Mac 本機轉錄廣東話、編輯字幕、LazyCamman 講者提示，同 AI First Cut、Timeline Sync 等交剪功能。每項功能都標明狀態。">
+  <meta property="og:description" content="Twilight（前稱 Cantonese Transcript Studio）：喺你部 Apple Silicon Mac 本機將廣東話轉做字幕，亦可以多機同步、轉 Cam 同剪短。每項功能都標明狀態。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/">
   <meta property="og:image" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/assets/twilight-share.png">
@@ -48,7 +48,7 @@
         <div class="tw-hero-copy">
           <p class="tw-kicker">Twilight（前稱 Cantonese Transcript Studio）</p>
           <h1 class="tw-h1" id="hero-title">廣東話影音，<br>喺你部 Mac 搞掂。</h1>
-          <p class="tw-lead">轉錄、字幕、講者提示，全部本機處理。AI First Cut（<span data-bake="status:ai-first-cut">實驗性</span>）同 Timeline Sync（<span data-bake="status:timeline-sync">實驗性</span>）嘅最新狀態，以功能頁為準：兩樣都係第一版，未用真實拍攝驗收。</p>
+          <p class="tw-lead">轉文字、執字幕、多機同步、出剪片初版，全部喺本機做。剪短（<span data-bake="status:ai-first-cut">實驗性</span>）同多機同步（<span data-bake="status:timeline-sync">實驗性</span>）嘅時間線喺 DaVinci Resolve 試過開到，未用真實拍攝驗收；最新狀態以功能頁為準。</p>
           <div class="tw-hero-actions">
             <a class="tw-btn tw-btn-primary" href="download.html"><i data-icon="Download"></i>下載 Mac 版</a>
             <a class="tw-btn tw-btn-ghost" href="#core">睇三大功能</a>
@@ -57,7 +57,7 @@
         </div>
         <div class="tw-hero-media">
           <button type="button" class="tw-shot" id="open-screenshot" aria-label="放大 Twilight 字幕編輯器真實畫面">
-            <img src="assets/cts-subtitle-editor.jpg" width="1100" height="740" alt="Twilight 字幕編輯器真實畫面：影片預覽、字幕段落、時間軸同樣式設定" fetchpriority="high">
+            <img src="assets/cts-subtitle-editor.jpg" width="1220" height="800" alt="Twilight 字幕編輯器真實畫面：影片預覽、字幕段落、時間軸同樣式設定" fetchpriority="high">
           </button>
           <p class="tw-caption">真實 App 畫面：字幕編輯器，測試片段。撳圖放大。</p>
         </div>
@@ -68,10 +68,10 @@
       <div class="tw-wrap">
         <div class="tw-core-head">
           <h2 class="tw-h2" id="core-title">三個核心功能。</h2>
-          <p class="tw-lead">LazyCamman、AI First Cut、Timeline Sync。每項都標明而家去到邊，未做好嘅唔會扮做好。</p>
+          <p class="tw-lead">自動轉 Cam、剪短、多機同步。每項都標明而家去到邊，未做好嘅唔會扮做好。</p>
         </div>
         <div class="tw-core" data-render="core"></div>
-        <p class="tw-caption">圖示：LazyCamman 用教學動畫截圖；其餘兩格係示意圖，唔係產品畫面。</p>
+        <p class="tw-caption">圖示：自動轉 Cam 用教學動畫截圖（動畫用緊舊名 LazyCamman）；其餘兩格係示意圖，唔係產品畫面。</p>
       </div>
     </section>
 
@@ -79,20 +79,20 @@
       <div class="tw-wrap tw-privacy">
         <div class="tw-stack">
           <h2 class="tw-h2" id="privacy-title">素材留喺你部 Mac。</h2>
-          <p class="tw-lead">未播出嘅訪問、客戶素材、私人錄音，都唔使上雲。轉錄同字幕喺本機模型做。</p>
+          <p class="tw-lead">未播出嘅訪問、客戶素材、私人錄音，都唔使上雲。轉文字同字幕喺本機模型做。</p>
           <a class="tw-arrow-link" href="privacy.html">睇私隱說明 <i data-icon="ArrowRight"></i></a>
         </div>
         <div class="tw-privacy-facts">
-          <div><i data-icon="Lock"></i><div><strong>本機轉錄</strong><p>錄音、影片、字幕 project 同個人詞庫都留喺你部機，唔會上傳。</p></div></div>
-          <div><i data-icon="Download"></i><div><strong>幾時會連網</strong><p>第一次下載模型，同你主動貼公開網址匯入素材。兩樣都係你自己開始。</p></div></div>
-          <div><i data-icon="Terminal"></i><div><strong>Agent 都只連本機</strong><p>MCP 只連 127.0.0.1，token 留喺本機，唔接受網址。</p></div></div>
+          <div><i data-icon="Lock"></i><div><strong>本機轉文字</strong><p>錄音、影片、字幕同個人詞庫都留喺你部機，唔會上傳。</p></div></div>
+          <div><i data-icon="Download"></i><div><strong>幾時會連網</strong><p>第一次下載模型、你自己貼連結下載，同喺即時字幕撳「去 Google 搵」。全部都係你自己開始。</p></div></div>
+          <div><i data-icon="Terminal"></i><div><strong>AI 助手要你自己接</strong><p>預設關閉，只連本機。接咗雲端 AI 助手，佢讀過嘅字會傳去佢嗰間公司。</p></div></div>
         </div>
       </div>
     </section>
 
     <section id="lazy-camman" class="lazy-section section-space" aria-labelledby="lazy-title">
       <div class="wrap">
-        <div class="lazy-heading"><div><p class="eyebrow">拍攝現場，多一個提示</p><h2 id="lazy-title">LazyCamman<span class="title-dot">.</span></h2><p class="section-intro">先認聲，再留意邊個接住講。</p></div><span class="demo-label"><i data-icon="MonitorPlay"></i><span id="simulation-label"></span></span></div>
+        <div class="lazy-heading"><div><p class="eyebrow">拍攝現場，多一個提示</p><h2 id="lazy-title">自動轉 Cam<span class="title-dot">。</span></h2><p class="section-intro">先認聲，再留意邊個接住講。教學動畫用緊舊名 LazyCamman。</p></div><span class="demo-label"><i data-icon="MonitorPlay"></i><span id="simulation-label"></span></span></div>
         <div class="story" id="story" data-scene="0" data-mode="tutorial">
           <div class="story-top"><span id="scene-counter">01 / 05</span><span id="scene-label"></span><span class="story-duration">15 秒教學</span></div>
           <div class="stage" id="stage">
@@ -112,7 +112,7 @@
           <div class="scene-nav" id="scene-nav" aria-label="教學步驟"></div>
         </div>
         <div class="try-row"><div><p class="eyebrow">輪到你試</p><h3>唔同情況，畫面點反應？</h3><p>選一個情境，睇上面嘅講者提示。</p></div><div class="scenario-buttons" role="group" aria-label="示範情境"><button data-scenario="switch" aria-pressed="false"><i data-icon="ArrowLeftRight"></i> 轉講者</button><button data-scenario="same" aria-pressed="false"><i data-icon="UserRound"></i> 同一人繼續講</button><button data-scenario="unknown" aria-pressed="false"><i data-icon="CircleHelp"></i> 未確定講者</button></div></div>
-        <p class="demo-boundary"><i data-icon="Info"></i> 講者提示狀態：<span data-bake="status:camman-switch-unknown">實驗性</span>；OBS 自動轉鏡頭狀態：<span data-bake="status:camman-obs-switch">實驗性</span>。Twilight 唔會控制相機或雲台。網頁示範唔會錄音。</p>
+        <p class="demo-boundary"><i data-icon="Info"></i> <span>講者提示狀態：<span data-bake="status:camman-switch-unknown">實驗性</span>；OBS 自動轉鏡頭狀態：<span data-bake="status:camman-obs-switch">實驗性</span>。Twilight 唔會控制相機或雲台。網頁示範唔會錄音。</span></p>
       </div>
     </section>
 
@@ -133,7 +133,7 @@
       <div class="tw-wrap tw-stack">
         <h2 class="tw-h2" id="next-title">下一步。</h2>
         <div class="tw-next">
-          <a href="guides.html#first-transcription"><strong>第一次轉錄 <i data-icon="ArrowRight"></i></strong><span>由放入檔案到匯出 SRT，五分鐘睇完。</span></a>
+          <a href="guides.html#first-transcription"><strong>第一次轉文字 <i data-icon="ArrowRight"></i></strong><span>由放入檔案到匯出 SRT，五分鐘睇完。</span></a>
           <a href="features.html"><strong>全部功能 <i data-icon="ArrowRight"></i></strong><span>每項功能嘅狀態同限制。</span></a>
           <a href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer"><strong>回報問題 <i data-icon="ArrowUpRight"></i></strong><span>喺 GitHub Issues 話我哋知。</span></a>
         </div>
@@ -142,7 +142,7 @@
 
     <dialog id="screenshot-dialog" class="tw-dialog" aria-label="Twilight 字幕編輯器真實畫面">
       <button type="button" class="tw-icon-btn" id="close-screenshot" aria-label="關閉放大畫面"><i data-icon="X"></i></button>
-      <img src="assets/cts-subtitle-editor.jpg" width="1100" height="740" alt="放大嘅 Twilight 字幕編輯器真實畫面，測試片段">
+      <img src="assets/cts-subtitle-editor.jpg" width="1220" height="800" alt="放大嘅 Twilight 字幕編輯器真實畫面，測試片段">
       <p>Twilight 實際畫面，測試片段。</p>
     </dialog>
     <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>

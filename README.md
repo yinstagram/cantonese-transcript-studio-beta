@@ -25,17 +25,21 @@ The home button, navigation and release panel share `download-flow.js`. A normal
 
 ## Where to edit (single authorities)
 
-- `features.js`: every feature and its one honest `status` (the live 0.9.0 catalog; 0.9.1-only wording lives in `patch091`/`added091` and applies when 0.9.1 is live) (`beta` 已可用 Beta / `experimental` 實驗性 / `dev` 開發中 / `roadmap` 路線圖) plus the three core features. When a build ships a feature, change its status here only; `tests/catalog.test.mjs` keeps unshipped features at dev/roadmap until the shipped list is updated deliberately.
-- `content.js`: `release090`, `release091`, `release092`, `release` (whichever is current), `firstCutVariants`, `changelog`, `roadmap`, `knownIssues`, `mcpClients`, `links`, and the legacy Build 74 `beta`/`mcp` blocks.
+- `features.js`: every feature and its one honest `status` (the 0.9.0 catalog; later wording is laid on top, release by release: `patch091`/`added091`, `patch092`/`added092`, `patch0100`/`added0100`, each only while that release is live) (`beta` 已可用 Beta / `experimental` 實驗性 / `dev` 開發中 / `roadmap` 路線圖) plus the three core features. When a build ships a feature, change its status here only; `tests/catalog.test.mjs` keeps unshipped features at dev/roadmap until the shipped list is updated deliberately.
+- `content.js`: `release090`, `release091`, `release092`, `release0100`, `release` (whichever is current), `firstCutVariants`, `changelog`, `roadmap`, `knownIssues`, `mcpClients`, `links`, and the legacy Build 74 `beta`/`mcp` blocks.
 - `nav.js`: page titles, descriptions, header nav and footer. After editing it run `node tools/shell.mjs` to rewrite the shared header/footer in every page.
 - `render.js`: pure HTML renderers (unit tested); `site.js`: shared behaviour (icons, theme toggle, mobile menu, mounting); `app.js`: legacy interactive blocks (tutorial, export example, Build 74 install theater, evidence queue).
 - `site.css`: Twilight shell, tokens, dark mode. `styles.css`: legacy tutorial/install/queue components, loaded only on index, download and roadmap.
 - `assets/twilight-share.png`: 1200x630 social card rendered from the real editor screenshot.
 - `demo-state.js` derives the deterministic 15-second public storyboard. `app.js` renders both timeline and interactive scenarios.
-- `assets/cts-subtitle-editor.jpg` is an existing real CTS test-fixture screenshot, reviewed for private content. It is not a general accuracy benchmark.
+- `assets/cts-subtitle-editor.jpg` is a real screenshot of Twilight 0.10.0 (Build 104), taken 2026-12-29 from the build in the release. The clip in it is home-made: `assets/interview-guests.webp` with a synthetic voice. It is not a general accuracy benchmark.
 - `assets/interview-guests.webp` is an original image generated with the built-in imagegen tool. Prompt: four adult East Asian interview guests on four stools, left-to-right teal-clad woman, blue-clad man, rose-clad woman, ochre-clad man with glasses; white background, restrained editorial ink illustration, no text or logos. The illustration is not footage of a real product test.
 - `assets/vendor/icons.js` contains only the Lucide icons used by this site, extracted from the installed package. License accompanies the subset.
 - Format downloads are expressly labeled illustrative examples, not actual transcription results.
+
+## Taking 0.10.0 back
+
+`git revert` the commit that put 0.10.0 on the site, run `npm test`, push. The pages name the screens of 0.10.0, so do not switch `ready` alone. The 0.9.2 (Build 77) release and its files stay on GitHub Releases. What a user has to do to go back is on `download.html#rollback`: the folder copied before updating is needed, because 0.9.2 cannot read the renamed one.
 
 ## Release boundary
 

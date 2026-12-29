@@ -43,7 +43,7 @@
     <section class="tw-page-head">
       <div class="tw-wrap">
         <h1 class="tw-h1-page">模型授權同鳴謝</h1>
-        <p class="tw-lead">Twilight 靠好多開源模型同工具先做到。模型唔會包喺 App 下載入面，第一次使用時由原本發佈嘅地方下載。呢頁唔係法律意見。</p>
+        <p class="tw-lead">Twilight 靠好多開源模型同工具先做到。模型唔會包喺 App 下載入面，第一次使用時由原本發佈嘅地方下載。每樣零件嘅牌照全文同出處，喺 App 入面嘅 <code>Contents/Resources/Licenses</code>。呢頁唔係法律意見。</p>
       </div>
     </section>
     <section class="tw-section" aria-labelledby="models-title">
@@ -53,15 +53,17 @@
           <table class="tw-table">
             <thead><tr><th scope="col">用途</th><th scope="col">模型</th><th scope="col">授權／來源</th></tr></thead>
             <tbody>
-              <tr><td>主要轉錄</td><td><code>Qwen/Qwen3-ASR-1.7B</code>、<code>Qwen/Qwen3-ASR-0.6B</code></td><td>Apache-2.0；Qwen 官方 Hugging Face。Apple MLX 版本用第三方 <code>mlx-qwen3-asr</code>（Apache-2.0），唔係 Qwen 官方實作。</td></tr>
+              <tr><td>主要轉文字（記憶體大過 16GB 嘅預設）</td><td><code>koelony/Qwen3-ASR-1.7B-Cantonese-HK</code></td><td>Apache-2.0（model card 標示）；第三方由 Qwen3-ASR-1.7B 再訓練嘅香港粵語版，唔係 Qwen 官方發佈。訓練資料嘅授權未能驗證。</td></tr>
+              <tr><td>主要轉文字（16GB 或以下預設，同通用版）</td><td><code>Qwen/Qwen3-ASR-0.6B</code>、<code>Qwen/Qwen3-ASR-1.7B</code></td><td>Apache-2.0；Qwen 官方 Hugging Face。Apple MLX 版本用第三方 <code>mlx-qwen3-asr</code>（Apache-2.0），唔係 Qwen 官方實作。</td></tr>
               <tr><td>覆核</td><td>WenetSpeech-Yue U2++ Conformer（sherpa-onnx 版）</td><td>上游 WSYue-ASR model card 標示 Apache-2.0；sherpa-onnx 官方 release。</td></tr>
               <tr><td>時間碼對齊</td><td><code>Qwen/Qwen3-ForcedAligner-0.6B</code></td><td>Apache-2.0（model metadata）；Qwen 官方。</td></tr>
-              <tr><td>時間碼參考（可選）</td><td>SenseVoice zh-en-ja-ko-yue（sherpa-onnx 版）</td><td>sherpa-onnx 官方 release。</td></tr>
+              <tr><td>時間碼參考（可選）</td><td>SenseVoice zh-en-ja-ko-yue（sherpa-onnx 版）</td><td>sherpa-onnx 官方 release；上游 WSYue-ASR model card 標示 Apache-2.0，由 <code>FunAudioLLM/SenseVoiceSmall</code>（FunASR Model Open Source License 1.1）再訓練。</td></tr>
               <tr><td>即時字幕、高準確模式</td><td>Whisper Small、Whisper Large-v3（whisper.cpp GGML）</td><td>OpenAI Whisper：MIT；whisper.cpp 維護者提供嘅轉換檔，唔係 OpenAI 官方 GGML 檔。</td></tr>
               <tr><td>講者分段（1 至 4 人）</td><td>Sortformer Core ML（FluidInference 轉換）</td><td>FluidAudio SDK：Apache-2.0；轉換檔：CC BY 4.0；NVIDIA 上游：NVIDIA Open Model License。</td></tr>
-              <tr><td>講者分段（多於 4 人）</td><td>PyAnnote segmentation 3.0（sherpa-onnx 版）</td><td>sherpa-onnx release。</td></tr>
-              <tr><td>講者聲音特徵（LazyCamman）</td><td>3D-Speaker CAM++ 中文 16k</td><td>sherpa-onnx release。</td></tr>
-              <tr><td>摘要、翻譯、概念解釋（可選）</td><td>Gemma 4 E2B／12B QAT</td><td>Apache-2.0；經你自己安裝嘅 LM Studio 使用，App 唔會分發。LM Studio 本身係專有軟件，條款由你自行接受。</td></tr>
+              <tr><td>講者分段（多於 4 人）、兩人同時講偵測</td><td>PyAnnote segmentation 3.0（sherpa-onnx 版）</td><td>MIT；sherpa-onnx release。</td></tr>
+              <tr><td>講者聲音特徵（分講者、自動轉 Cam）</td><td>3D-Speaker CAM++ 中文 16k</td><td>sherpa-onnx release。</td></tr>
+              <tr><td>搵精華、翻譯、斷句、即場問 AI（可選，自己撳先下載）</td><td>Qwen3.5 4B、Qwen3.5 9B、Qwen3.8 27B（Unsloth GGUF Q4）</td><td>Apache-2.0；Qwen 官方模型，Unsloth 轉換。按記憶體揀，用 App 內置嘅 llama-server 喺本機行。</td></tr>
+              <tr><td>人聲偵測（隨 App 附帶）</td><td>Silero VAD</td><td>MIT。</td></tr>
             </tbody>
           </table>
         </div>
@@ -78,11 +80,14 @@
               <tr><td>sherpa-onnx、ONNX Runtime</td><td>Apache-2.0、MIT</td><td>覆核、講者分段同聲音特徵</td></tr>
               <tr><td>FluidAudio</td><td>Apache-2.0</td><td>Core ML 講者分段</td></tr>
               <tr><td>whisper.cpp</td><td>MIT</td><td>即時字幕同高準確模式</td></tr>
+              <tr><td>llama.cpp</td><td>MIT</td><td>喺本機行 AI 模型</td></tr>
+              <tr><td>eSpeak NG</td><td>GPL-3.0</td><td>夾喺 sherpa-onnx 入面嘅讀字零件，Twilight 冇用到；牌照全文同原始碼位置喺 App 入面</td></tr>
+              <tr><td>rime-cantonese 詞表</td><td>CC BY 4.0</td><td>抽咗部份詞，用嚟標出「要你睇」嘅字</td></tr>
               <tr><td>OpenCC（opencc-py、opencc-data）</td><td>Apache-2.0</td><td>香港繁體字轉換</td></tr>
               <tr><td>RapidFuzz</td><td>MIT</td><td>文字相似度比對</td></tr>
-              <tr><td>yt-dlp、yt-dlp-ejs</td><td>Unlicense；Unlicense、MIT、ISC</td><td>公開網址下載</td></tr>
+              <tr><td>yt-dlp、yt-dlp-ejs</td><td>Unlicense；Unlicense、MIT、ISC</td><td>貼連結下載</td></tr>
               <tr><td>Deno</td><td>MIT</td><td>yt-dlp 需要嘅 JavaScript runtime</td></tr>
-              <tr><td>FFmpeg</td><td>視乎 build 設定（LGPL／GPL）</td><td>影音處理同燒字幕；公開版本嘅授權義務會按最終 build 設定處理</td></tr>
+              <tr><td>FFmpeg、FriBidi</td><td>LGPL</td><td>影音處理同印字幕上片；原始碼位置喺 App 入面嘅牌照夾</td></tr>
               <tr><td>Python</td><td>PSF License</td><td>本機處理程序</td></tr>
               <tr><td>Lucide（網站圖示）</td><td>ISC</td><td>呢個網站嘅圖示</td></tr>
             </tbody>

@@ -5,14 +5,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5qtaUzN7yI72d4h1Q2vxpyXIe785L2PYjtmalYOhY0E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>使用指南 · Twilight</title>
-  <meta name="description" content="Twilight 使用指南：第一次轉錄、字幕同匯出、Timeline Sync、AI First Cut、LazyCamman、調色、即時字幕、下載器、MCP 同疑難排解。">
+  <meta name="description" content="Twilight 使用指南：第一次轉文字、字幕同匯出、多機同步、一鍵剪片、自動轉 Cam、調色、即時字幕、貼連結下載、接 AI 助手同疑難排解。">
   <link rel="canonical" href="https://yinstagram.github.io/cantonese-transcript-studio-beta/guides.html">
   <meta name="theme-color" content="#f6f8f6">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:site_name" content="Twilight">
   <meta property="og:title" content="使用指南 · Twilight">
-  <meta property="og:description" content="Twilight 使用指南：第一次轉錄、字幕同匯出、Timeline Sync、AI First Cut、LazyCamman、調色、即時字幕、下載器、MCP 同疑難排解。">
+  <meta property="og:description" content="Twilight 使用指南：第一次轉文字、字幕同匯出、多機同步、一鍵剪片、自動轉 Cam、調色、即時字幕、貼連結下載、接 AI 助手同疑難排解。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/guides.html">
   <meta property="og:image" content="https://yinstagram.github.io/cantonese-transcript-studio-beta/assets/twilight-share.png">
@@ -43,36 +43,37 @@
     <section class="tw-page-head">
       <div class="tw-wrap">
         <h1 class="tw-h1-page">使用指南</h1>
-        <p class="tw-lead">由第一次轉錄，到接駁 agent。未發佈嘅功能會標明係設計流程，發佈之後以 App 為準。</p>
+        <p class="tw-lead">由第一次轉文字，到接駁 AI 助手。跟 0.10.0 嘅畫面寫；你用緊舊版嘅話，有啲名會唔同。</p>
       </div>
     </section>
     <div class="tw-section">
       <div class="tw-wrap tw-guides">
         <nav class="tw-toc" aria-label="指南目錄">
           <p>目錄</p>
-          <a href="#first-transcription">第一次轉錄</a>
+          <a href="#first-transcription">第一次轉文字</a>
           <a href="#editing-exports">字幕編輯同匯出</a>
-          <a href="#timeline-sync">Timeline Sync</a>
-          <a href="#first-cut">AI First Cut</a>
-          <a href="#lazycamman">LazyCamman</a>
+          <a href="#timeline-sync">多機同步</a>
+          <a href="#auto-cut">一鍵剪片：轉 Cam</a>
+          <a href="#first-cut">剪短</a>
+          <a href="#lazycamman">自動轉 Cam</a>
           <a href="#color">調色</a>
           <a href="#live">即時字幕</a>
-          <a href="#downloader">下載器</a>
-          <a href="#mcp">MCP／Agent</a>
+          <a href="#downloader">貼連結下載</a>
+          <a href="#mcp">接 AI 助手（MCP）</a>
           <a href="#troubleshooting">疑難排解</a>
         </nav>
         <div>
           <article class="tw-guide" id="first-transcription" aria-labelledby="g1">
-            <div class="tw-guide-head"><h2 class="tw-h2" id="g1">第一次轉錄</h2><span data-status-of="media-import"></span></div>
+            <div class="tw-guide-head"><h2 class="tw-h2" id="g1">第一次轉文字</h2><span data-status-of="media-import"></span></div>
             <div class="tw-prose">
               <ol>
-                <li>開 Twilight。<span data-bake="release:model-first-run">第一次用要下載轉錄模型，App 會按你部 Mac 嘅記憶體建議大小（需要網絡，之後轉錄喺本機做）。</span>按記憶體預設模型（16GB 或以下預設較細嘅 0.6B）嘅狀態：<span data-bake="status:model-picker">實驗性</span>。</li>
-                <li>喺「開始」拖入錄音或影片，或者撳「選擇檔案」。可以一次放幾個，佢會排隊。</li>
-                <li>預計有幾多個講者就填幾多個，唔肯定可以留空。揀咗一個檔案就撳「開始轉錄」，多個檔案就撳「開始處理」加檔案數量嗰粒掣。</li>
-                <li>等進度完成。完成唔代表一定啱，請睇低信心提示，優先覆核。</li>
-                <li>撳「匯出」揀格式：TXT、SRT、VTT、JSON 或 CSV。</li>
+                <li>開 Twilight，將錄音或者影片拖去首頁「轉文字」嗰格，放手就開始。可以一次放幾個，佢會排隊。</li>
+                <li><span data-bake="release:model-first-run">第一次放檔案入去，App 會問你「而家下載？」同寫明大細：16GB 記憶體或以下約 4GB，大過 16GB 約 9.8GB。撳「下載」先會開始；下載要網絡，之後轉文字喺本機做。</span>想換模型，去「設定」揀（<span data-bake="status:model-picker">實驗性</span>）。</li>
+                <li>等佢做完，撳「睇逐字稿」。標黃嘅字係「要你睇」，先睇嗰啲。冇標黃都唔代表一定啱。</li>
+                <li>撳「匯出」揀格式：TXT、SRT、VTT、JSON 或 CSV；亦可以印字幕上片，或者變做 Word、PDF（<span data-bake="status:document-convert">實驗性</span>）。</li>
               </ol>
-              <p>小貼士：人名、品牌名經常聽錯，可以加入「個人詞庫」，下次會用你嘅寫法。</p>
+              <p>首歌或者份稿本身有原文？撳「我有歌詞／稿」貼落去，佢會逐句對時間，唔使聽寫（<span data-bake="status:script-align">實驗性</span>）。音樂大聲或者唱得快嘅位，時間會唔準，要自己核對。</p>
+              <p>小貼士：人名、品牌名經常聽錯，可以加入「人名同專有詞」，下次會用你嘅寫法。</p>
             </div>
           </article>
 
@@ -80,84 +81,102 @@
             <div class="tw-guide-head"><h2 class="tw-h2" id="g2">字幕編輯同匯出</h2><span data-status-of="subtitle-text-time"></span></div>
             <div class="tw-prose">
               <ul>
-                <li><strong>邊聽邊改：</strong>播放到邊，字幕就跟到邊；直接喺段落改字。</li>
-                <li><strong>調時間：</strong>喺剪片式 timeline 拉頭尾，或者分割、合併段落。Undo／Redo 都得。</li>
-                <li><strong>自然斷句：</strong>文字唔變，按意思重新分段，之後再睇一次時間。</li>
-                <li><strong>講者名：</strong>SRT／VTT／TXT 預設唔加「Speaker 1」，要先自己開。</li>
-                <li><strong>樣式同燒字幕：</strong>字體、顏色、底色、位置同安全範圍；燒入 MP4 之後字幕唔可以再關。</li>
+                <li><strong>邊聽邊改：</strong>撳「編輯字幕」。播放到邊，字幕就跟到邊；直接喺段落改字。</li>
+                <li><strong>調時間：</strong>喺時間軸拉頭尾，或者分割、合併段落，撳錯可以復原。「檢查時間」會標出時間可疑嘅句。</li>
+                <li><strong>自動分段：</strong>揀「自然斷句」，文字唔變，按意思重新分段，之後再睇一次時間。</li>
+                <li><strong>講者名：</strong>SRT／VTT／TXT 預設唔加，要先開「字幕加講者名」或者「逐字稿加講者名」。</li>
+                <li><strong>樣式同印字幕上片：</strong>字體、顏色、底色、位置同「社交平台安全框」；印咗上片之後字幕唔可以再關。</li>
+                <li><strong>轉格式：</strong>字幕、文字稿或者劇本，可以喺「轉格式」頁變做 Word、PDF、TXT、SRT 或者 Excel 表（<span data-bake="status:document-convert">實驗性</span>）。</li>
+                <li><strong>我嘅寫法：</strong>加兩三份你寫過嘅稿，匯出嘅字就跟你平時嘅寫法，原話照留（<span data-bake="status:my-style">實驗性</span>）。</li>
               </ul>
               <p>自動儲存會顯示狀態；見到「未儲存」或「衝突」就唔好當已經存好。</p>
             </div>
           </article>
 
           <article class="tw-guide" id="timeline-sync" aria-labelledby="g3">
-            <div class="tw-guide-head"><h2 class="tw-h2" id="g3">Timeline Sync</h2><span data-status-of="timeline-sync"></span></div>
+            <div class="tw-guide-head"><h2 class="tw-h2" id="g3">多機同步（舊名 Timeline Sync）</h2><span data-status-of="timeline-sync"></span></div>
             <div class="tw-prose">
               <p>用聲波對齊多部機同外錄（類似 PluralEyes 嘅做法），然後匯出可以再剪嘅時間線。<span data-bake="flow:timeline-sync">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span></p>
               <ol>
-                <li data-bake="release:sync-guide-sources">喺「多機同步」頁將所有機位同錄音機檔案放入同一個 project，最多 64 個來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。揀一個做參考，佢只係時間線嘅起點。預設以資料夾做一組；檔案有機身序號，同一部機分咗喺幾個資料夾會合埋做一組；一個資料夾有兩種機會按機種拆開。想自己指定組名，要經 Local API 或 MCP，介面暫時未有。分組只用合成素材測過，未用真實機位檔案試過。</li>
-                <li>開始對齊。對得實嘅來源會標「已確認」，連長錄音嘅時鐘漂移一齊修正；背景做，離開呢頁再返嚟，進度同結果都仲喺度。</li>
-                <li>對唔到嘅來源會標「待處理」，同埋講明原因，仲會顯示引擎估計嘅候選位置（唔會自動套用）。佢哋唔會被靜靜雞丟走，亦唔會當成已同步。</li>
-                <li>同主時間線對唔到、但互相對到嘅來源（例如另一場嘅錄音）會自成一組，排喺主時間線後面；組同組之間嘅位置冇量度過。</li>
-                <li>每個待處理來源可以「排除呢個來源」、手動打秒數，或者用候選值。完整匯出前，所有待處理來源都要處理或者明確排除，唔會靜靜雞跳過。</li>
-                <li data-bake="release:sync-guide-export">匯出 FCP7 XML（DaVinci Resolve 用）同 OTIO。XML 入面有一條自動揀每段最清楚收音嘅對白軌（多聲道錄音機每個聲道都計）；音量平衡加輕度降噪嘅對白另存做 WAV，放喺 XML 旁邊，原始檔唔改。每支咪嘅獨立音軌靜音保留，匯出後可以逐段改揀邊支咪同開關降噪。</li>
+                <li data-bake="release:sync-guide-sources">開「一鍵剪片」，將每部機嘅片同外錄拖入去，最多 64 個來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。拖成個資料夾都得，App 會自己分邊條屬於邊部機；分錯可以自己改。分機用自製嘅拍攝日同模擬機身資料試過，未用齊各款真機檔案試。</li>
+                <li>揀「同步」，撳「開始」。對得實嘅片會放好位，連長錄音嘅時鐘漂移一齊修正。背景做，離開呢頁再返嚟，進度同結果都仲喺度。</li>
+                <li>對唔到聲嘅片唔會被靜靜雞丟走，亦唔會當成已同步。有機身時間碼就跟時間碼放，標黃「靠時間碼放，請核對」；時間碼靠唔住就標紅「只係大概位置」（<span data-bake="status:sync-timecode">實驗性</span>）。真機拍嘅冇聲片同慢鏡未試過。</li>
+                <li>錄音機中途停咗，或者條片同主機對唔到聲，可以撳「搵建議位置」，佢會靠其他機嘅聲同時間碼推算（<span data-bake="status:sync-bridge">實驗性</span>）。逐條試聽，你撳「確認」先會入時間線。當日有播歌或者循環音樂，請剔返嗰格，佢就唔會出建議。</li>
+                <li>同主時間線對唔到、但互相對到嘅片（例如另一場）會自成一組，排喺主時間線後面；組同組之間嘅位置冇量度過。</li>
+                <li>每條未對好嘅片可以排除、自己打秒數，或者「用建議時間」。仲有未同步嘅檔，匯出掣會灰：逐個處理，或者剔「今次略過未同步嘅來源」。</li>
+                <li data-bake="release:sync-guide-export">匯出 FCP7 XML 同 OTIO。黃色同紅色嘅片喺時間線都有記號。有一條自動揀每段最清楚收音嘅對白軌；想要平衡音量同輕度降噪，可以另外匯出處理好嘅聲音（WAV），原片唔會改。每支咪嘅獨立音軌靜音保留；想自己揀咪，喺 DaVinci 將第一條聲軌靜音，再揀下面嘅原聲，撳 D 開返；用 OTIO 開嘅，嗰條軌本身都係靜音，要撳埋個 M。</li>
               </ol>
-              <p data-bake="release:sync-guide-note">合成測試（19 個來源、±50 ppm 漂移、一小時錄音）嘅頭、中、尾誤差遠細過 1 格。真實素材試過只對到一部份來源，其餘標「待處理」，冇標準答案核對；真實多機拍攝同 Resolve 匯入都未驗收，所以亦唔當已經做到。音頻處理喺合成素材同一個真實活動（6 個來源）試過：音量平衡令被揀收音之間嘅響度差由約 18 LU 減到約 9 LU，最安靜同最嘈嗰支主咪仍然偏低；未有人聽過成品，自然度未驗證。匯出係同步渲染（約 16 分鐘時間線要 20 秒），一小時以上嘅多機未試。</p>
+              <p data-bake="release:sync-guide-note">XML 同 OTIO 用自製片喺 DaVinci Resolve 21 試過：25、29.97 同 23.976 格時間線都開到，位置同 App 一樣，冇片離線。Premiere 同 Final Cut 未試。合成測試（19 個來源、±50 ppm 漂移、一小時錄音）嘅頭、中、尾誤差遠細過 1 格；真實多機拍攝未做完整驗收，交片前請逐個機位睇返。處理好嘅聲音未有人由頭到尾聽過，出街前請自己聽一次；一小時以上嘅多機未試。</p>
+            </div>
+          </article>
+
+          <article class="tw-guide" id="auto-cut" aria-labelledby="g11">
+            <div class="tw-guide-head"><h2 class="tw-h2" id="g11">一鍵剪片：轉 Cam</h2><span data-status-of="auto-cut"></span></div>
+            <div class="tw-prose">
+              <p>幾部機影訪問或者 podcast，佢會邊個講嘢就切去邊個，出一條可以再改嘅初版。</p>
+              <ol>
+                <li>開「一鍵剪片」，每部機一格，加入影片同錄音，揀「轉 Cam」，再撳「開始」。</li>
+                <li>核對邊個坐邊部機，啱就撳「啱，開始剪」。</li>
+                <li>喺結果頁改：切鏡密度（少、正常、多）、每一刀影邊部機、「剪走一段」同「加返晒」。</li>
+                <li>想要直片就揀 9:16，畫面會追蹤人臉（<span data-bake="status:vertical-face">實驗性</span>）。有冷氣聲或者街聲可以開「降噪」（<span data-bake="status:cut-denoise">實驗性</span>），揀「勁」會連音樂都冇埋。</li>
+                <li>撳「匯出」：影片，或者時間線（XML）。</li>
+              </ol>
+              <p>時間線用測試素材喺 DaVinci Resolve 21 開到；Premiere 同 Final Cut 未試。未用真實交片項目驗收，交片前請由頭到尾睇一次。</p>
             </div>
           </article>
 
           <article class="tw-guide" id="first-cut" aria-labelledby="g4">
-            <div class="tw-guide-head"><h2 class="tw-h2" id="g4">AI First Cut</h2><span data-status-of="ai-first-cut"></span></div>
+            <div class="tw-guide-head"><h2 class="tw-h2" id="g4">剪短（舊名 AI First Cut）</h2><span data-status-of="ai-first-cut"></span></div>
             <div class="tw-prose">
-              <p>放入影音，講低目標長度，按意思揀值得留嘅內容（本機模型已載入就用模型評分，否則用離線評分），砌出一條可以喺 App 入面再改嘅粗剪。<span data-bake="flow:ai-first-cut">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span></p>
+              <p>放入影片或者錄音，講低目標片長，佢揀值得留嘅內容，砌出一條可以喺 App 入面再改嘅短版。<span data-bake="flow:ai-first-cut">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span></p>
               <ol>
-                <li>先將影片同音訊轉錄完成，然後喺「AI 粗剪」頁揀呢啲 job，再揀目標長度。</li>
-                <li>揀次序：「保留原順序」或者「按主題重排」。</li>
-                <li data-bake="release:firstcut-guide-strict">預設意思完整優先；要嚴格對準長度可以另外開，目標 ±1 秒內，句子唔會切開，做唔到會顯示警告。逐字稿分段太粗嗰陣，會先按標點同對齊時間切開。預設節奏自然，想緊湊啲可以揀緊湊模式。</li>
-                <li>可以先睇大綱，或者直接出可以播嘅粗剪。</li>
-                <li data-bake="release:firstcut-guide-reopen">每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。之前存低嘅粗剪，喺粗剪頁撳「打開舊粗剪」揀返，會讀返已存結果同當時嘅設定，唔會重新計算。先睇大綱嗰個模式，確認大綱後再改，唔會彈返去大綱，要返就撳「返回大綱」。呢部分未喺螢幕上試過。</li>
-                <li>匯出 FCP7 XML（DaVinci Resolve 用）、OTIO 同 SRT，XML 同 SRT 用同一條時間線。Premiere 同 FCP 未測。</li>
+                <li>開「一鍵剪片」，加入影片同錄音，揀「剪短」，再撳「開始」。之前轉好咗文字嘅，可以用返。</li>
+                <li data-bake="release:firstcut-guide-strict">入目標片長，再揀節奏：自然、緊湊，或者「照我剪法」（俾佢睇幾條你剪好嘅時間線，句頭句尾就留返差唔多嘅位）。預設意思完整優先，句子唔會切開，所以長度會有少少出入。</li>
+                <li>想先睇架構就開「先睇大綱」；唔開就直接出一條可以播嘅短版。撳「開始剪短」。</li>
+                <li data-bake="release:firstcut-guide-reopen">剪走嘅每一句都可以加返；想刪多幾句，用「文字剪輯」剔走，會出一個新版本，舊版本留返。之前剪過嘅喺「一鍵剪片」頁撳「打開」，會讀返已存結果，唔會重新計算。</li>
+                <li>匯出影片（MP4）、時間線（XML，連 SRT）或者 OTIO；XML 同 SRT 用同一條時間線。</li>
               </ol>
               <h3>幾樣要知</h3>
               <ul>
-                <li>「必留」同「排除」係選項。必留內容同嚴格長度有衝突時會提你，唔會靜靜雞刪走。</li>
+                <li>「必留」同「排除」係選項。必留內容同目標片長有衝突時會提你，唔會靜靜雞刪走。</li>
                 <li>唔會自動揀 B-roll。</li>
-                <li>單一全景機位：你為每個講者設定裁切；多機：你自己揀用邊部機。</li>
-                <li data-bake="release:firstcut-guide-llm">要用模型評分，喺粗剪面板剔「需要時載入 Gemma 4 E2B」，並要已經下載 Gemma 模型；呢個 ZIP 內置 llama-server，用完會關。內置版本未喺第二部 Mac 驗證；記憶體唔夠就轉用細啲嘅模型或者離線評分。模型評分只喺一段真實訪談試過，效果同離線評分相若，未證明更好。</li>
-                <li>喺真實訪談素材試過後端剪出嘅粗剪，XML 未喺 Resolve、Premiere 或 FCP 開過，介面亦未做實機點擊驗收，所以標「實驗性」。</li>
-                <li>加新素材時，預設只分析新素材，保留你改過嘅剪接、字幕同鎖定；亦可以「用新素材再剪一版」，舊版本可以重開比較。</li>
+                <li>得一部全景機：可以為每個講者設定裁切，但匯出時間線唔會自動套用，只會寫低喺備註。幾部機：你自己揀用邊部機。</li>
+                <li data-bake="release:firstcut-guide-llm">想 AI 按意思揀，喺「設定」下載 AI 模型，再開「叫 AI 幫手揀」。模型喺本機行，用完會關。冇就用簡單方法（睇字句同講者分佈，唔係按意思理解）。兩樣邊樣剪得好啲，未有證明。</li>
+                <li>時間線用測試素材喺 DaVinci Resolve 21 開到；Premiere 同 Final Cut 未試。未用真實交片項目驗收，所以標「實驗性」。</li>
+                <li>加新素材時，「只分析新素材」會保留你改過嘅剪接、字幕同鎖定；亦可以「用新素材再剪一版」，舊版本可以切返去。</li>
               </ul>
             </div>
           </article>
 
           <article class="tw-guide" id="lazycamman" aria-labelledby="g5">
-            <div class="tw-guide-head"><h2 class="tw-h2" id="g5">LazyCamman</h2><span data-status-of="camman-switch-unknown"></span><span data-status-of="camman-obs-switch"></span></div>
+            <div class="tw-guide-head"><h2 class="tw-h2" id="g5">自動轉 Cam（舊名 LazyCamman）</h2><span data-status-of="camman-switch-unknown"></span></div>
             <div class="tw-prose">
               <video src="assets/lazycamman-tutorial-short.mp4" poster="assets/lazycamman-tutorial-short-poster.jpg" width="1920" height="1080" controls preload="none" playsinline aria-label="LazyCamman 15 秒教學動畫">你嘅瀏覽器播唔到影片。</video>
-              <p class="tw-muted">15 秒教學動畫，係示意，唔係即時辨認結果。<a class="tw-link" href="index.html#lazy-camman">喺首頁試互動示範</a>。</p>
-              <h3>而家可以用：講者提示（<span data-bake="status:camman-switch-unknown">實驗性</span>）</h3>
+              <p class="tw-muted">15 秒教學動畫，用緊舊名 LazyCamman；係示意，唔係即時辨認結果。<a class="tw-link" href="index.html#lazy-camman">喺首頁試互動示範</a>。</p>
+              <h3>講者提示（<span data-bake="status:camman-switch-unknown">實驗性</span>）</h3>
               <ol>
-                <li>開 LazyCamman，建立 project，設定 2 至 15 位講者嘅名同顏色。</li>
-                <li>逐位註冊：每人對住咪自然講約 10 秒，唔好中途換人。完成一位先撳「註冊下一位講者」。</li>
-                <li>全部完成先可以撳「開始」。畫面會顯示邊個講緊同轉人提示；未有把握就顯示「未確定」。</li>
+                <li>去「直播」嘅「自動轉 Cam」，撳「新增拍攝」，設定 2 至 15 位講者嘅名同顏色。</li>
+                <li>撳「開始認聲」：每人對住咪自然講約 10 秒，唔好中途換人。完成一位先撳「認下一位」。</li>
+                <li>全部認完，撳「開始收音」。畫面會顯示邊個講緊同換人提示；未有把握就顯示「未確定」。</li>
               </ol>
-              <p>聲音特徵加密存喺本機，只用嚟比較呢個 project 入面嘅講者，唔係身份認證。邊啲人入講者庫由你逐個 project 決定。</p>
+              <p>聲音特徵加密存喺本機，只用嚟比較呢次拍攝入面嘅講者，唔係身份認證。</p>
               <h3>OBS 自動轉鏡頭（<span data-bake="status:camman-obs-switch">實驗性</span>）</h3>
               <p data-bake="flow:camman-obs-switch">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</p>
               <ul>
-                <li data-bake="release:camman-guide-overlap">按講者切換 OBS 場景；未確定講者嗰陣，切去你指定嘅全景鏡頭。多人同時講：預設靠「未確定」；選用嘅兩人同時講偵測器（實驗性）預設關閉，要喺設定打開並下載 PyAnnote 分段模型（約 7 MB），準確度有限，開咗會多啲誤切全景，從未喺現場試過。</li>
-                <li>一定有浮動停止掣同全域快捷鍵（⌃⌥⌘Esc），一撳即停；停咗唔會自己再啟動。</li>
-                <li>預設穩定模式：最短鏡頭 3 秒、連續兩次確認先轉、避免 A→B→A 來回跳、10 秒冇人講切全景；可以手動鎖定某個鏡頭。</li>
-                <li>驅動 OBS 以外嘅 App，用按鍵精靈模式：預設關閉，要輔助使用權限，亦可以另設一個全景快捷鍵。</li>
+                <li data-bake="release:camman-guide-overlap">連咗 OBS，揀每位講者用邊個畫面，再撳「啟動自動轉 Cam」。唔肯定邊個講嘢，就切去全景。「進階」入面有個選用嘅兩人同時講偵測（實驗性），預設關閉，要下載約 7 MB 嘅細工具；準確度有限，開咗會多啲誤切全景，從未喺現場試過。</li>
+                <li>一定有「立即停止」掣同全域快捷鍵（⌃⌥⌘Esc），一撳即停；停咗唔會自己再啟動。</li>
+                <li>OBS 錄緊影、直播緊、開住重播或者虛擬鏡頭，預設唔會連接同切鏡。現場真係要用，就自己剔「錄影或直播期間都容許自動轉 Cam（只限今次）」。</li>
+                <li>預設「穩定」：切咗鏡最少留 3 秒，連續兩次確認先切全景，避免 A→B→A 來回跳；可以鎖住某個鏡頭。</li>
+                <li>想控制 OBS 以外嘅切鏡軟件，揀「用快捷鍵」：預設關閉，要輔助使用權限，亦可以另設一個全景快捷鍵。</li>
               </ul>
-              <p>只用模擬 OBS 同真實訪談錄音重播測過，未連過真正嘅 OBS、相機或現場拍攝，所以第一次現場用請預先彩排。</p>
+              <p>只用模擬 OBS 同錄音重播測過，未連過真正嘅 OBS、相機或現場拍攝，所以第一次現場用請預先彩排。</p>
             </div>
           </article>
 
           <article class="tw-guide" id="color" aria-labelledby="g6">
             <div class="tw-guide-head"><h2 class="tw-h2" id="g6">調色</h2><span data-status-of="color-log709"></span></div>
             <div class="tw-prose">
-              <p><span data-bake="flow:color-log709">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span>揀相機 Log（Sony S-Log3、Canon Log 2／3、Nikon N-Log、Panasonic V-Log），一鍵轉 Rec.709 預覽；再微調白平衡、曝光同對比，可以匯出 .cube，或者將 LUT 註解加入任何 FCP7 XML（唔會自動套用，要喺剪片軟件載入）。公式用相機廠公佈嘅，同 colour-science 對過；只用合成素材試過，未試過真實相機素材，面板亦未喺螢幕上實測。呢個係基本調整，唔係完整調色軟件，最終顏色請喺你嘅剪片軟件確認。</p>
+              <p><span data-bake="flow:color-log709">實驗性：功能已經做咗，但未用真實素材完整驗收。步驟：</span>喺「調色」頁拖入一條片，揀「用咩相機拍」（Sony S-Log3、Canon Log 2／3、Nikon N-Log、Panasonic V-Log 等），即刻睇到轉 Rec.709 之後嘅樣；再微調白平衡、曝光同對比，可以匯出 .cube，或者撳「加入 XML…」將 LUT 註解加入任何 FCP7 XML。跟 XML 出嗰個 .cube 只包括相機轉換，<strong>唔包括你調嘅顏色</strong>；亦唔會自動套用，要自己喺剪片軟件載入。公式用相機廠公佈嘅，同 colour-science 對過；用自製片喺畫面試過，未試過真實相機素材。呢個係基本調整，唔係完整調色軟件，最終顏色請喺你嘅剪片軟件確認。</p>
             </div>
           </article>
 
@@ -166,59 +185,60 @@
             <div class="tw-prose">
               <ol>
                 <li>第一次用要允許咪高峰權限，同下載即時字幕模型。</li>
-                <li data-bake="release:live-guide-save">開始之前，畫面會寫明會儲存啲乜。預設係原始錄音（約 115MB 一粒鐘）、字幕同問答一齊存喺本機；想淨係存文字，剔「只存文字（唔存錄音）」。字幕同 AI 提示嘅文字紀錄可以喺「已保存即時字幕記錄」重開。撳取消會連錄音一齊刪走；場次出錯就保留錄音。錄音冇自動清理，刪走紀錄唔會刪錄音檔；未用真實麥克風同打包後嘅 App 試過。</li>
-                <li>AI 提示只會以文字顯示，唔會讀出嚟。</li>
+                <li data-bake="release:live-guide-save">撳「開始收音」就開始。預設連錄音（約 115MB 一粒鐘）、字幕同問答一齊存喺本機；想淨係存文字，開始之前剔「只存文字（唔存錄音）」。之後喺「之前嘅即時字幕」搵返、重播同匯出。刪走一次記錄，字幕、問答同錄音會一齊搬去垃圾桶。App 中途閂咗，重開會攞返段錄音轉文字。</li>
+                <li>做訪問可以開「訪問教練」，佢會提你邊條問題未答（<span data-bake="status:interview-coach">實驗性</span>）。「即場問 AI」可以打字問啱啱講過乜，答案只會以文字顯示，唔會讀出嚟，亦唔保證啱。</li>
               </ol>
-              <p>延遲同準確度會受收音、口音同部機影響，未做完整實地驗收。</p>
+              <p>延遲同準確度會受收音、口音同部機影響。未喺現場用真咪高峰驗收，重要場合請另外錄低聲音。</p>
             </div>
           </article>
 
           <article class="tw-guide" id="downloader" aria-labelledby="g8">
-            <div class="tw-guide-head"><h2 class="tw-h2" id="g8">下載器</h2><span data-status-of="public-url"></span></div>
+            <div class="tw-guide-head"><h2 class="tw-h2" id="g8">貼連結下載</h2><span data-status-of="public-url"></span></div>
             <div class="tw-prose">
               <ol>
-                <li>貼一條公開網址（YouTube 已實測；其他平台屬 best-effort）。</li>
-                <li>揀影片、音訊或字幕，加入隊列。可以一次貼幾條。</li>
-                <li>完成之後可以直接轉錄。</li>
+                <li>喺「貼連結下載」貼一條公開連結（YouTube 已實測；其他平台盡力而為）。可以一次貼幾條。</li>
+                <li>揀影片、聲音或者字幕，剔「呢啲係我自己嘅片，或者我有權用」，再撳「開始下載」。</li>
+                <li>開住「下載後自動轉文字」，落完就會直接轉。</li>
               </ol>
-              <p>需要登入、會員專屬或者地區限制嘅來源會跳過，唔會繞過，亦唔會借用瀏覽器 cookies。只處理你擁有、已獲授權或者法律容許嘅內容。Telegram 有獨立一欄，唔會同其他下載互相干擾。</p>
+              <p>需要登入、會員專屬或者地區限制嘅來源會跳過，唔會繞過，亦唔會借用瀏覽器 cookies。只處理你擁有、已獲授權或者法律容許嘅內容。Telegram 有自己一頁，唔會同其他下載互相干擾。</p>
             </div>
           </article>
 
           <article class="tw-guide" id="mcp" aria-labelledby="g9">
-            <div class="tw-guide-head"><h2 class="tw-h2" id="g9">MCP／Agent 設定</h2><span data-status-of="mcp-native"></span></div>
+            <div class="tw-guide-head"><h2 class="tw-h2" id="g9">接 AI 助手（MCP）</h2><span data-status-of="mcp-native"></span></div>
             <div class="tw-prose">
-              <p>俾 Claude Code、Claude Desktop、Codex 或 Cursor 等本機 agent 直接叫 Twilight 轉錄同讀結果，唔使模擬撳 App。</p>
-              <h3>0.9.0 起：一鍵連接</h3>
-              <p class="tw-muted" data-bake="release:mcp-090-note">0.9.2 已發佈：用 App 入面嘅一鍵連接就得。</p>
+              <p>俾 Claude Code、Claude Desktop、Codex 或 Cursor 等本機 AI 助手直接叫 Twilight 轉文字同讀結果，唔使模擬撳 App。</p>
+              <h3>一撳接駁</h3>
+              <p class="tw-muted" data-bake="release:mcp-090-note">0.10.0 可以用 App 入面嘅「一撳接駁 AI 助手」（實驗性：喺假帳戶試過寫入設定，未用真正嘅 Claude、Codex App 由頭接到尾）。</p>
               <ol>
-                <li data-bake="release:mcp-step-localapi">打開 Twilight，去 設定 →「Local API／Apple Shortcuts」區塊。唔使自己先開 Local API：下一步撳掣會自動開，唔使重開 App。</li>
-                <li>同一頁撳「一鍵連接 AI Agent」。App 會搵你部機已裝嘅 Claude Desktop、Claude Code、Codex 同 Cursor，先備份每個設定檔，再加入一個叫 <code>twilight</code> 嘅 MCP server。用 App 內置嘅 Python，唔使 <code>/usr/bin/python3</code>，唔使自己改設定檔。</li>
-                <li>重開對應嘅 agent。用 <code>cts_health</code> 試一次。</li>
+                <li data-bake="release:mcp-step-localapi">打開 Twilight，去「設定」→「進階」→「接其他 app」。</li>
+                <li>撳「一撳接駁 AI 助手」。App 會搵你部機已裝嘅 Claude Desktop、Claude Code、Codex 同 Cursor，先備份每個設定檔，再加入一個叫 <code>twilight</code> 嘅 MCP server，並且一齊開「容許其他 app 喺呢部 Mac 用 Twilight」。唔使自己改設定檔。</li>
+                <li>重開對應嘅 AI 助手。用 <code>cts_health</code> 試一次。</li>
               </ol>
               <ul>
-                <li><strong>Claude Desktop 另一個方法：</strong>喺<a class="tw-link" href="download.html#latest">下載頁</a>攞 <code data-bake="release:mcpb-name">Twilight-0.9.2.mcpb</code>，雙擊安裝。</li>
-                <li><strong>唔想開 App 設定：</strong>雙擊 <code>Twilight.app/Contents/Resources/MCP/Connect-Agents.command</code>，效果一樣。</li>
-                <li><strong>搬咗 App：</strong>設定指向 App 所在位置，將 Twilight.app 搬去第二度之後要再連接一次。</li>
+                <li><strong>Claude Desktop 另一個方法：</strong>喺<a class="tw-link" href="download.html#latest">下載頁</a>攞 <code data-bake="release:mcpb-name">Twilight-0.10.0.mcpb</code>，雙擊安裝。</li>
+                <li><strong>唔想喺 App 入面撳：</strong>雙擊 <code>Twilight.app/Contents/Resources/MCP/Connect-Agents.command</code>，一樣會幫你寫好設定；不過「容許其他 app 喺呢部 Mac 用 Twilight」要自己喺「接其他 app」嗰頁開。</li>
+                <li><strong>搬咗 App：</strong>設定指向 App 所在位置，將 Twilight.app 搬去第二度之後要再接駁一次。</li>
+                <li><strong>想佢讀你嘅舊稿：</strong>AI 助手淨係讀到佢自己叫 Twilight 轉嘅字。其他稿要開嗰份稿，剔「俾接咗嘅 AI 助手讀呢份字幕，同用嚟剪短」；由 0.9.2 帶過嚟嘅稿都要逐份剔。</li>
               </ul>
               <details class="tw-details">
-                <summary>手動設定（一鍵連接寫唔到設定檔先用）</summary>
+                <summary>手動設定（一撳接駁寫唔到設定檔先用）</summary>
                 <p class="tw-muted">假設 Twilight.app 放喺 <code>/Applications</code>；放第二度就改返路徑。</p>
                 <div data-render="mcp-tabs"></div>
               </details>
-              <p><strong>仲用緊 Build 74 嗰個 MCP 包（<code>cts-local</code>）？</strong>佢唔再提供，亦唔會再更新。更新 Twilight，撳一次「一鍵連接 AI Agent」，再喺 agent 設定移除 <code>cts-local</code>，刪走 <code>~/.cts-mcp/</code>。</p>
+              <p><strong>仲用緊 Build 74 嗰個 MCP 包（<code>cts-local</code>）？</strong>佢唔再提供，亦唔會再更新。更新 Twilight，撳一次「一撳接駁 AI 助手」，再喺 AI 助手嘅設定移除 <code>cts-local</code>，刪走 <code>~/.cts-mcp/</code>。</p>
               <h3>可以叫嘅工具</h3>
               <ul>
-                <li><code>cts_health</code>：檢查 App 同 Local API。</li>
+                <li><code>cts_health</code>：檢查 App 開咗未、接唔接到。</li>
                 <li><code>cts_capabilities</code>：查可用 workflow、模型狀態同限制。</li>
-                <li><code>cts_create_job</code>：提交本機媒體轉錄（只收 absolute path）。</li>
+                <li><code>cts_create_job</code>：提交本機影音檔轉文字（只收 absolute path）；<code>cts_start_job</code>：開始一份你叫佢等住嘅工作。</li>
                 <li><code>cts_get_job</code>／<code>cts_cancel_job</code>：睇進度或者取消。</li>
                 <li><code>cts_export_transcript</code>：讀 TXT／SRT／VTT／JSON／CSV。</li>
                 <li><code>cts_color_cameras</code>、<code>cts_color_generate_lut</code>、<code>cts_color_grade</code>、<code>cts_color_still</code>：調色（實驗性）。</li>
-                <li><code>cts_sync_session</code>、<code>cts_get_sync</code>、<code>cts_export_sync</code>：Timeline Sync（實驗性）。</li>
-                <li><code>cts_firstcut_create</code>、<code>cts_firstcut_get</code>、<code>cts_firstcut_edit</code>、<code>cts_firstcut_export</code>：AI 粗剪（實驗性）。</li>
+                <li><code>cts_sync_session</code>、<code>cts_get_sync</code>、<code>cts_export_sync</code>：多機同步（實驗性）。</li>
+                <li><code>cts_firstcut_create</code>、<code>cts_firstcut_list</code>、<code>cts_firstcut_get</code>、<code>cts_firstcut_edit</code>、<code>cts_firstcut_export</code>：剪短（實驗性）。</li>
               </ul>
-              <p>Agent 叫工具嗰陣，Twilight 要開住：Local API 係由 App 提供，App 關咗或者 Local API 未開，工具會報錯，同提示點做。</p>
+              <p>AI 助手叫工具嗰陣，Twilight 要開住。App 關咗，或者未開「容許其他 app 喺呢部 Mac 用 Twilight」，工具會報錯，同提示點做。</p>
               <p><strong>接之前要知：</strong>雲端 AI 助手讀過嘅字（逐字稿、字幕、檔名）會傳去佢嗰間公司；片同錄音唔會。</p>
               <p>安全邊界：只連 127.0.0.1；token 讀自本機權限 0600 嘅檔案；只接受 Desktop、Downloads、Documents、Movies、Music 入面嘅檔案；唔接受網址；唔會跳過雙模型覆核。</p>
             </div>
@@ -232,13 +252,15 @@
               <h3>話 App「已損壞」</h3>
               <p>唔好繼續開，亦唔好關閉系統保護。重新由官方頁面下載並核對 SHA-256；仍然一樣就喺 GitHub Issues 報告。</p>
               <h3>話「本機處理器未安裝完成」</h3>
-              <p>Build 74 係更新包，需要已裝 Build 55 或之後嘅 runtime。<span data-bake="release:fresh-mac">全新 Mac 請直接下載 0.9.2 可攜式版。</span></p>
-              <h3>轉錄好慢或者卡住</h3>
+              <p>Build 74 係更新包，需要已裝 Build 55 或之後嘅 runtime。<span data-bake="release:fresh-mac">全新 Mac 請直接下載 0.10.0 可攜式版。</span></p>
+              <h3>轉文字好慢或者卡住</h3>
               <p>關閉其他食記憶體嘅 App（特別係其他本機 AI 模型），或者喺設定揀較細嘅模型。16GB Mac 建議用細模型。</p>
-              <h3>MCP 連唔到</h3>
-              <p data-bake="release:mcp-trouble">確認 Twilight 開住。見到「CTS Local API 未啟用」，就打開 Twilight → 設定 →「Local API／Apple Shortcuts」區塊，開啟「容許本機自動化」，或者撳「一鍵連接 AI Agent」，會自動開。再用 cts_health 測試。搬過 App 位置，就再撳一次「一鍵連接 AI Agent」。</p>
+              <h3>AI 助手連唔到</h3>
+              <p data-bake="release:mcp-trouble">確認 Twilight 開住。AI 助手話連唔到，就去「設定」→「進階」→「接其他 app」，開啟「容許其他 app 喺呢部 Mac 用 Twilight」，或者撳「一撳接駁 AI 助手」，會自動開。再用 cts_health 測試。搬過 App 位置，就再撳一次「一撳接駁 AI 助手」。</p>
+              <h3>更新咗，想退返 0.9.2</h3>
+              <p>睇<a class="tw-link" href="download.html#rollback">下載頁「想退返 0.9.2」</a>。唔好自己將「Twilight」資料夾改返舊名，0.9.2 會讀唔到入面嘅稿。</p>
               <h3>字幕時間有偏差</h3>
-              <p>喺 timeline 手動拉返頭尾；如果成段都偏，喺 GitHub Issues 附上片段長度同格式（唔使附私人素材）。</p>
+              <p>喺字幕編輯嘅時間軸手動拉返頭尾；如果成段都偏，喺 GitHub Issues 附上片段長度同格式（唔使附私人素材）。</p>
               <p><a class="tw-arrow-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues" target="_blank" rel="noopener noreferrer">去 GitHub Issues 回報 <i data-icon="ArrowUpRight"></i></a></p>
             </div>
           </article>

@@ -48,18 +48,20 @@
     </section>
     <section class="tw-section">
       <div class="tw-wrap tw-faq">
-        <details><summary>Twilight 同 Cantonese Transcript Studio 有咩關係？</summary><div><p>係同一個 App，改咗名。0.9.0 起，舊版嘅 Jobs、已下載模型同設定會原位沿用，唔會搬或者刪。有一個例外：舊開發版建立嘅加密 LazyCamman／即時講者 project，金鑰屬於舊 App 身份，Twilight 讀唔到；仲要用就保留舊 App。</p></div></details>
-        <details><summary>我部 Mac 用唔用到？</summary><div><p>需要 Apple Silicon（M1 或之後）。0.9.0 可攜式版目標係 macOS 15.5 或以上；Build 74 內部更新包要求 macOS 26.2 或以上，而且要已裝 Build 55 runtime。Intel Mac 唔支援。建議 16GB 記憶體或以上。</p></div></details>
+        <details><summary>Twilight 同 Cantonese Transcript Studio 有咩關係？</summary><div><p>係同一個 App，改咗名。0.10.0 第一次開，會將資料夾由「Cantonese Transcript Studio」改名做「Twilight」，舊稿、已下載模型同設定照用。有一個例外：0.9.0 之前嘅開發版整嘅加密講者記錄，金鑰屬於舊 App，Twilight 讀唔到；仲要用就保留舊 App。</p></div></details>
+        <details><summary>0.10.0 啲名點解唔同咗？</summary><div><p>跟返大家講開嘅叫法。「AI 粗剪」（AI First Cut）而家叫「剪短」，「Timeline Sync」叫「多機同步」，「LazyCamman」叫「自動轉 Cam」，「下載器」叫「貼連結下載」，「一鍵連接 AI Agent」叫「一撳接駁 AI 助手」。功能仲喺度，新首頁頂有「點用？」可以打字搵。</p></div></details>
+        <details><summary>更新咗可唔可以退返舊版？</summary><div><p>可以，不過要有更新之前抄低嘅資料夾。睇<a class="tw-link" href="download.html#rollback">想退返 0.9.2</a>。</p></div></details>
+        <details><summary>我部 Mac 用唔用到？</summary><div><p>需要 Apple Silicon（M1 或之後）。0.10.0 要 macOS 15.5 或以上。Intel Mac 唔支援。建議 16GB 記憶體或以上；未喺 16GB Mac 試過，第一次用請先攞一段短片試。</p></div></details>
         <details><summary>要唔要錢？</summary><div><p>Beta 期間免費試用。正式收費方案未決定，決定之後會喺網站公佈。</p></div></details>
-        <details><summary>我嘅素材會唔會上傳？</summary><div><p>唔會。轉錄同字幕喺你部機做。只有下載模型同你主動貼公開網址時會連網。你自己接咗 Claude、Codex 呢類雲端 AI 助手就唔同：佢讀過嘅字會傳去佢嗰間公司。詳情睇<a class="tw-link" href="privacy.html">私隱</a>。</p></div></details>
-        <details><summary>點解開 App 要撳「仍要打開」？</summary><div><p>而家嘅版本係 ad-hoc 簽署，未經 Apple 公證，所以 macOS 第一次會阻止。先核對來源同檔案，再試開一次。睇<a class="tw-link" href="install.html#security">安裝動畫</a>，跟住喺「系統設定」嘅「私隱與保安」只批准 Twilight。如果 Mac 明確話「已損壞」、「會損害電腦」或已偵測到惡意軟件就唔好繼續，喺 GitHub Issues 報告。</p></div></details>
+        <details><summary>我嘅素材會唔會上傳？</summary><div><p>唔會。轉文字、字幕同剪片都喺你部機做。只有下載模型、你自己貼連結下載，同喺即時字幕撳「去 Google 搵」先會連網。你自己接咗 Claude、Codex 呢類雲端 AI 助手就唔同：佢讀過嘅字會傳去佢嗰間公司。詳情睇<a class="tw-link" href="privacy.html">私隱</a>。</p></div></details>
+        <details><summary>點解開 App 要撳「仍要打開」？</summary><div><p>而家嘅版本係 ad-hoc 簽署，未經 Apple 公證，所以 macOS 第一次會阻止。先核對來源同檔案，再試開一次。睇<a class="tw-link" href="install.html#security">安裝動畫</a>，跟住喺「系統設定」嘅「私隱與保安」向下捲到「保安」，只批准 Twilight；個掣亦可能寫「強制開啟」。如果 Mac 明確話「已損壞」、「會損害電腦」或已偵測到惡意軟件就唔好繼續，喺 GitHub Issues 報告。</p></div></details>
         <details><summary>有冇 App Store 版？</summary><div><p>冇。只喺呢個網站同 GitHub Releases 提供。</p></div></details>
-        <details><summary>轉錄有幾準？</summary><div><p>我哋冇公佈準確率數字，因為未有人手校對嘅標準答案做測試。實際效果受收音、口音、重疊講嘢同模型影響。App 會標示低信心段落，交片前請覆核。</p></div></details>
+        <details><summary>轉文字有幾準？</summary><div><p>我哋冇公佈準確率數字，因為未有人手校對嘅標準答案做測試。實際效果受收音、口音、重疊講嘢同模型影響。App 會將冇把握嘅字標黃，交片前請覆核。</p></div></details>
         <details><summary>書面語定口語？</summary><div><p>預設係自然廣東話口語，用香港繁體字。人名、數字、中英夾雜同否定語氣會盡量保留；仍然建議交片前覆核。</p></div></details>
-        <details><summary>LazyCamman 可唔可以自動控制部機？</summary><div><p>Twilight 唔會郁相機或者雲台。講者提示（<span data-bake="status:camman-switch-unknown">實驗性</span>）只係話你知邊個講緊。OBS 自動轉鏡頭（<span data-bake="status:camman-obs-switch">實驗性</span>）係切換 OBS 場景，一定有浮動停止掣同全域快捷鍵即停；未連過真正嘅 OBS 驗收，第一次現場用請預先彩排。</p></div></details>
-        <details><summary>AI First Cut 同 Timeline Sync 做到邊度？</summary><div><p>而家狀態：AI First Cut <span data-bake="status:ai-first-cut">實驗性</span>，Timeline Sync <span data-bake="status:timeline-sync">實驗性</span>。兩樣都係 0.9.0（Build 75）嘅第一版：用合成素材同有限真實素材測過，未用真實多機拍攝驗收，匯出嘅 XML 亦未喺 Resolve 開過，一定要自己覆核。實際包含喺邊個版本，以<a class="tw-link" href="features.html">功能頁</a>同<a class="tw-link" href="changelog.html">更新紀錄</a>為準。</p></div></details>
+        <details><summary>自動轉 Cam（LazyCamman）可唔可以控制部機？</summary><div><p>Twilight 唔會郁相機或者雲台。講者提示（<span data-bake="status:camman-switch-unknown">實驗性</span>）只係話你知邊個講緊。OBS 自動轉鏡頭（<span data-bake="status:camman-obs-switch">實驗性</span>）係切換 OBS 場景，一定有停止掣同全域快捷鍵即停；未連過真正嘅 OBS 驗收，第一次現場用請預先彩排。</p></div></details>
+        <details><summary>剪短同多機同步做到邊度？</summary><div><p>而家狀態：剪短（AI First Cut）<span data-bake="status:ai-first-cut">實驗性</span>，多機同步（Timeline Sync）<span data-bake="status:timeline-sync">實驗性</span>。匯出嘅時間線用自製片同測試素材喺 DaVinci Resolve 21 開到；Premiere 同 Final Cut 未試，亦未用真實多機拍攝驗收，一定要自己覆核。實際包含喺邊個版本，以<a class="tw-link" href="features.html">功能頁</a>同<a class="tw-link" href="changelog.html">更新紀錄</a>為準。</p></div></details>
         <details><summary>有冇 iPad／iPhone 版？</summary><div><p>未有，屬第二階段（V2）。</p></div></details>
-        <details><summary>可唔可以接 Claude、Codex 或者 Cursor？</summary><div><p>可以。0.9.0 起喺 App「設定 → Local API」撳「一鍵連接 AI Agent」。接咗雲端嘅助手，佢讀過嘅字會傳去佢嗰間公司，片同錄音唔會。睇<a class="tw-link" href="guides.html#mcp">MCP 指南</a>。</p></div></details>
+        <details><summary>可唔可以接 Claude、Codex 或者 Cursor？</summary><div><p>可以接，不過係實驗性：設定用假帳戶試過寫入，未用真正嘅 Claude、Codex App 由頭接到尾。喺「設定」→「進階」→「接其他 app」撳「一撳接駁 AI 助手」。接咗雲端嘅助手，佢讀過嘅字會傳去佢嗰間公司，片同錄音唔會。睇<a class="tw-link" href="guides.html#mcp">MCP 指南</a>。</p></div></details>
         <details><summary>點樣回報問題或者提建議？</summary><div><p>喺 <a class="tw-link" href="https://github.com/yinstagram/cantonese-transcript-studio-beta/issues/new" target="_blank" rel="noopener noreferrer">GitHub Issues 開新 issue</a>，寫低 Mac 型號、macOS 版本、Twilight 版本同重現步驟。嗰度係公開嘅：唔好貼私人素材或者 token，截圖入面嘅檔名、客戶名同人名都要先遮住。</p></div></details>
       </div>
     </section>

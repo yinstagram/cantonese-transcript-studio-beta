@@ -50,7 +50,7 @@
         </div>
         <div class="setup-file">
           <i data-icon="Download"></i>
-          <div><strong data-bake="release:install-file">Twilight-0.9.2-build77-arm64.zip</strong>
+          <div><strong data-bake="release:install-file">Twilight-0.10.0-build104-arm64.zip</strong>
             <p><span id="download-note">未有安裝檔？</span> <a id="zip" class="tw-link" href="download.html#latest">去下載</a></p>
           </div>
         </div>
@@ -64,7 +64,7 @@
                 <div class="mac-top"><b></b>下載項目</div>
                 <div class="mac-row">
                   <div class="zip-art">ZIP</div>
-                  <div><strong data-bake="release:install-file">Twilight-0.9.2-build77-arm64.zip</strong>
+                  <div><strong data-bake="release:install-file">Twilight-0.10.0-build104-arm64.zip</strong>
                     <div class="download-meter"></div>
                     <span>官網經 GitHub Releases 提供</span></div>
                 </div>
@@ -125,9 +125,9 @@
               <div class="mac-window">
                 <div class="mac-top"><b></b>Twilight</div>
                 <div class="model-view">
-                  <div class="app-art"><i data-icon="AudioLines"></i></div><strong>下載離線語音模型</strong>
-                  <div class="model-line"><i data-icon="AudioLines"></i>廣東話轉錄模型<i data-icon="Check"></i></div>
-                  <div class="mac-options"><span>稍後</span><b>確認並下載</b></div>
+                  <div class="app-art"><i data-icon="AudioLines"></i></div><strong>而家下載？</strong>
+                  <div class="model-line"><i data-icon="AudioLines"></i>廣東話聽寫模型<i data-icon="Check"></i></div>
+                  <div class="mac-options"><span>遲啲</span><b>下載</b></div>
                 </div>
               </div>
             </div>
@@ -149,7 +149,7 @@
           </li>
           <li id="move">
             <h2>解壓，拖入「應用程式」</h2>
-            <p>連撳兩下 ZIP，將解壓出嚟嘅 <strong>Twilight.app</strong> 拖去 Finder 左邊嘅「應用程式」（Applications）。搵唔到就喺 Finder 撳 ⇧⌘A 開呢個資料夾。</p>
+            <p>連撳兩下 ZIP，將解壓出嚟嘅 <strong>Twilight.app</strong> 拖去 Finder 左邊嘅「應用程式」（Applications）。搵唔到就喺 Finder 撳 ⇧⌘A 開呢個資料夾。用緊 0.9.2 嘅，換之前<a class="tw-link" href="download.html#update-title">先抄低一份資料夾</a>，之後先退得返。</p>
           </li>
           <li id="open">
             <h2>先試開一次 Twilight</h2>
@@ -164,8 +164,8 @@
             <p>核對名稱係 Twilight，按 Mac 提示撳「開啟」或「強制開啟」。如果需要認證，只喺系統視窗用 Touch ID 或 Mac 登入密碼。網站唔會問你攞密碼。</p>
           </li>
           <li id="models">
-            <h2>下載語音模型，開始轉錄</h2>
-            <p>見到「下載離線語音模型」就連網撳「確認並下載」。新手指引可能同時出現，跟住撳「下一步」到「開始用 CTS」（Twilight 舊名）。等模型下載完，喺 App 嘅「開始」拖入一段錄音，撳「開始轉錄」。<a class="tw-link" href="guides.html#first-transcription">睇轉錄指南</a></p>
+            <h2>下載語音模型，開始轉文字</h2>
+            <p>第一次開會有幾格新手介紹，撳到「開始用」。跟住將一段錄音拖去首頁「轉文字」嗰格，見到「而家下載？」就連網撳「下載」。等模型下載完，佢會自己開始轉。<a class="tw-link" href="guides.html#first-transcription">睇轉文字指南</a></p>
           </li>
         </ol>
       </div>
@@ -188,18 +188,18 @@
             <output id="verdict" aria-live="polite"></output>
           </div>
           <p>官網核對碼</p>
-          <p class="tw-hash" data-bake="release:install-digest">7e5cc391167e73f0a4275c6ecf8ecca29e0ea6b3b21590eacce9d5a712f91354</p>
+          <p class="tw-hash" data-bake="release:install-digest">703dcf8ade46cd3ae5fcb3d9046f47effe105ab09367657732be8cad0126c3f1</p>
           <p>亦可以喺「終端機」執行以下指令。檔案要喺「下載項目」，檔名要一樣。結果有一個字唔同都唔好開。</p>
-          <div class="tw-copy-wrap"><pre class="tw-code"><code data-bake="release:sha-command">shasum -a 256 ~/Downloads/Twilight-0.9.2-build77-arm64.zip</code></pre><button type="button" class="tw-copy" data-copy>複製</button></div>
+          <div class="tw-copy-wrap"><pre class="tw-code"><code data-bake="release:sha-command">shasum -a 256 ~/Downloads/Twilight-0.10.0-build104-arm64.zip</code></pre><button type="button" class="tw-copy" data-copy>複製</button></div>
           <p>如果 Safari 自動解壓，喺 Safari「設定」→「一般」暫時取消下載後開啟安全檔案，再下載 ZIP 核對。核對完可以還原。</p>
         </div>
       </details>
       <details id="missing"><summary>搵唔到「強制開啟」或「仍要打開」？</summary>
-        <div class="tw-stack"><p>要先試開 Twilight，個掣先會出現，通常只留約一個鐘。再去「應用程式」開一次，然後返去「私隱與保安」搵 Twilight。公司或學校管理嘅 Mac 可能要搵管理員。</p>
+        <div class="tw-stack"><p>要先試開 Twilight，個掣先會出現，通常只留約一個鐘。再去「應用程式」開一次，然後返去「私隱與保安」，向下捲到「保安」搵 Twilight。公司或學校管理嘅 Mac 可能要搵管理員。</p>
           <p><a class="tw-link" href="#security">再睇第 4 步</a>　<a class="tw-link" href="https://support.apple.com/zh-hk/guide/mac-help/mh40616/mac" target="_blank" rel="noopener noreferrer">Apple 官方教學</a></p></div>
       </details>
-      <details id="model-help"><summary>已經撳咗「稍後」，去邊度下載模型？</summary>
-        <div class="tw-stack"><p>去 Twilight 嘅「開始」，撳「完成模型設定」，保持連網直到下載完。<span data-bake="release:install-disk">模型唔包喺 ZIP 入面，首次下載另需約 4 至 22GB 空間，視乎你揀嘅模型</span>。</p></div>
+      <details id="model-help"><summary>已經撳咗「遲啲」，去邊度下載模型？</summary>
+        <div class="tw-stack"><p>撳 Twilight 左上角打開側欄，去「轉文字」下面嘅「加入檔案」，撳「先下載聽寫所需檔案」，保持連網直到下載完。之前放咗嘅檔案會等住。<span data-bake="release:install-disk">模型唔包喺 ZIP 入面：第一次轉文字另需約 4GB（16GB 記憶體或以下）至 10GB；「搵精華」等 AI 功能要再加約 3 至 17GB</span>。</p></div>
       </details>
     </section>
   </main>

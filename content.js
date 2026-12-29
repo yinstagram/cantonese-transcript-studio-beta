@@ -244,7 +244,7 @@ export const release091 = {
 };
 
 // ---------------------------------------------------------------------------
-// 0.9.2 (Build 77): LIVE, the current download. 0.9.1 (Build 76) is the previous one.
+// 0.9.2 (Build 77): released 2026-12-07, the download before 0.10.0. 0.9.1 (Build 76) is the one before it.
 //
 // Release coordinator, "fields" step (the only edits needed):
 //  1. Set release092.build (integer) to the real Build number of the 0.9.2 ZIP.
@@ -302,6 +302,69 @@ export const release092 = {
   }
 };
 
+// ---------------------------------------------------------------------------
+// 0.10.0 (Build 104): LIVE, the current download. 0.9.2 (Build 77) is the
+// previous one; it stays on GitHub Releases, and download.html says how to go
+// back to it.
+//
+// To take 0.10.0 off the site: `git revert` the commit that put it here. The
+// static pages name the screens of 0.10.0 too, so switching `ready` alone would
+// leave them behind. The 0.9.2 release itself is untouched.
+//
+// What was tried, and what was not, comes from the release checks of 2026-12-29
+// and the test reports before them. Nothing here may claim more than that.
+// ---------------------------------------------------------------------------
+export function release0100Notes() {
+  return [
+    '0.10.0 係 0.9.2 之後嘅大更新，介面換新，有幾樣嘢改咗名：「AI 粗剪」而家叫「剪短」，「Timeline Sync」叫「多機同步」，「LazyCamman」叫「自動轉 Cam」，「一鍵連接 AI Agent」叫「一撳接駁 AI 助手」。今次嘅新功能只喺一部開發 Mac 用自製片、測試錄音同有限嘅真實錄音試過，未做現場驗收。',
+    '新首頁：轉文字、貼連結下載、一鍵剪片、直播四格，拖檔案落去就開始。搵唔到功能，撳畫面頂嘅「點用？」打字搵。',
+    '轉文字：記憶體大過 16GB 嘅 Mac，第一次會建議下載香港粵語模型（連即時字幕用嘅模型約 9.8GB）；16GB 或以下建議較細嗰套（約 4GB）。聽得唔清嘅字會標黃，等你自己睇。',
+    '有歌詞或者稿就唔使聽寫（實驗性）：撳「我有歌詞／稿」貼原文，逐句對返把聲再出字幕。音樂大聲或者唱得快嘅位，時間會唔準，要自己核對。',
+    '一鍵剪片（實驗性）：拖入每部機嘅片同錄音，揀「轉 Cam」就邊個講嘢影邊個。每一刀都可以改，仲可以變 9:16 直片、追蹤人臉、減環境聲同上字幕。',
+    '多機同步（實驗性）：冇聲或者對唔到聲嘅片，會跟機身時間碼放位，標黃「請核對」或者標紅「只係大概位置」；錄音停咗可以撳「搵建議位置」，你確認咗先會入時間線。XML 同 OTIO 用自製片喺 DaVinci Resolve 21 開到，25、29.97 同 23.976 格時間線都冇片離線。Premiere 同 Final Cut 未試；真機拍嘅冇聲片未試。',
+    '修正：多機同步匯出嗰條自動揀咪嘅聲軌，喺一部機停低嗰一秒，同埋最尾唔夠一秒嗰截會冇聲（0.9.2 一樣有），而家補返。',
+    '修正：轉 Cam 同「搵精華」啱啱開始或者做完嗰刻，有時會誤報停咗，而家唔會。',
+    '剪短（實驗性）：可以逐句剔走唔要嘅對白，出一個新版本，舊版本留返。節奏可以揀「照我剪法」，跟你之前剪好嗰啲時間線，句頭句尾留返差唔多嘅位。',
+    '搵精華（實驗性）：整理總結、決定、跟進事項同 YouTube 章節；剔幾段可以「剪埋一齊」做一條片。要另外下載 AI 模型，按記憶體約 2.7GB、5.7GB 或者 16.6GB。',
+    '轉格式同「我嘅寫法」（實驗性）：字幕、文字稿同劇本可以變做 Word、PDF、TXT、SRT 或者 Excel 表；加幾份舊稿，匯出嘅字就跟你平時嘅寫法，原話照留。',
+    'WhatsApp 語音（實驗性）：喺「設定」嘅「進階」揀個資料夾，之後放語音檔入去就自動轉文字；每次開 App 要再揀一次。唔會讀你嘅 WhatsApp 對話。',
+    '即時字幕（實驗性）：App 中途閂咗，重開會攞返段錄音轉文字；刪走一次記錄，錄音會一齊搬去垃圾桶。「訪問教練」會提你邊條問題未答。未喺現場用真咪高峰驗收。',
+    '一撳接駁 AI 助手（實驗性）：AI 助手淨係讀到佢自己叫 Twilight 轉嘅字，同你剔咗俾佢讀嘅稿。由 0.9.2 帶過嚟嘅舊稿，要逐份剔先讀到。',
+    '由 0.9.2 更新：第一次開，資料夾會由「Cantonese Transcript Studio」自動改名做「Twilight」，舊稿、模型同設定照用。之後想退返 0.9.2，要用更新之前抄低嘅資料夾，所以更新前請先抄一份，做法喺下載頁。App 唔會自己更新，要自己落新版。'
+  ];
+}
+
+export const release0100 = {
+  ready: true,
+  since091: true,
+  since092: true,
+  since0100: true,
+  version: '0.10.0',
+  build: 104,
+  channel: 'Beta',
+  // 'bundled': Tools/llama-server is in the ZIP, audit_distribution passed, and it answered from inside the app.
+  firstCutVariant: 'bundled',
+  date: '2026-12-29',
+  url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.10.0-build104-beta/Twilight-0.10.0-build104-arm64.zip',
+  fileName: 'Twilight-0.10.0-build104-arm64.zip',
+  sizeLabel: '約 180MB（188,726,425 bytes，解壓後約 523MB）',
+  sha256: '703dcf8ade46cd3ae5fcb3d9046f47effe105ab09367657732be8cad0126c3f1',
+  shaUrl: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.10.0-build104-beta/Twilight-0.10.0-build104-arm64.zip.sha256',
+  entryTitle: 'Twilight 0.10.0：介面換新，多咗一鍵剪片',
+  entrySummary: '0.9.2 之後嘅大更新：新首頁、一鍵剪片、冇聲片靠時間碼放位、搵精華、轉格式同香港粵語模型。每項功能試過啲乜、未試啲乜，以功能頁同已知問題為準。',
+  get notes() { return release0100Notes(); },
+  minMacOS: '15.5',
+  arch: 'Apple Silicon（M1 或之後）',
+  memory: '建議 16GB 統一記憶體或以上（未喺 16GB Mac 試過）',
+  disk: '模型唔包喺 ZIP 入面：第一次轉文字另需約 4GB（16GB 記憶體或以下）至 10GB；「搵精華」等 AI 功能要再加約 3 至 17GB',
+  signing: 'ad-hoc 簽署，未經 Apple 公證；第一次開要用「仍要打開（Open Anyway）」。',
+  mcp: {
+    url: 'https://github.com/yinstagram/cantonese-transcript-studio-beta/releases/download/v0.10.0-build104-beta/Twilight-0.10.0.mcpb',
+    sha256: '55658c5d32ddccc5a9ce1dcaf1f5afd725188988a938ead1e2cdea8eecc0c6ec',
+    note: 'Claude Desktop 可以裝呢個擴充（未用真正嘅 Claude Desktop 由頭試過）；其他 AI 助手用 App 入面「一撳接駁 AI 助手」。'
+  }
+};
+
 const releaseAssetBase = `${links.releases}/download/`;
 const hex64 = /^[0-9a-f]{64}$/;
 const filled = value => typeof value === 'string' && value.trim().length > 0 && !value.includes(PLACEHOLDER);
@@ -337,17 +400,39 @@ export function releaseIsLive(r = release) {
 }
 
 // The release the whole site keys on: the newest one that is complete and
-// ready (0.9.2, else 0.9.1, else the live 0.9.0). `isNext` gates every
-// 0.9.1-and-later wording; `isNext092` gates the 0.9.2-only wording.
-export const release = releaseIsLive(release092) ? release092 : releaseIsLive(release091) ? release091 : release090;
+// ready (0.10.0, else 0.9.2, else 0.9.1, else the live 0.9.0). `isNext` gates
+// every 0.9.1-and-later wording, `isNext092` the wording from 0.9.2 on, and
+// `isNext0100` the 0.10.0 wording.
+export const release = releaseIsLive(release0100) ? release0100 : releaseIsLive(release092) ? release092 : releaseIsLive(release091) ? release091 : release090;
 export const isNext = release !== release090;
-export const isNext092 = release === release092;
+export const isNext0100 = release === release0100;
+export const isNext092 = isNext0100 || release === release092;
+
+// What 0.10.0 says instead: the app's own names for its screens and buttons, and
+// what was tried since. Everything not named here reads as it did in 0.9.2.
+function texts0100(r) {
+  return {
+    'mcp-090-note': `${r.version} 可以用 App 入面嘅「一撳接駁 AI 助手」（實驗性：喺假帳戶試過寫入設定，未用真正嘅 Claude、Codex App 由頭接到尾）。`,
+    'model-first-run': '第一次放檔案入去，App 會問你「而家下載？」同寫明大細：16GB 記憶體或以下約 4GB，大過 16GB 約 9.8GB。撳「下載」先會開始；下載要網絡，之後轉文字喺本機做。',
+    'mcp-step-localapi': '打開 Twilight，去「設定」→「進階」→「接其他 app」。',
+    'mcp-trouble': '確認 Twilight 開住。AI 助手話連唔到，就去「設定」→「進階」→「接其他 app」，開啟「容許其他 app 喺呢部 Mac 用 Twilight」，或者撳「一撳接駁 AI 助手」，會自動開。再用 cts_health 測試。搬過 App 位置，就再撳一次「一撳接駁 AI 助手」。',
+    'sync-guide-sources': '開「一鍵剪片」，將每部機嘅片同外錄拖入去，最多 64 個來源（例如 5 部 A 機、6 部 B 機、8 支外錄）。拖成個資料夾都得，App 會自己分邊條屬於邊部機；分錯可以自己改。分機用自製嘅拍攝日同模擬機身資料試過，未用齊各款真機檔案試。',
+    'sync-guide-export': '匯出 FCP7 XML 同 OTIO。黃色同紅色嘅片喺時間線都有記號。有一條自動揀每段最清楚收音嘅對白軌；想要平衡音量同輕度降噪，可以另外匯出處理好嘅聲音（WAV），原片唔會改。每支咪嘅獨立音軌靜音保留；想自己揀咪，喺 DaVinci 將第一條聲軌靜音，再揀下面嘅原聲，撳 D 開返；用 OTIO 開嘅，嗰條軌本身都係靜音，要撳埋個 M。',
+    'sync-guide-note': 'XML 同 OTIO 用自製片喺 DaVinci Resolve 21 試過：25、29.97 同 23.976 格時間線都開到，位置同 App 一樣，冇片離線。Premiere 同 Final Cut 未試。合成測試（19 個來源、±50 ppm 漂移、一小時錄音）嘅頭、中、尾誤差遠細過 1 格；真實多機拍攝未做完整驗收，交片前請逐個機位睇返。處理好嘅聲音未有人由頭到尾聽過，出街前請自己聽一次；一小時以上嘅多機未試。',
+    'firstcut-guide-strict': '入目標片長，再揀節奏：自然、緊湊，或者「照我剪法」（俾佢睇幾條你剪好嘅時間線，句頭句尾就留返差唔多嘅位）。預設意思完整優先，句子唔會切開，所以長度會有少少出入。',
+    'firstcut-guide-llm': '想 AI 按意思揀，喺「設定」下載 AI 模型，再開「叫 AI 幫手揀」。模型喺本機行，用完會關。冇就用簡單方法（睇字句同講者分佈，唔係按意思理解）。兩樣邊樣剪得好啲，未有證明。',
+    'firstcut-guide-reopen': '剪走嘅每一句都可以加返；想刪多幾句，用「文字剪輯」剔走，會出一個新版本，舊版本留返。之前剪過嘅喺「一鍵剪片」頁撳「打開」，會讀返已存結果，唔會重新計算。',
+    'camman-guide-overlap': '連咗 OBS，揀每位講者用邊個畫面，再撳「啟動自動轉 Cam」。唔肯定邊個講嘢，就切去全景。「進階」入面有個選用嘅兩人同時講偵測（實驗性），預設關閉，要下載約 7 MB 嘅細工具；準確度有限，開咗會多啲誤切全景，從未喺現場試過。',
+    'live-guide-save': '撳「開始收音」就開始。預設連錄音（約 115MB 一粒鐘）、字幕同問答一齊存喺本機；想淨係存文字，開始之前剔「只存文字（唔存錄音）」。之後喺「之前嘅即時字幕」搵返、重播同匯出。刪走一次記錄，字幕、問答同錄音會一齊搬去垃圾桶。App 中途閂咗，重開會攞返段錄音轉文字。',
+    'privacy-live-record': '即時字幕：字幕、問答，加上預設保存嘅原始錄音，全部喺本機，唔會上傳。開始之前剔「只存文字（唔存錄音）」就唔存錄音。'
+  };
+}
 
 // Visitor text that changes when 0.9.0 goes live. tools/shell.mjs bakes these
 // into the static pages; site.js re-renders them at runtime.
 export function releaseTexts(r = release) {
   const live = releaseIsLive(r);
-  return {
+  const texts = {
     'fresh-mac': live
       ? `全新 Mac 請直接下載 ${r.version} 可攜式版。`
       : `全新 Mac 請等 ${r.version} 可攜式版。`,
@@ -405,12 +490,21 @@ export function releaseTexts(r = release) {
       ? '每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。之前存低嘅粗剪，喺粗剪頁撳「打開舊粗剪」揀返，會讀返已存結果同當時嘅設定，唔會重新計算。先睇大綱嗰個模式，確認大綱後再改，唔會彈返去大綱，要返就撳「返回大綱」。呢部分未喺螢幕上試過。'
       : '每段被刪嘅內容都可以還原；每個剪接點都可以改同鎖定。'
   };
+  return live && r.since0100 ? { ...texts, ...texts0100(r) } : texts;
 }
 export function releaseText(key, r = release) {
   const texts = releaseTexts(r);
   if (!(key in texts)) throw new Error(`unknown release text: ${key}`);
   return texts[key];
 }
+
+const roadmap0100 = [
+  { phase: '真實拍攝驗收', state: 'now', body: '用真實多機拍攝驗收多機同步、轉 Cam 同剪短；用真機拍嘅冇聲片同慢鏡試時間碼放位；將時間線帶入 Premiere 試。' },
+  { phase: '安裝', state: 'now', body: '喺第二部乾淨 Mac 由下載做到匯出。Developer ID 同公證未做，稍後處理。' },
+  { phase: '現場驗收', state: 'next', body: '用真咪高峰試即時字幕，用真正嘅 OBS 試自動轉 Cam，再決定兩人同時講偵測預設開唔開。' },
+  { phase: '公開 Beta', state: 'later', body: '更多廣東話創作者試用；網站只寫已驗證嘅功能。' },
+  { phase: 'iPad／iPhone', state: 'later', body: 'V2；先做好 Mac 本機核心。' }
+];
 
 // Newest first. The 0.9.0 entry is derived from `release`, so flipping
 // release.ready is the only change needed.
@@ -428,10 +522,11 @@ export function upcomingEntry(r = release) {
   };
 }
 
-// Entries older than the current release never change. When 0.9.1 or 0.9.2 is
+// Entries older than the current release never change. When a newer release is
 // live the older entries stay below it as history (derived from their release
 // objects).
 export const changelog = [
+  ...(isNext0100 ? [upcomingEntry(release0100)] : []),
   ...(isNext092 ? [upcomingEntry(release092)] : []),
   ...(isNext ? [upcomingEntry(release091)] : []),
   upcomingEntry(isNext ? release090 : release),
@@ -468,7 +563,7 @@ export const changelog = [
   }
 ];
 
-export const roadmapFor = next => [
+export const roadmapFor = (next, next0100 = false) => next0100 ? roadmap0100 : [
   { phase: '本機創作者 Beta', state: 'now', body: '長素材壓力測試、清楚嘅錯誤提示、歷史搜尋同重試、記憶體保護。' },
   { phase: '可攜式 Beta', state: 'now', body: '內置 runtime，免 Homebrew、免 Terminal；macOS 15.5 或以上。Developer ID 同公證未做，稍後處理。' },
   { phase: '交剪核心', state: 'now', body: 'AI 粗剪、Timeline Sync、FCP7 XML 已有實驗性第一版（合成素材同有限真實素材測過）；下一步係用真實多機拍攝驗收，同埋喺 Resolve 實測匯入。Resolve 通過先做 FCP／Premiere。' },
@@ -478,9 +573,32 @@ export const roadmapFor = next => [
   { phase: '公開 Beta', state: 'later', body: '更多廣東話創作者試用；網站只寫已驗證嘅功能。' },
   { phase: 'iPad／iPhone', state: 'later', body: 'V2；先做好 Mac 本機核心。' }
 ];
-export const roadmap = roadmapFor(isNext);
+export const roadmap = roadmapFor(isNext, isNext0100);
 
-export const knownIssuesFor = (next, r = release091, next092 = false) => [
+// 0.10.0: what a visitor should know before relying on it. Names are the app's own.
+const knownIssues0100 = () => [
+  { title: '未經 Apple 公證', body: '第一次開要喺「系統設定 → 私隱與保安」撳「仍要打開」。如果系統確認 App 已損壞或已偵測到惡意軟件，唔好繼續，喺 GitHub Issues 報告。' },
+  { title: '未喺第二部乾淨 Mac 試過', body: '全新資料夾由開 App 到匯出，淨係喺開發 Mac 試過；「仍要打開」流程同細記憶體嘅 Mac 未試。第一次用請先攞一段短片試。' },
+  { title: '更新之後想退返 0.9.2，要有更新前嘅副本', body: '0.10.0 第一次開會將資料夾改名做「Twilight」。0.9.2 讀唔到改咗名嘅舊稿，所以唔好將個名改返轉頭。更新之前先抄一份資料夾，做法喺下載頁「想退返 0.9.2」。' },
+  { title: '唔會自己更新', body: '要自己嚟呢個網站落新版。' },
+  { title: 'Premiere 同 Final Cut 未試', body: '多機同步、轉 Cam 同剪短嘅時間線（XML／OTIO），淨係用自製片或者測試素材喺 DaVinci Resolve 21 開過。剪短嘅畫面裁切唔會自動帶過去。' },
+  { title: '真機拍嘅冇聲片同慢鏡未試', body: '靠時間碼放位淨係用自製片試過。好多相機出廠設定淨係錄影嗰陣先行時間碼，咁拍嘅冇聲片只會有大概位置，請逐條核對。' },
+  { title: '多機同步：有片未對好，匯出掣會灰', body: '先處理標咗色或者未同步嘅片，或者剔「今次略過未同步嘅來源」。真實多機拍攝未做完整驗收，匯出前請逐個機位睇返。' },
+  { title: '即時字幕未喺現場驗收', body: '未用真咪高峰喺現場由頭行到尾。重要場合請另外錄低聲音。預設會保存錄音，約 115MB 一粒鐘；唔想存就剔「只存文字（唔存錄音）」。' },
+  { title: '自動轉 Cam 未連過真正嘅 OBS', body: '轉鏡頭規則只用模擬 OBS 同錄音試過。第一次現場用請先彩排，並留意緊急停止掣同 ⌃⌥⌘Esc 快捷鍵。' },
+  { title: '多人同時講嘢', body: '重疊說話、相近聲線同嘈雜環境，講者提示可能保持「未確定」或者漏報。選用嘅兩人同時講偵測預設關閉，準確度有限，亦從未喺現場試過。' },
+  { title: '冇 AI 模型嘅「剪短」唔識睇意思', body: '未下載 AI 模型就用簡單方法，睇字句同講者分佈嚟揀，可能會剪走緊要嘅位。出街前請自己睇一次；剪走嘅每一句都可以加返。' },
+  { title: '短片嘅 YouTube 章節可能少過三個', body: 'YouTube 要最少三個章節先會顯示。條片太短，「搵精華」未必搵到咁多，要自己補。' },
+  { title: '補咗嘅底聲同降噪未有人用耳仔驗收', body: '剪埋一齊嘅「用底聲補」、減環境聲同平衡音量，出街前請自己由頭聽一次。' },
+  { title: '時間碼仍要覆核', body: '個別素材嘅字幕時間可能有偏差；交片前請睇一次。' },
+  { title: 'WhatsApp 語音轉完，個名會變咗', body: '喺 App 入面會見到一串英文數字，唔係原本個檔名，要睇內容認返。原檔冇改過。' },
+  { title: '貼連結下載', body: '受平台匿名政策、地區限制同頁面改動影響；需要登入或會員專屬嘅來源會跳過，唔會繞過。' },
+  { title: '移動 App 之後要重新接駁 AI 助手', body: 'AI 助手嘅設定指向 App 所在位置；將 Twilight.app 搬去第二度之後，再撳一次「一撳接駁 AI 助手」。' },
+  { title: '讀唔到舊開發版嘅加密講者記錄', body: '0.9.0 之前嘅開發版整嘅加密講者記錄，金鑰屬於舊 App，Twilight 讀唔到；仲要用就保留舊 App。' },
+  { title: 'Build 74 唔係可攜式安裝', body: `Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；${releaseText('fresh-mac')}` },
+  { title: 'Intel Mac 唔支援', body: '只支援 Apple Silicon。' }
+];
+export const knownIssuesFor = (next, r = release091, next092 = false, next0100 = false) => next0100 ? knownIssues0100() : [
   { title: '未經 Apple 公證', body: '第一次開要喺「系統設定 → 私隱與保安」撳「仍要打開」。如果系統確認 App 已損壞或已偵測到惡意軟件，唔好繼續，喺 GitHub Issues 報告。' },
   { title: 'Build 74 唔係可攜式安裝', body: `Build 74 係 App-only 更新包，需要已裝 Build 55 或之後嘅 runtime；${releaseText('fresh-mac')}` },
   { title: '0.9.0 讀唔到舊開發版嘅加密講者 project', body: '0.9.0 起 App 身份改為 Twilight。舊版 Jobs、模型同設定會原位沿用，但舊開發版建立嘅加密 LazyCamman／即時講者 project，金鑰屬於舊 App，Twilight 讀唔到；仲要用就保留舊 App。' },
@@ -498,7 +616,7 @@ export const knownIssuesFor = (next, r = release091, next092 = false) => [
   { title: '公開網址匯入', body: '受平台匿名政策、地區限制同頁面改動影響；需要登入或會員專屬嘅來源會跳過，唔會繞過。' },
   { title: 'Intel Mac 唔支援', body: '只支援 Apple Silicon。' }
 ];
-export const knownIssues = knownIssuesFor(isNext, isNext ? release : release091, isNext092);
+export const knownIssues = knownIssuesFor(isNext, isNext ? release : release091, isNext092, isNext0100);
 
 // 0.9.0: manual fallback when the one-click connector cannot write a config.
 // Paths point inside Twilight.app (bundled Python), matching what

@@ -51,23 +51,24 @@
         <h2>留喺本機嘅嘢</h2>
         <ul>
           <li>你匯入嘅錄音同影片。處理期間 App 可能會喺本機 App 資料夾（Application Support）整處理用嘅副本，例如拖入視窗嘅檔案會複製去 Import Staging。全部留喺你部 Mac，唔會上傳。</li>
-          <li>轉錄結果、字幕 project、匯出檔案。</li>
+          <li>逐字稿、字幕、剪片項目同匯出檔案。用首頁錄音掣錄嘅聲，存喺「音樂」入面嘅「Twilight 錄音」。</li>
           <li>個人詞庫同修正記憶。</li>
-          <li>LazyCamman 講者聲音特徵：加密存喺本機，金鑰放喺 macOS Keychain，只用嚟比較同一個 project 入面嘅講者。</li>
-          <li data-bake="release:privacy-live-record">即時字幕紀錄：字幕同 AI 提示嘅文字，加上預設保存嘅原始錄音（全部喺本機，唔會上傳）；開始畫面剔「只存文字（唔存錄音）」就唔存錄音。</li>
+          <li>「自動轉 Cam」嘅講者聲音特徵：加密存喺本機，金鑰放喺 macOS Keychain，只用嚟比較同一次拍攝入面嘅講者。</li>
+          <li data-bake="release:privacy-live-record">即時字幕：字幕、問答，加上預設保存嘅原始錄音，全部喺本機，唔會上傳。開始之前剔「只存文字（唔存錄音）」就唔存錄音。</li>
         </ul>
         <h2>幾時會連網</h2>
         <ul>
           <li><strong>下載模型：</strong>第一次設定或者你揀新模型時，由模型原本發佈嘅地方（例如 Hugging Face、GitHub Releases）下載。呢啲網站會見到一般網絡請求資料（例如 IP）。</li>
-          <li><strong>公開網址匯入：</strong>你主動貼網址時，App 會向嗰個平台同佢嘅 CDN 發出一般請求。唔會用你嘅瀏覽器 cookies 或者登入資料。</li>
+          <li><strong>貼連結下載：</strong>你自己貼連結時，App 會向嗰個平台同佢嘅 CDN 發出一般請求。唔會用你嘅瀏覽器 cookies 或者登入資料。</li>
+          <li><strong>上網查：</strong>喺即時字幕撳「去 Google 搵」，會開你嘅瀏覽器去 Google，淨係送你打嗰句。</li>
           <li><strong>AI 助手：</strong>你自己接咗先有，睇下面。</li>
         </ul>
-        <p>除咗以上情況，轉錄、字幕編輯、燒字幕同匯出都唔需要網絡。</p>
+        <p>除咗以上情況，轉文字、字幕編輯、剪片、印字幕上片同匯出都唔需要網絡。</p>
         <h2 id="agents">接 AI 助手（Local API 同 MCP）</h2>
-        <p>預設關閉，要你喺設定開。開咗之後只聽 127.0.0.1（即係只有你部機入面嘅程式連到），需要本機 token。一鍵連接 AI Agent 亦係經呢度。</p>
-        <p><strong>接咗 Claude、Codex 呢類雲端 AI 助手，佢經 Twilight 讀過嘅字（逐字稿、字幕、檔名）會傳去佢嗰間公司；片同錄音唔會。</strong>客戶唔想畀雲端 AI 睇嘅嘢，就唔好接，或者喺設定熄返 Local API。</p>
+        <p>預設關閉，要你喺設定開。開咗之後只聽 127.0.0.1（即係只有你部機入面嘅程式連到），需要本機 token。「一撳接駁 AI 助手」亦係經呢度。AI 助手淨係讀到佢自己叫 Twilight 轉嘅字，同你剔咗俾佢讀嘅稿。</p>
+        <p><strong>接咗 Claude、Codex 呢類雲端 AI 助手，佢經 Twilight 讀過嘅字（逐字稿、字幕、檔名）會傳去佢嗰間公司；片同錄音唔會。</strong>客戶唔想畀雲端 AI 睇嘅嘢，就唔好接，或者喺「設定」→「進階」→「接其他 app」熄返「容許其他 app 喺呢部 Mac 用 Twilight」。</p>
         <h2>點樣清走</h2>
-        <p><strong>喺你部機嘅資料：</strong>可以全部自己刪，做法睇<a class="tw-link" href="download.html#uninstall-title">解除安裝</a>，最後清埋垃圾桶。淨係刪走即時字幕紀錄，錄音檔仲會留低；開過時間紀錄嘅話會有兩份錄音，要逐份刪。</p>
+        <p><strong>喺你部機嘅資料：</strong>可以全部自己刪，做法睇<a class="tw-link" href="download.html#uninstall-title">解除安裝</a>，最後清埋垃圾桶。喺 App 刪走一次即時字幕記錄，字幕、問答同錄音會一齊搬去垃圾桶；另外轉咗文字嘅記錄，要喺「歷史記錄」刪。清空垃圾桶先會真正刪除。</p>
         <p><strong>AI 助手讀過嘅字：</strong>已經傳咗去佢嗰間公司，Twilight 刪唔到，要去佢嗰邊嘅設定刪。</p>
         <h2>呢個網站</h2>
         <p>網站由 GitHub Pages 提供。我哋冇加任何分析追蹤或者廣告 script；GitHub 作為主機可能會記錄一般伺服器紀錄，詳情睇 GitHub 私隱聲明。深淺色設定只存喺你瀏覽器嘅 localStorage。</p>

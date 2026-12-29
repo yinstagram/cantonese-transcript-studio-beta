@@ -54,7 +54,7 @@ export const positive = [
 // Features not yet in a published build, and the names visitors would know them
 // by: dev/roadmap, plus experimental ones that only exist in the 0.9.0 candidate
 // (evidence 'candidate'). None of them may be called "already available".
-const extraNames = { 'ai-first-cut': ['AI First Cut'], 'timeline-sync': ['Timeline Sync', 'PluralEyes'], 'color-log709': ['Rec.709'], 'portable-runtime': ['可攜式'], 'camman-obs-switch': ['OBS 自動轉鏡頭'] };
+const extraNames = { 'ai-first-cut': ['AI First Cut', 'AI 粗剪'], 'timeline-sync': ['Timeline Sync', 'PluralEyes', '多機聲波同步'], 'color-log709': ['Rec.709'], 'portable-runtime': ['可攜式'], 'camman-obs-switch': ['OBS 自動轉鏡頭'] };
 export function unshippedNames(features = catalog.features) {
   return features.filter(f => ['dev', 'roadmap'].includes(f.status) || f.evidence === 'candidate').flatMap(f => [f.title, ...(extraNames[f.id] || [])].map(name => ({ id: f.id, name })));
 }
@@ -177,6 +177,8 @@ const falseSentences = [
   'AI 會自動幫你揀 B-roll，唔使自己搵',
   '多機同步誤差保證少過 1 格',
   'Timeline Sync 已經可以用，19 部機一鍵同步',
+  '多機同步已經可以用',
+  '剪短而家可以用，唔使等',
   'AI First Cut 而家可以用，唔使等',
   '支援 Intel 同 Apple Silicon',
   '有 Windows 版，唔使 Mac',

@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { catalog, featuresByCategory, statuses, statusOrder, core, featureById, features090, applyRelease091, applyRelease092 } from '../features.js';
-import { isNext, isNext092, release091, firstCutVariants } from '../content.js';
+import { catalog, featuresByCategory, statuses, statusOrder, core, featureById, features090, applyRelease091, applyRelease092, applyRelease0100 } from '../features.js';
+import { isNext, isNext092, isNext0100, release091, firstCutVariants } from '../content.js';
 
 const requiredCategories = [
   'import', 'review', 'dictionary', 'editing', 'style',
@@ -11,6 +11,9 @@ const requiredCategories = [
 
 const added091Ids = ['camman-overlap'];
 const added092Ids = ['live-recording', 'sync-camera-grouping', 'firstcut-reopen'];
+const added0100Ids = ['script-align', 'document-convert', 'my-style', 'highlight-reel', 'auto-cut', 'vertical-face', 'cut-denoise', 'sync-timecode', 'sync-bridge'];
+// On the roadmap until 0.9.2; built in 0.10.0.
+const built0100Ids = ['text-based-cut', 'whatsapp-voice'];
 const requiredFeatures = [
   'media-import', 'public-url', 'queue-retry-history',
   'search-time-confidence', 'model-consensus', 'speaker-labels',
@@ -55,7 +58,7 @@ test('catalog covers every required category without duplicates', () => {
   }
 });
 
-function checkFormat(features, expectedIds) {
+function checkFormat(features, expectedIds, newlyBuilt = []) {
   const ids = features.map(feature => feature.id);
   assert.deepEqual([...ids].sort(), [...expectedIds].sort());
   assert.equal(new Set(ids).size, expectedIds.length);
@@ -67,9 +70,9 @@ function checkFormat(features, expectedIds) {
     }
     assert.ok(['implemented', 'historical', 'limited', 'candidate', 'none'].includes(feature.evidence), feature.id);
     assert.ok(statusOrder.includes(feature.status), `${feature.id}.status`);
-    if (candidateFeatures.has(feature.id)) {
+    if (candidateFeatures.has(feature.id) || newlyBuilt.includes(feature.id)) {
       // Built in the candidate, never published or field-validated: at most experimental.
-      assert.equal(feature.evidence, 'candidate', `${feature.id} is a Build 75 candidate feature`);
+      assert.equal(feature.evidence, 'candidate', `${feature.id} was never validated in the field`);
       assert.ok(['experimental', 'dev'].includes(feature.status), `${feature.id} is unpublished and unvalidated, so it cannot be ${feature.status}`);
       // The limits must be written down: every candidate feature says what was NOT tested.
       assert.match(feature.conditions, /未/, `${feature.id} must state what is not verified`);
@@ -89,7 +92,35 @@ function checkFormat(features, expectedIds) {
 }
 
 test('every feature uses the same four-field public format (the catalog the site currently shows)', () => {
+  if (isNext0100) return checkFormat(catalog.features, [...requiredFeatures, ...added091Ids, ...added092Ids, ...added0100Ids], [...added0100Ids, ...built0100Ids]);
   checkFormat(catalog.features, isNext092 ? [...requiredFeatures, ...added091Ids, ...added092Ids] : isNext ? [...requiredFeatures, ...added091Ids] : requiredFeatures);
+});
+
+test('the 0.10.0 catalog promotes nothing and says what was not tried', () => {
+  const base092 = applyRelease092(applyRelease091(features090, { ...release091, firstCutVariant: 'bundled' }));
+  const next = applyRelease0100(base092);
+  checkFormat(next, [...requiredFeatures, ...added091Ids, ...added092Ids, ...added0100Ids], [...added0100Ids, ...built0100Ids]);
+  for (const id of [...added0100Ids, ...built0100Ids]) assert.equal(featureById(id, next).status, 'experimental', id);
+  // No status goes up, except the two things that were not built before.
+  for (const feature of base092) {
+    if (!built0100Ids.includes(feature.id)) assert.equal(featureById(feature.id, next).status, feature.status, feature.id);
+  }
+  const conditions = id => featureById(id, next).conditions;
+  for (const id of ['ai-first-cut', 'auto-cut', 'timeline-sync']) assert.match(conditions(id), /DaVinci Resolve 21[^。]*。?[^。]*Premiere 同 Final Cut 未試/, id);
+  assert.match(conditions('timeline-sync'), /真實多機拍攝未做完整驗收/);
+  assert.match(conditions('sync-timecode'), /真機拍嘅冇聲片同慢鏡未試/);
+  for (const id of ['live-captions', 'live-recording']) assert.match(conditions(id), /未喺現場用真咪高峰驗收/, id);
+  assert.match(conditions('camman-obs-switch'), /未連過真正嘅 OBS/);
+  assert.match(conditions('camman-obs-switch'), /錄緊影或者直播緊，預設唔會連接/);
+  assert.match(conditions('color-log709'), /未試過真實相機素材/);
+  assert.match(conditions('agent-connect'), /未用真正嘅 Claude、Codex App/);
+  assert.match(conditions('portable-runtime'), /未喺第二部乾淨 Mac 試過/);
+  // Names that left the app are not used for its screens any more.
+  for (const feature of next) for (const key of ['title', 'situation', 'input', 'output', 'conditions']) {
+    assert.doesNotMatch(feature[key], /一鍵連接 AI Agent|AI 粗剪|容許本機自動化|Timeline Sync/, `${feature.id}.${key}`);
+  }
+  // The 0.9.2 records are not changed by the patch.
+  assert.equal(featureById('text-based-cut', base092).status, 'roadmap');
 });
 
 test('the live 0.9.0 catalog is never patched; the prepared 0.9.1 catalog follows the same rules', () => {
@@ -161,7 +192,7 @@ test('status vocabulary is the four honest badges', () => {
 });
 
 test('the three core features are highlighted and point at real features and guides', async () => {
-  assert.deepEqual(core.map(item => item.name), ['LazyCamman', 'AI First Cut', 'Timeline Sync']);
+  assert.deepEqual(core.map(item => item.name), ['自動轉 Cam', '剪短', '多機同步']);
   const guides = await readFile('guides.html', 'utf8');
   for (const item of core) {
     assert.ok(catalog.categories.some(category => category.id === item.id), item.id);
@@ -222,11 +253,12 @@ test('MCP feature describes direct agent access without overclaiming', () => {
   const feature = featuresByCategory('settings').find(item => item.id === 'mcp-native');
   assert.ok(feature);
   assert.equal(feature.evidence, 'implemented');
-  assert.match(feature.situation, /本機 agent/);
-  assert.match(feature.input, /absolute media path/);
-  assert.match(feature.output, /TXT\/SRT\/VTT\/JSON\/CSV/);
+  assert.match(feature.situation, /本機 AI 助手/);
+  assert.match(feature.input, /本機檔案嘅完整位置/);
+  assert.match(feature.output, /TXT／SRT／VTT／JSON／CSV/);
   assert.match(feature.conditions, /127\.0\.0\.1/);
-  assert.match(feature.conditions, /唔接受 URL/);
+  assert.match(feature.conditions, /唔接受網址/);
+  assert.match(feature.conditions, /未用真正嘅 Claude、Codex App 由頭接到尾/);
   assert.match(feature.conditions, /雙模型覆核/);
 });
 
