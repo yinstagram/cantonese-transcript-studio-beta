@@ -330,7 +330,7 @@ export const patch0100 = {
   'whatsapp-voice': {
     status: 'experimental', evidence: 'candidate', title: 'WhatsApp 語音自動轉文字',
     input: '你由 WhatsApp 匯出、放入指定資料夾嘅語音檔', output: '本機逐字稿',
-    conditions: '喺「設定」嘅「進階」揀個資料夾，每次開 App 要再揀一次。淨係處理揀完之後新放入去、50MB 以下嘅檔。唔會讀你嘅 WhatsApp 對話，亦唔會幫你回覆。轉完嗰份稿個名會變咗一串英文數字，要睇內容認返邊段打邊段。用少量自製語音檔試過，未長期開住驗收。'
+    conditions: '喺「設定」嘅「進階」揀個資料夾，每次開 App 要再揀一次。淨係處理揀完之後新放入去、50MB 以下嘅檔。唔會讀你嘅 WhatsApp 對話，亦唔會幫你回覆。轉完嗰份稿個名會變咗一串英文數字，要睇內容認返邊段打邊段。好短嘅語音可能冇標點。用少量自製語音檔試過，未長期開住驗收。'
   },
   'queue-retry-history': { title: '排隊、取消、重試、歷史記錄', conditions: '喺「歷史記錄」見到唔等於已經完成，要睇每份嘅狀態。' },
   'dictionary-memory': { title: '學習你改過嘅字、匯入同匯出詞庫', input: '你改過嘅字幕，或者詞庫檔案', output: '本機詞庫，可以匯出備份', conditions: '可以自己開關學習。普通詞語同淨係改咗一個字嘅，要自己加入。' },

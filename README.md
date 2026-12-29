@@ -39,7 +39,7 @@ The home button, navigation and release panel share `download-flow.js`. A normal
 
 ## Taking 0.10.0 back
 
-`git revert` the commit that put 0.10.0 on the site, run `npm test`, push. The pages name the screens of 0.10.0, so do not switch `ready` alone. The 0.9.2 (Build 77) release and its files stay on GitHub Releases. What a user has to do to go back is on `download.html#rollback`: the folder copied before updating is needed, because 0.9.2 cannot read the renamed one.
+Undo every commit since the last 0.9.2 page (`git revert --no-edit 8cdf7e9..HEAD`), run `npm test`, push. The pages name the screens of 0.10.0, so do not switch `ready` alone. The 0.9.2 (Build 77) release and its files stay on GitHub Releases. What a user has to do to go back is on `download.html#rollback`: the folder copied before updating is needed, because 0.9.2 cannot read the renamed one.
 
 ## Release boundary
 
